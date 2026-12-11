@@ -1,0 +1,188 @@
+/* The hub's night look: Implace night tokens (kit.css), two glass samples (glass.ts) and the layout. */
+:root {
+  color-scheme: dark;
+  --paper: #000000; --mist: #161616; --mist-strong: #232323; --barrel: #1f1f1f;
+  --ink: #f4f4f4; --ink-soft: #c9c9c9; --ink-muted: #9c9c9c; --ink-disabled: #4f4f4f;
+  --needle: #f4f4f4; --murky: #6e6e6e; --glass-fog: #4a4a4a;
+  --glass-1: #c4c4c4; --glass-2: #c4c4c4; --glass-3: #e2e2e2; --glass: #c4c4c4; --glass-ink: #ffffff; --glass-deep: #ffffff;
+  --ok: #cfe8d8; --no: #f0c4c4;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  /* what differs between the themes besides the palette: faint fills and lines, field fills, strong text, the pop-up's shadow */
+  --fg-rgb: 255 255 255; --bg-rgb: 0 0 0; --strong: #fff;
+  --pop-shadow: 0 18px 36px rgb(0 0 0 / 0.6), 0 42px 84px rgb(0 0 0 / 0.48);
+  background: var(--paper);
+}
+/* The light theme (owner, 2026-12-10; the default): the Implace day kit in grey, as on :8010 — light paper, dark vapour. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #f3f3f3; --mist: #eeeeee; --mist-strong: #e4e4e4; --barrel: #e7e7e7;
+  --ink: #0e0e0e; --ink-soft: #3f3f3f; --ink-muted: #5f5f5f; --ink-disabled: #acacac;
+  --needle: #0e0e0e; --murky: #a7a7a7; --glass-fog: #dcdcdc;
+  --glass-1: #5b5b5b; --glass-2: #5b5b5b; --glass-3: #494949; --glass: #5b5b5b; --glass-ink: #494949; --glass-deep: #353535;
+  --ok: #2f7a4f; --no: #a33a3a;
+  --fg-rgb: 0 0 0; --bg-rgb: 255 255 255; --strong: #000;
+  --pop-shadow: 0 18px 36px rgb(0 0 0 / 0.14), 0 42px 84px rgb(0 0 0 / 0.12);
+}
+/* Light theme, the vapour only (owner, 2026-12-10: darker on average and most at its peak). Dampf reads its colours from
+   its own element, so these stay on the background layer and the kit's icons keep the theme's greys. Was: fog #dcdcdc,
+   mid #5b5b5b, deep #353535. */
+:root[data-theme="light"] .b-bg { --glass-fog: #cdcdcd; --glass: #3a3a3a; --glass-deep: #101010; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-display); }
+p, h1, h2, h3, figure, pre { margin: 0; }
+button, input, textarea, select { font: inherit; color: inherit; }
+
+.g-matt {
+  background-color: color-mix(in srgb, color-mix(in srgb, var(--mist) 94%, var(--ink-muted)) 46%, transparent);
+  -webkit-backdrop-filter: blur(21px) saturate(1.15); backdrop-filter: blur(21px) saturate(1.15);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+.g-2x {
+  background-color: color-mix(in srgb, color-mix(in srgb, var(--mist) 94%, var(--ink-muted)) 30%, transparent);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.07) 0%, rgb(255 255 255 / 0) 45%);
+  -webkit-backdrop-filter: blur(26px) saturate(1.3) brightness(1.02); backdrop-filter: blur(26px) saturate(1.3) brightness(1.02);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), inset 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+
+/* Variant B «Focus» (design canvas «Cogito — три варианта», row B): a glass rail on the left,
+   one dark glass column in the middle over the Dampf. */
+.b-root { position: relative; min-height: 100vh; background: var(--paper); }
+.b-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.b-frame { position: relative; z-index: 1; display: flex; gap: 28px; padding: 0 32px; min-height: 100vh; }
+.b-rail { position: sticky; top: 32px; margin: 32px 0; align-self: flex-start; flex: 0 0 64px; border-radius: 16px; padding: 12px 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.b-mark { font-size: 15px; font-weight: 600; height: 44px; display: flex; align-items: center; color: var(--ink); }
+.b-railbtn { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--ink-soft);
+  background: none; border: 0; padding: 0; cursor: pointer; }
+.b-railbtn:hover { color: var(--strong); }
+.b-railbtn.is-on { color: var(--strong); background: rgb(var(--fg-rgb) / 0.09); }
+.b-railbtn:focus { outline: none; }
+.b-railbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }  /* a ring only when moving by keyboard, not after a click */
+/* Recorded vapour: the video already carries the vapour blurred under the column and the rail (VaporVideo.tsx),
+   so their glass keeps its tint and edge light but no longer blurs the backdrop every frame. */
+.vapor-baked .b-col.m-lvl, .vapor-baked .b-rail.m-lvl { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.b-main { flex: 999 1 560px; min-width: 0; position: relative; display: flex; justify-content: center; }
+.b-col { width: 100%; max-width: 760px; min-height: 100vh; padding: 24px 56px 40px; display: flex; flex-direction: column; gap: 22px; }
+/* The reader gives the page the room (design "08 — UX 3", Reader): a wide glass column; Focus hides the rail and the
+   book tabs and keeps the page and the marked passage. The glass blur comes from the recording at any width. */
+.b-col.is-wide { max-width: 1320px; padding: 24px 40px 32px; gap: 18px; }
+.reading-focus .b-rail, .reading-focus .r-tabs, .reading-focus .r-num { display: none !important; }
+/* Focus: the matte glass spreads over the whole screen (the recording's blur follows the column's rect, no re-recording),
+   the path and the title go, the page keeps a small gap at the top; Exit focus floats at the top right. */
+.reading-focus .b-frame { padding: 0; gap: 0; }
+.reading-focus .b-col.is-wide { max-width: none; padding: 16px 40px 0; position: relative; }
+.reading-focus .r-crumbs, .reading-focus .r-head h1 { display: none !important; }
+.reading-focus .r-window { max-width: 1240px; margin: 0 auto; }  /* the page keeps its width; only the glass spreads */
+.reading-focus .r-head { position: absolute; top: 28px; right: max(56px, calc(50% - 620px + 16px)); z-index: 3; padding: 0 !important; }  /* the tabs carry an inline display */
+/* The page on the glass reaches the bottom of the screen; a minimal toolbar («Page N of M», Fit) floats on its bottom. */
+.r-window { position: relative; width: 100%; }
+.r-bar { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; pointer-events: none; z-index: 2; }
+.r-tools { pointer-events: auto; height: 48px; padding: 0 6px 0 22px; display: flex; align-items: center; gap: 6px; border-radius: 24px; }
+.r-num { margin-right: 8px; font-size: 15px; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.r-fit { height: 36px; }
+.b-head { padding-top: 48px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.b-h1 { margin: 0; font-size: 46px; font-weight: 500; letter-spacing: -0.01em; }
+.b-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+/* Chips as in the final mockup («Ссылаются сюда»): a faint fill; the chosen one lighter, like the rail's active button. */
+.b-chip { height: 40px; padding: 0 16px; border-radius: 20px; font-size: 14px; color: var(--ink-soft); background-color: rgb(var(--fg-rgb) / 0.06); border: 0; cursor: pointer; }
+.b-chip:hover { color: var(--strong); }
+.b-chip[aria-pressed="true"] { color: var(--strong); background-color: rgb(var(--fg-rgb) / 0.14); }
+/* The library's quiet blocks: the final mockup's formula box (a faint fill and a thin line); no Liquid Glass inside the page. */
+.m-quiet { border-radius: 14px; background: rgb(var(--fg-rgb) / 0.05); box-shadow: inset 0 0 0 1px rgb(var(--fg-rgb) / 0.08); }
+.m-book { transition: background-color 0.15s; }
+.m-book:hover { background: rgb(var(--fg-rgb) / 0.08); }
+.m-drop { width: 100%; min-height: 120px; padding: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  color: var(--ink); text-align: center; border: 0; cursor: pointer; font: inherit; }
+.m-drop:hover, .m-drop.is-over { background: rgb(var(--fg-rgb) / 0.08); box-shadow: inset 0 0 0 1px rgb(var(--fg-rgb) / 0.3); }
+.m-drop:disabled { cursor: default; }
+.b-caps { margin-top: auto; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.b-cap { display: inline-flex; gap: 6px; align-items: center; }
+.b-iconbtn { width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+  color: var(--ink-soft); background: none; border: 0; cursor: pointer; }
+.b-iconbtn:hover:not(:disabled) { color: var(--strong); }
+.b-iconbtn:disabled { opacity: 0.35; cursor: default; }
+.b-sep { width: 1px; height: 22px; background: rgb(var(--fg-rgb) / 0.16); }
+.serif { font-family: var(--font-text); }
+/* Reader, page on the glass: no paper and no page shadow, the page's text lies on the glass column (EmbedPDF page variables). */
+.b-page.is-glass { --epdf-page-background: transparent; --epdf-page-shadow: none; }
+a { color: var(--ink); text-decoration-color: rgb(var(--fg-rgb) / 0.35); text-underline-offset: 3px; }
+a:hover { color: var(--strong); text-decoration-color: var(--strong); }
+
+/* The search pop-up (the final variant): clear liquid glass over the page, centred on the column, a soft blur under it.
+   Enlarged 2% from its top edge, not its centre: when the rows change, the top rim stays put and its glow does not flicker. */
+.p-catch { position: fixed; inset: 0; z-index: 20; }
+.p-wrap { position: fixed; z-index: 21; top: 96px; left: calc(50% + 46px); transform: translateX(-50%) scale(1.02); transform-origin: 50% 0; width: min(560px, calc(100vw - 24px));
+  border-radius: 26px; box-shadow: var(--pop-shadow); }
+.p-box { position: relative; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+.p-box [role="listbox"] { display: flex; flex-direction: column; gap: 4px; }
+.p-field { height: 52px; padding: 0 14px; display: flex; align-items: center; gap: 12px; border-radius: 16px; background: rgb(var(--bg-rgb) / 0.45); }
+.p-field input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--ink); font-size: 17px; }
+.p-field input::placeholder { color: var(--ink-muted); }
+.p-key { font-size: 12px; color: var(--ink-soft); }
+.p-row { height: 48px; padding: 0 14px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  color: var(--ink); font-size: 15px; background: none; border: 0; cursor: pointer; text-align: left; }
+.p-row.is-on { background: rgb(var(--fg-rgb) / 0.12); color: var(--strong); }
+.p-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p-meta { flex: none; font-size: 13px; color: var(--ink-soft); max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p-empty { padding: 12px 14px; font-size: 14px; color: var(--ink-muted); }
+
+@media (max-width: 760px) { .b-frame { flex-direction: column; padding: 0 12px; gap: 0; } .b-rail { position: static; flex-direction: row; margin: 12px 0; } .b-col { padding: 20px; } .p-wrap { left: 50%; } }
+
+.panel { padding: var(--space-4) var(--space-6) var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); }
+.row { display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.dim { color: var(--ink-muted); }
+.mono { font-family: var(--mono); font-size: 12px; }
+.err { color: var(--no); }
+
+.badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; box-shadow: inset 0 0 0 1px rgb(var(--fg-rgb) / 0.25); }
+.badge.stub { color: #000; background: #e8d48a; box-shadow: none; }
+.badge.ok { color: var(--paper); background: var(--ok); box-shadow: none; }
+.badge.no { color: var(--paper); background: var(--no); box-shadow: none; }
+
+.btn { appearance: none; border: 0; cursor: pointer; padding: 6px 14px; background: rgb(var(--fg-rgb) / 0.1); box-shadow: inset 0 0 0 1px rgb(var(--fg-rgb) / 0.2); }
+.btn:hover { background: rgb(var(--fg-rgb) / 0.18); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.field { background: rgb(var(--bg-rgb) / 0.35); border: 0; box-shadow: inset 0 0 0 1px rgb(var(--fg-rgb) / 0.18); padding: 6px 10px; }
+textarea.field { width: 100%; min-height: 120px; resize: vertical; font-family: var(--font-text); font-size: 16px; line-height: 1.5; }
+label.stack { display: flex; flex-direction: column; gap: var(--space-1); }
+
+.tree { display: flex; flex-direction: column; gap: 2px; }
+.tree .mat { margin-top: var(--space-3); font-weight: 600; }
+.tree .sec { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; padding: 3px 6px; cursor: pointer; }
+.tree .sec:hover, .tree .sec.is-on { background: rgb(var(--fg-rgb) / 0.08); }
+
+table.grid { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 14px; }
+table.grid th, table.grid td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; }
+table.grid th { color: var(--ink-muted); font-weight: 600; }
+table.grid tr.is-win td { color: var(--ink); font-weight: 600; }
+table.grid tbody tr + tr td { box-shadow: inset 0 1px 0 rgb(var(--fg-rgb) / 0.08); }
+
+.verdict { font-size: 26px; font-weight: 700; }
+.text-voice { font-family: var(--font-text); font-size: 16px; line-height: 1.55; white-space: pre-wrap; }
+mark.term { background: rgb(232 212 138 / 0.28); color: var(--ink); box-shadow: inset 0 -2px 0 #e8d48a; }
+.slider { display: grid; grid-template-columns: 70px minmax(0, 1fr) 50px; gap: var(--space-3); align-items: center; }
+.slider input { accent-color: var(--ink); }
+
+
+.reading-focus .r-tools { padding-left: 6px; }  /* Focus hides the page counter, Fit stays */
+
+/* Appearance (design "08 — UX 3"): a panel on the right, over the vapour; the theme and the background change at once. */
+.ap-panel { position: fixed; z-index: 30; top: 96px; right: 40px; width: min(392px, calc(100vw - 32px)); padding: 22px 24px 24px;
+  border-radius: 24px; background: color-mix(in srgb, var(--mist) 70%, var(--mist-strong)); border: 1px solid rgb(var(--fg-rgb) / 0.14);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35); color: var(--ink); display: flex; flex-direction: column; }
+.ap-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid rgb(var(--fg-rgb) / 0.12); }
+.ap-head h2 { margin: 0; font-size: 28px; font-weight: 400; color: var(--strong); }
+.ap-group { padding: 22px 0 0; }
+.ap-group h3 { margin: 0; font-size: 16px; font-weight: 500; color: var(--strong); }
+.ap-group > p { margin: 4px 0 12px; font-size: 13px; color: var(--ink-soft); }
+.ap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ap-opt { height: 42px; border-radius: 21px; border: 1px solid transparent; background: rgb(var(--fg-rgb) / 0.06); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.ap-opt:hover { background: rgb(var(--fg-rgb) / 0.1); }
+.ap-opt[aria-checked="true"] { background: rgb(var(--fg-rgb) / 0.14); border-color: rgb(var(--fg-rgb) / 0.7); color: var(--strong); }
+.ap-group > .ap-note { margin: 16px 0 0; padding-bottom: 16px; border-bottom: 1px solid rgb(var(--fg-rgb) / 0.12); color: var(--ink); }
+.ap-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; }
+.ap-done { height: 44px; padding: 0 32px; border-radius: 22px; border: 0; background: var(--strong); color: var(--paper); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+/* the background: Solid has no texture, Dimmed a subtler one (Static is the recording held, VaporVideo `hold`) */
+:root[data-backdrop="solid"] .b-bg { display: none; }
+:root[data-backdrop="dimmed"] .b-bg { opacity: 0.4; }

@@ -1,0 +1,137 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>vapour spike</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  :root { --mist: #161616; --ink-muted: #9c9c9c; --paper: #000; }
+  :root.light { --mist: #eeeeee; --ink-muted: #5f5f5f; --paper: #f3f3f3; }
+  body { background: var(--paper); }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  #col { position: fixed; top: 0; bottom: 0; left: 386px; width: 760px;
+    background-color: color-mix(in srgb, color-mix(in srgb, var(--mist) 94%, var(--ink-muted)) 62%, transparent);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.20), inset 0 0 0 1px rgb(255 255 255 / 0.06); }
+  #col.css-blur { -webkit-backdrop-filter: blur(24px) saturate(1.15); backdrop-filter: blur(24px) saturate(1.15); }
+  video { position: fixed; left: 0; top: 0; width: 2px; height: 2px; opacity: 0.01; }
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<div id="col"></div>
+<script>
+const FRAG = { loop: /*FRAG_LOOP*/, live: /*FRAG_LIVE*/, field: /*FRAG_FIELD*/, baked: /*FRAG_BAKED*/, play: /*FRAG_PLAY*/ };
+const P = new URLSearchParams(location.search);
+const mode = P.get("mode") || "live";              // live | field | baked | video
+const theme = P.get("theme") || "night";
+const freeze = P.has("t") ? Number(P.get("t")) : null;
+const noCol = P.has("nocol");
+const LOOP_T = P.has("loop") ? Number(P.get("loop")) : 0;   // seconds; the field mode then records a closed loop
+if (theme === "light") document.documentElement.classList.add("light");
+const SEED = 3.7, RATE = 0.4 + 3 * Math.pow(0.92, 1.3);   // Dampf phase 5, settled
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+const COL = theme === "light" ? { fog: hex("#cdcdcd"), mid: hex("#3a3a3a"), deep: hex("#101010") }
+                              : { fog: hex("#4a4a4a"), mid: hex("#c4c4c4"), deep: hex("#ffffff") };
+const col = document.getElementById("col");
+if (noCol) col.style.display = "none";
+if (mode === "live" || mode === "baked") col.classList.add("css-blur");
+
+const cv = document.getElementById("c");
+const fieldW = Number(P.get("fw") || 1280), fieldH = Number(P.get("fh") || 800);
+const gl = cv.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false, depth: false, stencil: false,
+  preserveDrawingBuffer: mode === "field" });
+const VERT = "attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }";
+function program(fsrc) {
+  const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x);
+    if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fsrc));
+  gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error("link"); gl.useProgram(pr);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const l = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+  return (n) => gl.getUniformLocation(pr, n);
+}
+const U = program(mode === "video" ? FRAG.play : mode === "field" && LOOP_T > 0 ? FRAG.loop : FRAG[mode]);
+gl.clearColor(0, 0, 0, 0);
+
+function hash(x, y) { let px = (x * 123.34) % 1, py = (y * 456.21) % 1; if (px < 0) px += 1; if (py < 0) py += 1;
+  const d = px * (px + 45.32) + py * (py + 45.32); px += d; py += d; let v = (px * py) % 1; return v < 0 ? v + 1 : v; }
+if (mode === "baked") {
+  const N = 256, data = new Uint8Array(N * N);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) data[j * N + i] = Math.round(hash(i, j) * 255);
+  const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, N, N, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, data);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+  gl.uniform1i(U("uNoise"), 0);
+}
+let video = null, vtex = null, vready = false;
+if (mode === "video") {
+  video = document.createElement("video"); video.muted = true; video.loop = true; video.playsInline = true;
+  // the whole file in memory: the test server has no Range requests, and without them the video cannot seek
+  fetch(P.get("video")).then((r) => r.blob()).then((b) => { video.src = URL.createObjectURL(b); }); document.body.appendChild(video);
+  vtex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, vtex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.uniform1i(U("uVid"), 0);
+  video.addEventListener("loadeddata", () => { vready = true; });
+}
+window.__draws = 0;
+function size() {
+  const w = mode === "field" ? fieldW : Math.round(cv.clientWidth), h = mode === "field" ? fieldH : Math.round(cv.clientHeight);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+}
+function draw(t) {
+  size();
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.uniform2f(U("uRes"), cv.width, cv.height);
+  if (mode === "video") {
+    if (!vready) return;
+    gl.bindTexture(gl.TEXTURE_2D, vtex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
+    gl.uniform1f(U("uPx"), 1); gl.uniform1f(U("uSeed"), SEED);
+    const r = col.getBoundingClientRect();
+    gl.uniform4f(U("uCol"), r.left, 0, r.right, cv.height); gl.uniform1f(U("uBlur"), noCol ? 0 : 1);
+  } else {
+    const time = 12 + SEED + t, drive = 12 + SEED + RATE * t;
+    const set = (n, v) => gl.uniform1f(U(n), v);
+    set("uTime", time); set("uDrive", drive); set("uDensity", 0.92); set("uShape", 0.92); set("uPx", 1); set("uFlood", 0);
+    set("uVariant", 0); set("uSeed", SEED); set("uBigMix", 0); set("uDust", 1); set("uReach", 0.45); set("uSparkle", 0);
+    set("uVapor", 1); set("uSuck", 0); set("uSinkN", 0);
+    if (mode === "field" && LOOP_T > 0) {
+      const v = 0.05 + 0.035 * RATE;                       // how fast tv grows, per second
+      set("uLoopPhase", (t % LOOP_T) / LOOP_T); set("uLoopR", v * LOOP_T / (2 * Math.PI));
+      set("uLoopTv0", 0.05 * (12 + SEED) + 0.035 * (12 + SEED));   // tv at t = 0
+    }
+  }
+  gl.uniform3fv(U("uFog"), COL.fog); gl.uniform3fv(U("uMid"), COL.mid); gl.uniform3fv(U("uDeep"), COL.deep);
+  gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); window.__draws++;
+}
+const t0 = performance.now(); let last = 0;
+function frame(now) {
+  if (mode !== "field" && now - last > 31) { last = now; draw(freeze ?? (now - t0) / 1000); }
+  requestAnimationFrame(frame);
+}
+if (mode === "video") {
+  video.addEventListener("loadeddata", async () => {
+    if (freeze != null) {
+      video.pause(); video.currentTime = freeze;
+      await new Promise((r) => video.addEventListener("seeked", r, { once: true }));
+      await new Promise((r) => setTimeout(r, 400));
+    } else await video.play();
+    const d0 = window.__draws; while (window.__draws < d0 + 3) await new Promise((r) => setTimeout(r, 30));
+    window.__vt = video.currentTime; window.__ready = true;
+  });
+} else window.__ready = true;
+if (mode !== "field") requestAnimationFrame(frame);
+
+// field mode: one frame of the two fields at t = k / 30, as a grey picture 2W x H (density | deep mix), top row first
+window.renderFieldFrame = (k) => {
+  draw(k / 30);
+  const w = cv.width, h = cv.height, px = new Uint8Array(w * h * 4);
+  gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  const out = new Uint8Array(2 * w * h);
+  for (let y = 0; y < h; y++) { const src = (h - 1 - y) * w * 4, dst = y * 2 * w;
+    for (let x = 0; x < w; x++) { out[dst + x] = px[src + x * 4]; out[dst + w + x] = px[src + x * 4 + 1]; } }
+  let s = ""; for (let i = 0; i < out.length; i += 0x8000) s += String.fromCharCode.apply(null, out.subarray(i, i + 0x8000));
+  return btoa(s);
+};
+</script>
+</body></html>

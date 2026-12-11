@@ -1,0 +1,10 @@
+/* The design's pair A, offline: Jost for names, interface and numbers; Source Serif 4 for the voice. */
+@import "@fontsource-variable/jost/index.css";
+@import "@fontsource-variable/source-serif-4/opsz.css";
+@import "@fontsource-variable/source-serif-4/opsz-italic.css";
+:root {
+  --font-display: "Jost Variable", "Jost", system-ui, sans-serif;
+  --font-text: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
+}
+html, body { margin: 0; }
+*, *::before, *::after { box-sizing: border-box; }
