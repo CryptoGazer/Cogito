@@ -1,4 +1,4 @@
-"""Files the code ships with (docs/bugs.md #57): the default config, the neutral posts, the built hub, the case sets.
+"""Files the code ships with: the default config, the neutral posts, the built hub, the case sets.
 
 From a checkout they are read where they live in the repository; an installed wheel carries copies in most/_data
 (pyproject.toml, [tool.hatch.build.targets.wheel.force-include]). The checkout wins, so editing config.toml or

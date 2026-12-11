@@ -7,7 +7,7 @@ setup_port="${MOST_SETUP_PORT:-13308}"
 setup_gguf="${MOST_SETUP_GGUF:-$HOME/models/qwen3.8-27b/Qwen3.8-27B-UD-IQ3_XXS.gguf}"
 # Thinking tokens per section; P2 (2026-12-10) compares 4096, 1024 and thinking off (bench --thinking off).
 reasoning_budget="${MOST_SETUP_REASONING_BUDGET:-4096}"
-# Sections in flight at once (approach 4, docs/reviews/2026-12-10-markup-speed-bench.md): 4 by default, as
+# Sections in flight at once (approach 4): 4 by default, as
 # `parallel = 4` in the profile; 2.07x the sections per minute of one slot. The context is split between the
 # slots: 4 x 4K holds prompt + answer without thinking (~1K + ~0.5K tokens), and 16K in q8_0 takes the memory
 # of the old single 8K slot in f16. With thinking on: MOST_SETUP_PARALLEL=1 MOST_SETUP_CTX=8192.

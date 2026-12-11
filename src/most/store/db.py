@@ -1,4 +1,4 @@
-"""SQLite storage. Schema — docs/3-architecture.md, section 2."""
+"""SQLite storage."""
 from __future__ import annotations
 
 import os
@@ -119,8 +119,7 @@ alter table subject add column vibe_text text not null default '';
 alter table subject add column vibe_source text not null default '';
 """
 
-# section.overview: the markup model says the section only introduces or lists what others explain (docs/bugs.md
-# #72): it stays in search and the reader, and is no hook's target unless section.kind says 'content'.
+# section.overview: the markup model says the section only introduces or lists what others explain: it stays in search and the reader, and is no hook's target unless section.kind says 'content'.
 SCHEMA_V6 = """
 alter table section add column overview integer not null default 0;
 """

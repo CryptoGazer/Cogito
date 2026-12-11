@@ -1,4 +1,4 @@
-"""One frame, start to end (docs/3-architecture.md, section 4; M4, T4.4).
+"""One frame, start to end.
 
 frame -> card texts from the browser's accessibility tree, when the screen has them (option 2): no VLM, no OCR
       -> VLM items (the frame is sent small, boxes come back in frame pixels) -> boxes tightened by OCR lines

@@ -1,4 +1,4 @@
-/** The reader's look (docs/2-decisions.md, «Ридер»): the page lies on the glass and follows the hub's theme — one switch
+/** The reader's look: the page lies on the glass and follows the hub's theme — one switch
  * (owner, 2026-12-10). At night it is inverted with its hues turned back, so black text and pencil sketches become light. */
 import type { SectionRow } from "./api";
 import type { Theme } from "./theme";

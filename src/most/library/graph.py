@@ -1,4 +1,4 @@
-"""Similarity graph between sections (docs/3-architecture.md, section 3, step 5)."""
+"""Similarity graph between sections."""
 from __future__ import annotations
 
 import numpy as np

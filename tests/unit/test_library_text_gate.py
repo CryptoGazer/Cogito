@@ -1,5 +1,5 @@
 """Whether the hub may send the library's text (markup, index refresh) to a profile's servers is said by the profile
-(`library_text`), not read from its name (docs/bugs.md #65): an SSH tunnel looks like this machine, so a profile that
+(`library_text`), not read from its name: an SSH tunnel looks like this machine, so a profile that
 tunnels to another one says so. Without the key: allowed only for servers on this machine, as before."""
 import pytest
 from fastapi.testclient import TestClient

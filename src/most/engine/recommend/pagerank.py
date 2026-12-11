@@ -1,4 +1,4 @@
-"""Variant 2: Personalized PageRank over the library graph (docs/3-architecture.md, «Рекомендатель»).
+"""Variant 2: Personalized PageRank over the library graph.
 
 The post's evidence per section is the start distribution; the walk follows the similarity edges (embeddings) and
 the markup's links (prerequisite, same method), restarting at the start with probability `restart`. Only sections

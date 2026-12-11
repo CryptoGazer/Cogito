@@ -39,7 +39,7 @@ def test_reading_in_one_section_is_one_visit_and_a_new_section_or_a_pause_starts
     record_page(db, mid, 6, now=NOW + 240)          # another section
     record_page(db, mid, 7, now=NOW + 3600)         # same section after a long pause
     rows = db.execute("select section_id, page, ts_from, ts_to from reading order by id").fetchall()
-    # RSA stays on screen until the switch: its visit ends at NOW + 240 (docs/bugs.md #54), not at its last event
+    # RSA stays on screen until the switch: its visit ends at NOW + 240, not at its last event
     assert [tuple(r) for r in rows] == [(ids["RSA"], 4, NOW, NOW + 240),
                                         (ids["Diffie-Hellman"], 6, NOW + 240, NOW + 240),
                                         (ids["Diffie-Hellman"], 7, NOW + 3600, NOW + 3600)]
@@ -117,6 +117,6 @@ def test_reader_reports_pages_and_the_hub_sees_the_state(data_dir, tmp_path, mon
         assert state["current"] == rsa and state["recent"] == [] and state["todo_task_sections"] == []
         assert client.put("/api/reading", json={"material_id": 999, "page": 1}).status_code == 404
         assert client.put("/api/reading", json={"material_id": mid, "page": 0}).status_code == 422
-        # past the last page of the PDF (docs/bugs.md #55): refused, nothing recorded; the last page itself is fine
+        # past the last page of the PDF: refused, nothing recorded; the last page itself is fine
         assert client.put("/api/reading", json={"material_id": mid, "page": 900}).status_code == 422
         assert client.put("/api/reading", json={"material_id": mid, "page": 7}).status_code == 200

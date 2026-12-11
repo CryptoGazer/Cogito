@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Library markup model (role `setup`) on a 16 GB Apple Silicon Mac: gpt-oss-20b, ggml-org MXFP4 (12.1 GB).
-# Approach 5 of docs/reviews/2026-12-10-markup-speed-bench.md; profile mac-m2-gpt-oss in config.toml.
+# Profile mac-m2-gpt-oss in config.toml.
 # Never alongside the embedding server (scripts/run-qwen-embedding-mac.sh): together they do not fit in 16 GB.
 set -euo pipefail
 

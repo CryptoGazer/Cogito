@@ -1,5 +1,4 @@
-"""OCR: exact boxes for the highlight, and the fallback when the VLM is busy, late or down
-(docs/3-architecture.md, section 4, «OCR — подсветка и запасной путь»; M4, T4.3).
+"""OCR: exact boxes for the highlight, and the fallback when the VLM is busy, late or down.
 
 Windows OCR reads one language per call and replaces letters of another alphabet with look-alikes of its own:
 «Свёртка» comes back from en-US as «CBéPTKa», and «3 days ago» from ru as «З days адо» (bug #31). Each frame is
@@ -200,7 +199,7 @@ _UI_WORDS = frozenset("""like likes reply replies share subscribe subscribed fol
 send more translate download downloads clip thanks remix sponsored messages reels
 home shorts subscriptions explore create trending playlists playlist premium
 notifications settings menu chats contacts calls stories feed""".split())
-# not here, they are words of study titles too (docs/bugs.md #36): history, library, search, audio, join
+# not here, they are words of study titles too: history, library, search, audio, join
 
 
 def clean_line(text: str) -> str:
@@ -329,7 +328,7 @@ def blocks(lines: list[Line], width: int, height: int) -> list[ScreenItem]:
     for g in groups:
         if len(g) >= 3 and sum(_n_words(l.text) <= 2 and l.text.lstrip("•·+> ")[:1].isupper() for l in g) >= 0.8 * len(g):
             continue  # a menu: nearly every line one or two words, each its own item with a capital; a big caption of a
-            # short is a sentence broken into lines - «transform and», «theorem» (docs/bugs.md #35)
+            # short is a sentence broken into lines - «transform and», «theorem»
         content = [Line(c, l.box) for l in g if (c := clean_line(l.text)) and any(ch.isalpha() for ch in c)]
         n = sum(_n_words(l.text) for l in content)
         if not content or n < (4 if len(content) == 1 else 3):
@@ -347,7 +346,7 @@ def _norm(text: str) -> str:
 def refine_boxes(items: list[ScreenItem], lines: list[Line], margin: float = 0.25) -> list[ScreenItem]:
     """An item's VLM box becomes the union of the OCR lines of its text near it; no such lines - box as it was.
     Lines of fewer than three letters (an avatar's «A», corner noise) never count; punctuation does not matter
-    («…Convolution.» is the same line) (docs/bugs.md #37)."""
+    («…Convolution.» is the same line)."""
     out = []
     for item in items:
         text = f" {_norm(f'{item.topic} {item.text_seen}')} "

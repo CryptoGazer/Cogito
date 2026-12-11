@@ -1,4 +1,4 @@
-"""Every rule's boundary, exactly on it (docs/bugs.md #28: of 15 one-character breaks of the rules, the review's
+"""Every rule's boundary, exactly on it (of 15 one-character breaks of the rules, the review's
 mutation run found the old tests caught 5). With μ = 0 and σ = 0.5, z = 2·s, so these z are exact."""
 import dataclasses
 

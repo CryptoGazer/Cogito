@@ -1,5 +1,4 @@
-"""What is on screen, from the active window's process, title and tab address - not from pixels
-(docs/2-decisions.md, «Глаза знают приложение»)."""
+"""What is on screen, from the active window's process, title and tab address - not from pixels."""
 from __future__ import annotations
 
 import re
@@ -28,7 +27,7 @@ class Screen:
     mode: str               # "feed" | "work" | "other"
     app: str | None = None
     kind: str | None = None  # "video" | "grid" | "feed" | "chat"
-    page: str | None = None  # which video, on a video screen: another one starts a new wait (docs/bugs.md #50)
+    page: str | None = None  # which video, on a video screen: another one starts a new wait
 
     @property
     def eyes(self) -> bool:

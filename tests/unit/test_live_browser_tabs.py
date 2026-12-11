@@ -1,4 +1,4 @@
-"""Which tab of a browser window is in front, and its address (docs/bugs.md #62): Firefox keeps every tab's document
+"""Which tab of a browser window is in front, and its address: Firefox keeps every tab's document
 in the accessibility tree; the active one is named like the window title. A fake tree stands in for the real one."""
 from most.live.windows import _BrowserCache, active_document
 

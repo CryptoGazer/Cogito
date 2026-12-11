@@ -1,4 +1,4 @@
-# Engine cases for `most eval cases` and `most eval sweep` (docs/bugs.md #56: the default set must exist).
+# Engine cases for `most eval cases` and `most eval sweep` (the default set must exist).
 # Public data only: the 44 queries of tests/golden/library/openstax_cs.toml as posts that should lead to their
 # section of OpenStax «Introduction to Computer Science», and the first 20 posts of
 # tests/golden/library/offtopic_posts.en.txt as posts that should lead nowhere. Meaningful on a library with that

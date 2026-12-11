@@ -278,8 +278,7 @@ def test_fake_embedder_reads_any_alphabet():
 
 
 def test_json_output_role_asks_the_server_for_json():
-    """gpt-oss writes LaTeX like \\(P\\) inside JSON strings: 0/3 valid; with the server's JSON grammar 3/3
-    (docs/reviews/2026-12-10-markup-speed-bench.md)."""
+    """gpt-oss writes LaTeX like \\(P\\) inside JSON strings: 0/3 valid; with the server's JSON grammar 3/3."""
     calls = []
     client_with(chat_reply({"content": "{}"}, calls=calls), setup_profile(json_output=True)).chat("setup", [])
     client_with(chat_reply({"content": "{}"}, calls=calls), setup_profile()).chat("setup", [])

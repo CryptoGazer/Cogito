@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { markOnPage, nextRoute, shouldLand, type PageSearch } from "./readerNav";
 
-describe("Going to a page of the open book (docs/bugs.md #52)", () => {
+describe("Going to a page of the open book", () => {
   it("every hash change is a new navigation, even back to a hash seen before", () => {
     let r = nextRoute({ hash: "#reader/2/1/", nav: 0 }, "#reader/2/4/");
     expect(r).toEqual({ hash: "#reader/2/4/", nav: 1 });
@@ -42,7 +42,7 @@ class FakeSearch implements PageSearch {
   listHits(f?: { page?: number }) { return this.hits.filter((h) => f?.page == null || h.pageIndex === f.page); }
 }
 
-describe("Marking the fragment on its page (docs/bugs.md #30)", () => {
+describe("Marking the fragment on its page", () => {
   it("searches from the fragment's page and stops there, not through the whole book", async () => {
     const s = new FakeSearch(350, [247, 300]);
     const hit = await markOnPage(s, { text: "entropy", regex: true }, 247);

@@ -48,7 +48,7 @@ def record_page(db: sqlite3.Connection, material_id: int, page: int, now: float 
     if not db.execute("select 1 from material where id = ?", (material_id,)).fetchone():
         raise LookupError(f"no material {material_id}")
     end = last_page(db, material_id)
-    if end is not None and page > end:  # docs/bugs.md #55: no visit to a page the book does not have
+    if end is not None and page > end:  # no visit to a page the book does not have
         raise ValueError(f"page {page} is past the last page ({end})")
     now = time.time() if now is None else now
     sid = section_at(db, material_id, page)
@@ -56,7 +56,7 @@ def record_page(db: sqlite3.Connection, material_id: int, page: int, now: float 
                "on conflict(material_id) do update set last_page = excluded.last_page, "
                "last_section_id = excluded.last_section_id, updated_at = excluded.updated_at",
                (material_id, page, sid, now))
-    # The last visit of any book (docs/bugs.md #54): only it can go on. Time in another book is not the time of an
+    # The last visit of any book: only it can go on. Time in another book is not the time of an
     # earlier visit here; a switch closes the visit on screen at the moment of the switch.
     last = db.execute("select id, material_id, section_id, ts_to from reading order by id desc limit 1").fetchone()
     recent = last is not None and 0 <= now - last[3] <= VISIT_GAP_S

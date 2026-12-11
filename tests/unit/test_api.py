@@ -63,7 +63,7 @@ def test_a_refused_upload_leaves_no_file_behind_but_never_deletes_a_book(client,
     book = upload(client, pf.with_toc(tmp_path / "crypto.pdf"))
     kept = sorted(p.name for p in store.iterdir())
     assert upload(client, pf.images_only(tmp_path / "scan.pdf"))["state"] == "error"
-    assert sorted(p.name for p in store.iterdir()) == kept  # docs/bugs.md #58: the refused scan is gone
+    assert sorted(p.name for p in store.iterdir()) == kept  # the refused scan is gone
     assert client.get(f"/api/materials/{book['material_id']}/file").status_code == 200
 
 
@@ -169,7 +169,7 @@ def test_search_filters_by_subject_and_handles_empty(client, tmp_path):
 
 
 def test_hub_page_is_always_revalidated_and_hashed_assets_are_cached(data_dir, monkeypatch, tmp_path):
-    """Without this the browser kept an old index.html and ran the previous hub build after a rebuild (bugs.md)."""
+    """Without this the browser kept an old index.html and ran the previous hub build after a rebuild."""
     dist = tmp_path / "dist"
     (dist / "assets").mkdir(parents=True)
     (dist / "index.html").write_text("<!doctype html><script src='/assets/index-abc123.js'></script>", encoding="utf-8")

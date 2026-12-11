@@ -1,4 +1,4 @@
-"""Local API for the hub (docs/4-dev-plan.md, TU1.1). Listens on 127.0.0.1 only.
+"""Local API for the hub. Listens on 127.0.0.1 only.
 
 Serves the built hub (hub/dist) at "/" when it exists.
 """
@@ -120,7 +120,7 @@ def _params_from(base: EngineParams, override: dict | None) -> EngineParams:
         raise HTTPException(422, f"unknown params: {sorted(bad)}")
     try:
         return dataclasses.replace(base, **override)
-    except ValueError as e:  # the server keeps its old params (docs/bugs.md #13)
+    except ValueError as e:  # the server keeps its old params
         raise HTTPException(422, str(e)) from e
 
 
@@ -252,7 +252,7 @@ def create_app(*, setup=None, comment=None) -> FastAPI:
 
     # ---------- library export / import (owner, 2026-12-10) ----------
     @app.get("/api/library/export")
-    def library_export(material: list[int] | None = Query(None)):  # ?material=1&material=2 (docs/bugs.md #47)
+    def library_export(material: list[int] | None = Query(None)):  # ?material=1&material=2
         """The whole library (or the given materials) as a cogito-library zip to download."""
         import time as _time
         from most.library.bundle import BundleError, export_library
@@ -329,7 +329,7 @@ def create_app(*, setup=None, comment=None) -> FastAPI:
                 with lock:
                     jobs[job_id].update(state="done", material_id=mid, markup_job_id=markup_id)
             except Exception as e:  # noqa: BLE001 — reported to the hub
-                # a refused file (a scan without text, docs/bugs.md #58) does not stay in materials/ — unless a book
+                # a refused file (a scan without text) does not stay in materials/ — unless a book
                 # here already uses it: the same file uploaded twice lands on the same name
                 if not con.execute("select 1 from material where path = ?", (str(dest),)).fetchone():
                     dest.unlink(missing_ok=True)
@@ -485,7 +485,7 @@ def create_app(*, setup=None, comment=None) -> FastAPI:
             )
             if not updated.rowcount:
                 raise HTTPException(404, "no such term")
-        rt.reload()  # the engine sees the edited term at once (docs/bugs.md #43)
+        rt.reload()  # the engine sees the edited term at once
         return {"id": term_id, "term": term, "weight": body.weight}
 
     @app.patch("/api/tasks/{task_id}")
@@ -663,7 +663,7 @@ def create_app(*, setup=None, comment=None) -> FastAPI:
                 return {"section_id": record_page(db, body.material_id, body.page)}
             except LookupError:
                 raise HTTPException(404, "no such material") from None
-            except ValueError as e:  # a page the book does not have (docs/bugs.md #55)
+            except ValueError as e:  # a page the book does not have
                 raise HTTPException(422, str(e)) from None
 
     @app.get("/api/state")
@@ -744,7 +744,7 @@ def create_app(*, setup=None, comment=None) -> FastAPI:
             raise HTTPException(413, "screenshot is too big")
         try:
             with Image.open(io.BytesIO(body)) as img:
-                if img.size[0] * img.size[1] > MAX_SCREEN_PIXELS:  # checked before decoding (docs/bugs.md #39)
+                if img.size[0] * img.size[1] > MAX_SCREEN_PIXELS:  # checked before decoding
                     raise HTTPException(413, f"picture of {img.size[0]}x{img.size[1]} is too big for a screenshot")
                 frame = img.convert("RGB")
         except Image.DecompressionBombError as e:

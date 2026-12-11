@@ -5,7 +5,7 @@ A word is letters of any alphabet, with ' ’ or - inside (umlauts, ß and Cyril
 Before 2026-12-10 words were [A-Za-z] only: «Zeitabhängige» became «zeitabh» + «ngige» and Russian gave no words.
 
 Text is brought to one form first (NFKC): an umlaut written as a letter plus a combining mark (macOS, pdflatex)
-is one letter again, and the ligatures ﬀ ﬁ ﬂ ﬃ ﬄ of pdflatex become letters (docs/bugs.md #17-18). Matching terms
+is one letter again, and the ligatures ﬀ ﬁ ﬂ ﬃ ﬄ of pdflatex become letters. Matching terms
 goes further (`fold_map`): case folded (ß = ss), ё = е, ’ = ', with every character mapped back into the original
 text, so a hit is highlighted where it stands.
 """

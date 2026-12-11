@@ -1,4 +1,4 @@
-"""Vector index on disk: index/<embed_model_id>/<name>.npy (docs/3-architecture.md, section 2).
+"""Vector index on disk: index/<embed_model_id>/<name>.npy.
 
 Vectors of different embedding models never mix: each model has its own folder.
 """
@@ -51,7 +51,7 @@ class VectorIndex:
 
     def load_aligned(self, ids: str, *names: str) -> dict[str, np.ndarray] | None:
         """`ids` and the arrays that hold one row per id (those of `names` that exist), or None when their lengths
-        differ: a write stopped between two files (docs/bugs.md #44), and rows can no longer be matched to ids.
+        differ: a write stopped between two files, and rows can no longer be matched to ids.
         The caller then starts that group again instead of crashing; an absent `ids` file gives {}."""
         with LOCK:
             if not self.exists(ids):

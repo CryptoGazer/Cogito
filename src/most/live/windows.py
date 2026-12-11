@@ -1,9 +1,9 @@
 """Windows glue of the live loop (M4, T4.6): the foreground window, its address and page content rect, a frame of
 that content (PrintWindow - works under other windows, nothing on disk) and the scroll input hook.
 
-Measured 2026-12-10 (docs/test-results.md, spike 10): the page documents are found once per window (220-420 ms in
+Measured 2026-12-10: the page documents are found once per window (220-420 ms in
 Firefox, spike 10г) and then read in 2-6 ms; the tab in front and its address are picked again only when the window
-title changes (docs/bugs.md #62).
+title changes.
 """
 from __future__ import annotations
 
@@ -66,7 +66,7 @@ def _named(name: str, title: str) -> bool:
 
 def active_document(names: list[str], title: str) -> int | None:
     """Which of a window's documents (by name) is the tab in front: the one named like the window title, the longest
-    such name if several are. Firefox keeps every tab's document in the tree (docs/bugs.md #62)."""
+    such name if several are. Firefox keeps every tab's document in the tree."""
     named = [i for i, name in enumerate(names) if _named(name, title)]
     return max(named, key=lambda i: len(names[i])) if named else None
 
@@ -137,7 +137,7 @@ class _Uia:
 class _BrowserCache:
     """Per browser window: its tab documents, found once (220-420 ms); on a new title the one in front is picked again
     by name (a few ms), and the tree searched again only for a tab not seen yet. The address is that document's own
-    value - the address bar is a fallback, it once said /watch on the home page (docs/bugs.md #62)."""
+    value - the address bar is a fallback, it once said /watch on the home page."""
 
     def __init__(self, uia=None) -> None:
         self.by_hwnd: dict[int, dict] = {}

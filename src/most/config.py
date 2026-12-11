@@ -86,7 +86,7 @@ class EngineParams:
     grid_bonus: float = 0.0  # threshold + grid_bonus · ln(items on the screen) (#26); off until calibrated on grids
 
     def __post_init__(self) -> None:
-        """Refuse values the engine cannot work with (docs/bugs.md #13): a wrong type, NaN or infinity, τ ≤ 0,
+        """Refuse values the engine cannot work with: a wrong type, NaN or infinity, τ ≤ 0,
         a fractional or negative word count, a weight outside 0..1. Whole numbers are taken for decimals."""
         for f in fields(self):
             v = getattr(self, f.name)
@@ -113,7 +113,7 @@ class EngineParams:
 class LibraryParams:
     """[library] in config.toml. vibe_weight: the share of the vibe in the closeness of two subjects, the rest is
     their topic (library/vibe.py); 0 = topic only, 1 = vibe only. overview_max_words: the markup model may call a
-    section an overview (no hook to it, docs/bugs.md #72) only when it has at most this many words - a long chapter is
+    section an overview (no hook to it) only when it has at most this many words - a long chapter is
     never one; 0 turns the mark off."""
     vibe_weight: float = 0.5
     overview_max_words: int = 1000

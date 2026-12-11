@@ -220,7 +220,7 @@ def page(p: dict) -> str:
 {flow or f'<div class="diagram" id="dia">{lanes}<svg class="edges" id="edges"></svg></div>'}
 {extras(p.get("extra", []))}
 {"".join(pop_template(i) for i in items)}
-<p class="src">Источник: <code>concepts.py</code> → <code>python mk_concepts.py</code>. Держится в одном состоянии с кодом и <code>docs/3-architecture.md</code>.</p>
+<p class="src">Источник: <code>concepts.py</code> → <code>python mk_concepts.py</code>. Держится в одном состоянии с кодом.</p>
 </main>
 <script>
 const EDGES = {json.dumps(edges, ensure_ascii=False)};

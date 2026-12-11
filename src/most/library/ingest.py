@@ -1,4 +1,4 @@
-"""Library ingest, steps 1–5 (docs/3-architecture.md, section 3).
+"""Library ingest, steps 1–5.
 
 After `ready` the library already works: search by chunks, title dictionary, basic graph,
 background. Markup by the thinking model comes later, in the background (M3).
@@ -447,7 +447,7 @@ def _chunk_index(index: VectorIndex, digests: dict[int, str]) -> tuple[np.ndarra
 
     A vector stays only while its chunk exists and its digest (subject, material, full title, text) is the one it was
     embedded from. SQLite hands a deleted chunk's id to the next new chunk, so an id alone does not tell that the
-    text changed (docs/bugs.md #45). Ids and vectors of different lengths, a write that stopped between two files
+    text changed. Ids and vectors of different lengths, a write that stopped between two files
     (#44), cannot be matched any more: the group starts empty. An index from before digests is trusted as it is."""
     group = index.load_aligned("chunk_ids", "chunks", "chunk_digests")
     if not group:
@@ -568,7 +568,7 @@ def rebuild_library(db: sqlite3.Connection, embedder: Embedder, index: VectorInd
         chunk_ids, chunks, chunk_digs, _ = _chunk_index(index, {r[0]: _chunk_digest(r) for r in _chunk_rows(db)})
         csec = np.asarray([pos[chunk_sec[int(c)]] for c in chunk_ids], dtype=np.int64)
 
-        # no chunks at all (every section service): keep the model's size, not 1 (docs/bugs.md #42)
+        # no chunks at all (every section service): keep the model's size, not 1
         dim = chunks.shape[1] if len(chunks) else (getattr(embedder, "dimensions", None) or 1)
         if not len(chunks):
             chunks = np.zeros((0, dim), dtype=np.float32)

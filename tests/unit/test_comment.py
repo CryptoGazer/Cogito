@@ -1,4 +1,4 @@
-"""The comment beside a hook (M8, docs/4-dev-plan.md): the prompt, the answer's cleaning, the cache, the fallback."""
+"""The comment beside a hook: the prompt, the answer's cleaning, the cache, the fallback."""
 from most.engine.comment import Commenter, clean_comment, comment_prompt
 from most.models.client import ModelError
 

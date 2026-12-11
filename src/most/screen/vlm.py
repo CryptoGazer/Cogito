@@ -1,4 +1,4 @@
-"""The VLM reads a screenshot into screen items (docs/3-architecture.md, section 4; M4, T4.2).
+"""The VLM reads a screenshot into screen items.
 
 One call per frame on the `vlm` role of the profile (OpenAI-compatible chat with an image). A broken answer is
 asked again once, with the error; a second one is a ModelError, and the frame goes the OCR way.
@@ -10,8 +10,8 @@ import base64
 from most.models.client import ModelClient, ModelError
 from most.screen.items import ItemsError, ScreenItem, parse_items
 
-# Short answer (VLM basket 2026-12-11, docs/test-results.md): text and box only - 8B on a 10-card grid 11.6 s -> 5.5 s,
-# 6 -> 9 cards found. Boxes in Qwen3-VL's own form: corners from 0 to 1000 of the picture (docs/bugs.md #61).
+# Short answer (VLM basket 2026-12-11): text and box only - 8B on a 10-card grid 11.6 s -> 5.5 s,
+# 6 -> 9 cards found. Boxes in Qwen3-VL's own form: corners from 0 to 1000 of the picture.
 PROMPT = """This is a screenshot of a social feed, a video site or a messenger.
 List every post, video card or message, including ones cut off by the edge. One item per post or card: its title,
 caption or message text as written, in its own language. Not the text drawn on its picture or thumbnail, not the

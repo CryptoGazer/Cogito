@@ -1,7 +1,7 @@
-"""Card texts from the browser's accessibility tree (option 2, docs/4-dev-plan.md «Очередь 2026-12-11», item 6).
+"""Card texts from the browser's accessibility tree (option 2).
 
 On a YouTube grid every card's title link carries the exact, full title and its rect on screen - Firefox gives them
-all in one cached query of 120-230 ms (docs/test-results.md, spike 10г), where the VLM needs 5-13 s for the same
+all in one cached query of 120-230 ms, where the VLM needs 5-13 s for the same
 grid and still misses or garbles some. Such a screen needs neither the VLM nor OCR for its text; a screen without a
 tree reader, or a tree that gives nothing (Chrome without accessibility on), goes the picture way as before.
 """

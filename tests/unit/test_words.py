@@ -1,4 +1,4 @@
-"""Text normalization for words and terms (bugs.md 16-19, the review's unicode findings)."""
+"""Text normalization for words and terms."""
 import unicodedata
 
 from most.engine.retrieve import content_words

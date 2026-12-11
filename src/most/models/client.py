@@ -223,7 +223,7 @@ class ModelClient:
     def probe(self, role: str, timeout: float | None = None) -> tuple[bool, str]:
         """(running, detail): whether the role's server answers with the role's model loaded. A llama-server with one
         model answers any model name with the model it has, so a pass that needs one model (the vibe) asks first,
-        and the hub shows the truth instead of the configuration (docs/2-decisions.md, «Честный хаб»)."""
+        and the hub shows the truth instead of the configuration."""
         r = self.profile.roles.get(role)
         if r is None:
             return False, "not in this profile"

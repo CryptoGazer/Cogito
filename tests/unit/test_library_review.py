@@ -1,4 +1,4 @@
-"""Review of the library (docs/bugs.md #42, #43)."""
+"""Review of the library."""
 from fastapi.testclient import TestClient
 
 from most.engine.snapshot import load_snapshot

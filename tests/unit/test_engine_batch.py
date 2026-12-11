@@ -1,5 +1,4 @@
-"""Batch engine: a screen of several posts is scored with one embedding request and matrices
-(docs/3-architecture.md, section 4, «Несколько постов на экране»)."""
+"""Batch engine: a screen of several posts is scored with one embedding request and matrices."""
 import json
 import random
 

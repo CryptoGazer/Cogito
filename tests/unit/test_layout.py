@@ -1,5 +1,5 @@
 """Where a section's text lies in its PDF: from its own heading to the next section's heading, not from page
-to page (docs/3-architecture.md, section 3, steps 2–3). In a textbook most sections begin mid-page."""
+to page. In a textbook most sections begin mid-page."""
 import pymupdf
 import pytest
 

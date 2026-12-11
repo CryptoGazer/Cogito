@@ -1,4 +1,4 @@
-"""What to mark up first (approach 1 of the markup speed-up, docs/reviews/2026-12-10-markup-speed-bench.md).
+"""What to mark up first (approach 1 of the markup speed-up).
 
 A whole textbook takes the setup model about an hour; the person needs a few sections now. The order,
 asked again before every section, so it follows the person while the job runs:

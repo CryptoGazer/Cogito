@@ -1,4 +1,4 @@
-"""Term dictionary — stage 1 of the search (docs/3-architecture.md, section 4).
+"""Term dictionary — stage 1 of the search.
 
 A term's weight is how specific it is: idf across the library's sections times how rare
 it is in everyday English, German and Russian (wordfreq; the most everyday of the three counts).
@@ -42,7 +42,7 @@ def term_weight(term: str, df: int, n_sections: int) -> float:
 
 class Dictionary:
     """Terms are shown as written in the title (one form, lower case) and matched folded: «Parseval’s» finds
-    «parseval's», «GAUSSSCHE» finds «gaußsche», «свертка» finds «свёртка» (docs/bugs.md #16-18). Hit offsets point
+    «parseval's», «GAUSSSCHE» finds «gaußsche», «свертка» finds «свёртка». Hit offsets point
     into the text as given."""
 
     def __init__(self, automaton, entries: dict[str, list[tuple[int, float]]]):
@@ -52,7 +52,7 @@ class Dictionary:
     @classmethod
     def build(cls, rows: list[tuple], n_sections: int) -> "Dictionary":
         """rows: (term, section_id) or (term, section_id, weight). A weight given (not None) is kept as it is — the
-        person set it by hand (docs/bugs.md #49); otherwise the weight follows from how specific the term is."""
+        person set it by hand; otherwise the weight follows from how specific the term is."""
         shown: dict[str, str] = {}  # folded -> the first way it was written
         sections: dict[str, set[int]] = defaultdict(set)
         fixed: dict[tuple[str, int], float] = {}

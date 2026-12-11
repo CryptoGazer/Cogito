@@ -68,7 +68,7 @@ class SectionMarkup:
     prereq_titles: tuple[str, ...]
     same_method_titles: tuple[str, ...] = ()
     dropped_terms: tuple[str, ...] = ()  # removed by clean_terms; shown in previews, never stored
-    # Only introduces or lists what other sections explain (docs/bugs.md #72): searched, never a hook's target.
+    # Only introduces or lists what other sections explain: searched, never a hook's target.
     overview: bool = False
 
 

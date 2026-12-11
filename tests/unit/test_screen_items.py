@@ -96,7 +96,7 @@ def test_items_without_any_known_text_field_are_an_error():
 
 
 def test_bbox_2d_is_qwen3_vl_corners_from_0_to_1000():
-    """Qwen3-VL gives a box as [x1, y1, x2, y2], each from 0 to 1000 of the picture (docs/bugs.md #61)."""
+    """Qwen3-VL gives a box as [x1, y1, x2, y2], each from 0 to 1000 of the picture."""
     item = {"text_seen": "Carnot cycle explained", "bbox_2d": [100, 200, 300, 400]}
     assert parse_items(json.dumps({"items": [item]}), 1280, 619)[0].box == Box(128, 124, 256, 124)
 

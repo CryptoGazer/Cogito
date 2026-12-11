@@ -1,4 +1,4 @@
-"""Case set and metrics for the engine (docs/4-dev-plan.md, T2.8).
+"""Case set and metrics for the engine.
 
 A case: a post, where the person is in their study ("at" — parts of section titles), and the
 expected result: a section title or "none". Metrics:

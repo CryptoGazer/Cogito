@@ -1,5 +1,5 @@
 """Approach 3 of the markup speed-up: the book's own terms without a model — defined terms set in bold
-inside the text and the chapter's Key Terms list (docs/reviews/2026-12-10-markup-speed-bench.md)."""
+inside the text and the chapter's Key Terms list."""
 import pymupdf
 import pytest
 

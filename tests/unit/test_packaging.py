@@ -1,4 +1,4 @@
-"""The package works outside the checkout (docs/bugs.md #56, #57): eval defaults name case sets that exist, and the
+"""The package works outside the checkout: eval defaults name case sets that exist, and the
 wheel carries the default config, the neutral posts, the built hub and the case sets."""
 import os
 import subprocess

@@ -118,7 +118,7 @@ def test_remote_4090_key_comes_from_the_environment(monkeypatch):
 
 @pytest.mark.parametrize("name", ["mac-m2-library", "mac-m2-gpt-oss", "local", "mac-m2-gemma-256"])
 def test_library_embeddings_are_embeddinggemma_with_the_model_card_prompts(name):
-    # owner, 2026-12-10: the embed role of the model basket (docs/4-dev-plan.md), on the FastFlowLM list
+    # owner, 2026-12-10: the embed role of the model basket, on the FastFlowLM list
     role = load_config(profile=name).profile.roles["embed"]
     assert role.model == "embeddinggemma-300m-q8_0"
     assert role.dimensions == 768
@@ -194,7 +194,7 @@ def test_4090_vlm_is_8b_q4_with_a_short_answer_cap(name, monkeypatch):
 
 
 def test_shipped_config_keeps_the_grid_threshold_off():
-    """#26 (docs/test-results.md): on made-up posts grid_bonus 0.25 cut everyday grids with a show 3/10 -> 1/10, but on real
+    """#26: on made-up posts grid_bonus 0.25 cut everyday grids with a show 3/10 -> 1/10, but on real
     YouTube titles (2026-12-11) no everyday grid showed anything even at 0 (0/16) and the hooks were the same at 0, 0.25 and
     0.5. Owner: turn it on only if a measurement proves it - real data did not, so it stays at weight 0."""
     assert load_config().engine.grid_bonus == 0.0
@@ -204,7 +204,7 @@ def test_shipped_config_keeps_the_grid_threshold_off():
 def test_shipped_config_shows_a_hook_from_z_3_with_gemma(name, monkeypatch):
     """Owner, 2026-12-11: z_min = 3.0 with EmbeddingGemma. On real YouTube titles 2.5 gave 1/71 false posts and 2/16
     everyday grids with a show, 3.0 none with the same hooks (8/12); Pasha's Mac set: 16.7 % -> 6.7 % false, right 70.5 %
-    at both (docs/test-results.md, «Gemma против Qwen»)."""
+    at both."""
     monkeypatch.setenv("COGITO_4090_KEY", "test-key")
     monkeypatch.delenv("MOST_ENGINE", raising=False)
     assert load_config(profile=name).engine.z_min == 3.0

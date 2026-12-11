@@ -1,4 +1,4 @@
-"""Weights of active sections — the person's context (docs/3-architecture.md, section 4).
+"""Weights of active sections — the person's context.
 
 A hook may lean on a weak link to what the person studies now, never on a weak link to a
 random chapter. All ids here are section db ids.

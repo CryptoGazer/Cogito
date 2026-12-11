@@ -1,5 +1,4 @@
 """Scoring: is this post a real hook for something the person studies now?
-(docs/3-architecture.md, section 4: "Защита от одного слова", "Добавка от предыдущих постов").
 
 A section passes by one of two routes:
   embed — z ≥ z_eff and the section stands out over the median z by δ (the peak rule);

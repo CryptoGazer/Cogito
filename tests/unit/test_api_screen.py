@@ -82,7 +82,7 @@ def test_ocr_only_skips_the_vlm(client):
 
 
 def huge_header_png(w=20000, h=20000) -> bytes:
-    """A tiny PNG whose header claims a giant picture (a decompression bomb, docs/bugs.md #39)."""
+    """A tiny PNG whose header claims a giant picture (a decompression bomb)."""
     import struct, zlib
     raw = png(1, 1)
     ihdr = struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)

@@ -34,14 +34,6 @@ Thumbs.db
 *.db-wal
 *.db-shm
 
-# Executor scratch (ledgers, briefs)
-
-# Local architecture review
-/docs/reviews/2026-12-10-local-architecture-review.md
-
-# Private teammate hand-offs (shared manually, never committed)
-/docs/library-workplan-private.md
-
 
 # the long background loop is not in git (89 MB); the hub falls back to vapor-loop.mp4
 hub/public/vapor/vapor-loop-long.mp4

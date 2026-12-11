@@ -1,4 +1,4 @@
-"""Crashes found by the deep test (docs/bugs.md #10-13, review B1-B4): the core must not fall over on a
+"""Crashes found by the deep test: the core must not fall over on a
 half-finished ingest, on threads sharing the database, on a broken model server or on bad parameters."""
 import dataclasses
 import json

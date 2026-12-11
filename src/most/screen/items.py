@@ -1,4 +1,4 @@
-"""Screen items (docs/3-architecture.md, section 4, «Понимание поста» and «Несколько постов на экране»).
+"""Screen items.
 
 The VLM answers with `items[]`: one item per visible post, video card or message, with an approximate box in
 the screenshot's pixels. A reel on the whole screen is one item; a YouTube grid is 6-12. The engine scores each
@@ -68,7 +68,7 @@ def _box(v, width: int, height: int) -> Box | None:
     except (KeyError, TypeError, ValueError):
         return None
     if not all(math.isfinite(n) for n in (x, y, w, h)):
-        return None  # NaN or ±1e400 is no box, not the whole screen (docs/bugs.md #38)
+        return None  # NaN or ±1e400 is no box, not the whole screen
     x0, y0 = max(0.0, x), max(0.0, y)
     x1, y1 = min(float(width), x + w), min(float(height), y + h)
     if x1 <= x0 or y1 <= y0:
@@ -78,7 +78,7 @@ def _box(v, width: int, height: int) -> Box | None:
 
 
 def _bbox_2d(v, width: int, height: int) -> Box | None:
-    """Qwen3-VL's box: [x1, y1, x2, y2], each from 0 to 1000 of the picture - not pixels (docs/bugs.md #61)."""
+    """Qwen3-VL's box: [x1, y1, x2, y2], each from 0 to 1000 of the picture - not pixels."""
     if not (isinstance(v, (list, tuple)) and len(v) == 4):
         return None
     try:
@@ -91,7 +91,7 @@ def _bbox_2d(v, width: int, height: int) -> Box | None:
 def _json(raw: str):
     s = (raw or "").strip()
     try:
-        return json.loads(s)  # clean JSON first: a ``` inside a caption is not a fence (docs/bugs.md #38)
+        return json.loads(s)  # clean JSON first: a ``` inside a caption is not a fence
     except ValueError:
         pass
     fence = re.search(r"```(?:json)?\s*(.*?)```", s, re.S)

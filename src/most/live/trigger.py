@@ -1,4 +1,4 @@
-"""When to take a frame, and which one waits for the eyes (docs/3-architecture.md, section 4).
+"""When to take a frame, and which one waits for the eyes.
 
 Grid and feed: a frame after a scroll and ~1 s of quiet (the person stopped on a post). Video: after ~2 s on
 it, then every ~12 s while it plays. Work or any other window: nothing, at once. One frame waits at a time;

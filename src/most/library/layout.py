@@ -1,4 +1,4 @@
-"""Where each section's text lies in its PDF (docs/3-architecture.md, section 3, steps 2–3).
+"""Where each section's text lies in its PDF.
 
 The table of contents gives the page a section starts on, not the place on it, and in a textbook most
 sections begin mid-page, under the end of the previous one (66 of 83 in OpenStax "Introduction to

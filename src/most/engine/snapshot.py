@@ -33,7 +33,7 @@ class LibrarySnapshot:
 
 def _closed(section) -> bool:
     """No hook to it: the person marked it done, or the markup model found it only introduces or lists what other
-    sections explain (docs/bugs.md #72) and the person did not say it is content. Search still finds both."""
+    sections explain and the person did not say it is content. Search still finds both."""
     return section["status"] == "done" or (bool(section["overview"]) and section["kind"] != "content")
 
 
@@ -47,7 +47,7 @@ def load_snapshot(db: sqlite3.Connection, index: VectorIndex) -> LibrarySnapshot
         # The index may be one step behind or ahead of the database (an ingest stopped between embed_missing and
         # rebuild_library, a material deleted before the rebuild): keep only what both sides know.
         info = {r["id"]: r for r in db.execute("select id, title, ord, material_id, status, overview, kind from section")}
-        # A write stopped between two files leaves ids and rows of different lengths (docs/bugs.md #44): such a group
+        # A write stopped between two files leaves ids and rows of different lengths: such a group
         # cannot be matched to its ids, so it counts as absent until the next refresh rebuilds it. Without background
         # (sigma = inf) z is 0: no hook from this library until then, but no crash either.
         sec_group = index.load_aligned("section_ids", "bg_mu", "bg_sigma")
@@ -69,9 +69,9 @@ def load_snapshot(db: sqlite3.Connection, index: VectorIndex) -> LibrarySnapshot
             np.zeros((0, index.dimensions or 1), np.float32)
         edges = tuple((pos[a], pos[b], w) for a, b, w in db.execute("select a, b, weight from edge_sim")
                       if a in pos and b in pos)
-        # a section without chunks (service, or not cut yet) is never matched by its terms (docs/bugs.md #42)
+        # a section without chunks (service, or not cut yet) is never matched by its terms
         with_text = {crow[int(c)][0] for c in chunk_ids}
-        # a weight the person set by hand is the weight the engine uses, 0 included (docs/bugs.md #49)
+        # a weight the person set by hand is the weight the engine uses, 0 included
         terms = [(r[0], r[1], r[2]) for r in db.execute(
                      "select term, section_id, case when source = 'user' then weight end from term")
                  if r[1] in pos and r[1] in with_text]

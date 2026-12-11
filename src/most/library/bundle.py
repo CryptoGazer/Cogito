@@ -1,4 +1,4 @@
-"""Library export and import (owner, 2026-12-10; docs/2-decisions.md, «Экспорт и импорт библиотеки»).
+"""Library export and import (owner, 2026-12-10).
 
 Mark up where a strong model runs (the 4090), carry the library to this laptop or to the demo one.
 
@@ -139,7 +139,7 @@ def export_library(db: sqlite3.Connection, root: Path, out: Path,
                     continue
                 group = idx.load_aligned("chunk_ids", "chunks", "chunk_digests")
                 if not group or "chunks" not in group:
-                    continue  # cut short by a stopped write (docs/bugs.md #44): the target embeds these chunks again
+                    continue  # cut short by a stopped write: the target embeds these chunks again
                 ids = group["chunk_ids"]
                 keep = np.isin(ids, list(chunk_set))
                 z.writestr(f"index/{d.name}/chunk_ids.npy", _npy(ids[keep]))
@@ -216,7 +216,7 @@ def _import(db: sqlite3.Connection, root: Path, bundle: Path, embedder: Embedder
         store = root / "materials"
         store.mkdir(parents=True, exist_ok=True)
         files = {b["id"]: b.get("file") for b in manifest.get("materials", [])}
-        # everything the bundle holds is read and checked before the database changes (docs/bugs.md #41)
+        # everything the bundle holds is read and checked before the database changes
         names = set(z.namelist())
         missing = [f for f in files.values() if f and f not in names]
         if missing:
@@ -250,7 +250,7 @@ def _import(db: sqlite3.Connection, root: Path, bundle: Path, embedder: Embedder
         sec_map: dict[int, int] = {}
         chunk_map: dict[int, int] = {}
         added, replaced = [], []
-        # The database and the vectors change together or not at all (docs/bugs.md #46): the commit waits for the
+        # The database and the vectors change together or not at all: the commit waits for the
         # vector files, and a failure anywhere restores the vector files and drops the book files written for it.
         backup = _index_backup(root)
         written: list[Path] = []
@@ -263,7 +263,7 @@ def _import(db: sqlite3.Connection, root: Path, bundle: Path, embedder: Embedder
                 here = db.execute("select id from subject where name = ?", (s["name"],)).fetchone()
                 if here:
                     subj_map[s["id"]] = int(here[0])
-                    # an empty plan or vibe in the bundle does not erase this machine's (docs/bugs.md #41)
+                    # an empty plan or vibe in the bundle does not erase this machine's
                     db.execute("update subject set plan_text = coalesce(nullif(?, ''), plan_text), "
                                "vibe = coalesce(nullif(?, ''), vibe), lang = coalesce(nullif(?, ''), lang) where id = ?",
                                (s.get("plan_text") or "", s.get("vibe") or "", s.get("lang") or "", here[0]))
@@ -380,7 +380,7 @@ def _index_restore(root: Path, backup: dict[Path, dict[str, bytes]]) -> None:
 
 def _material_path(store: Path, m: dict, name: str | None) -> Path:
     """Where a bundle's book is written: a plain file name built from safe characters only, inside materials/
-    (a crafted file_hash or name like «../../x» must not leave the folder; docs/bugs.md #40)."""
+    (a crafted file_hash or name like «../../x» must not leave the folder)."""
     stem = _SAFE.sub("_", str(m.get("file_hash") or m["id"]))[:16].strip("._ ") or str(m["id"])
     base = Path(name).name.split("-", 1)[-1] if name else str(m.get("title") or m["id"])
     base = _SAFE.sub("_", base).strip("._ ") or "material"

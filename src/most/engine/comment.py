@@ -1,4 +1,4 @@
-"""The comment beside a hook: 1-2 sentences on how the post meets the chapter (M8, docs/4-dev-plan.md).
+"""The comment beside a hook: 1-2 sentences on how the post meets the chapter.
 
 The overlay shows at once with the section's quote; the comment comes after and replaces it. No role, no answer,
 a timeout or an empty answer: the quote stays. The page and the chapter's number come from the data (the panel's

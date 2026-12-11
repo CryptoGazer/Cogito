@@ -2,7 +2,7 @@
 "use strict";
 
 const SETTLE_MS = 1000;      // the screen is still for 1 s after the last scroll
-const SHOW_MS = 10000;       // the overlay goes away by itself (~10 s, docs/2-decisions.md)
+const SHOW_MS = 10000;       // the overlay goes away by itself (~10 s)
 const GAP_MS = 20000;        // not two hooks in a row
 const shown = new Set();     // a card is offered once per page
 let timer = null;

@@ -1,4 +1,4 @@
-"""Chunking inside one section (docs/3-architecture.md, section 3, step 3).
+"""Chunking inside one section.
 
 Tokens are estimated as words × 1.3 — no tokenizer dependency. A chunk never crosses
 its section; it carries the page of its first word.

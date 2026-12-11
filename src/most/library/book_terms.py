@@ -1,5 +1,4 @@
-"""The book's own terms, without a model (approach 3 of the markup speed-up,
-docs/reviews/2026-12-10-markup-speed-bench.md).
+"""The book's own terms, without a model (approach 3 of the markup speed-up).
 
 Textbooks print a defined term in bold where they define it, at the size of the running text, and
 many end a chapter with a Key Terms list: the term in bold, its definition after it. Both are read

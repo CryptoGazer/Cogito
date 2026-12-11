@@ -1,4 +1,4 @@
-"""Engine data types (docs/4-dev-plan.md, T2.1). No logic here."""
+"""Engine data types. No logic here."""
 from __future__ import annotations
 
 from dataclasses import dataclass

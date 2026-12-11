@@ -3,7 +3,7 @@
 The CLI and the API both build their engine here, so they always agree.
 
 The API serves requests from many threads while an upload runs in another: every thread gets its own SQLite
-connection (one connection shared by threads broke under load, docs/bugs.md #11), and a reload swaps the snapshot
+connection (one connection shared by threads broke under load), and a reload swaps the snapshot
 and the engine together under a lock.
 """
 from __future__ import annotations

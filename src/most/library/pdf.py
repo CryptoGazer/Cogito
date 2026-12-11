@@ -1,4 +1,4 @@
-"""PDF: text-layer check and section structure (docs/3-architecture.md, section 3, steps 1–2).
+"""PDF: text-layer check and section structure.
 
 Sections are leaves: the deepest TOC entries, a flat list in reading order, each with the titles of the
 entries above it (its path: "Grundlagen", "Rechensysteme" for "Definition"). Pages are 1-based.
@@ -25,7 +25,7 @@ HEADING_RATIO = 1.2
 # section stays in the structure (the reader shows it) but gets no chunks: an index or a chapter
 # review resembles every topic a little and would steal hooks, search hits and markup time from the
 # sections that explain things. Generic textbook conventions, not tied to any particular book.
-# pdflatex sets ä as the accent and the letter: the text layer says «L¨ange», «¨Ubersicht» (docs/bugs.md #73). Only a
+# pdflatex sets ä as the accent and the letter: the text layer says «L¨ange», «¨Ubersicht». Only a
 # diaeresis right before a vowel is joined; an acute (´) is left alone, it often stands for an apostrophe («it´s»).
 _SPLIT_UMLAUT = re.compile("\u00a8([aeiouyAEIOUY\u0131])")
 

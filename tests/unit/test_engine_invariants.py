@@ -1,4 +1,4 @@
-"""Properties the engine must keep on any library and any post (docs/4-dev-plan.md, T2.7)."""
+"""Properties the engine must keep on any library and any post."""
 import dataclasses
 import zlib
 

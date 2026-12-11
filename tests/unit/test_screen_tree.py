@@ -1,4 +1,4 @@
-"""Card texts from the browser's accessibility tree (option 2, docs/4-dev-plan.md «Очередь 2026-12-11», item 6):
+"""Card texts from the browser's accessibility tree (option 2):
 on a YouTube grid every card's title link carries the exact, full title and its rect on screen (spike 10г). Made-up
 titles; rects as Firefox gives them, in screen pixels; a link's address when the browser gives it."""
 from most.live.kind import Screen

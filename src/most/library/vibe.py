@@ -12,7 +12,7 @@ by its summary, the rest by the mean of its chunks — the same section vectors 
 
 **Closeness of two subjects** = vibe_weight · cos(vibes) + (1 − vibe_weight) · cos(topics); vibe_weight comes from
 config.toml, [library]. Without a vibe on either side it is the topic alone. The recommender uses the table to suggest
-a subject far from the one the person keeps escaping (docs/1-product.md, «Смена предмета», «Застрял»).
+a subject far from the one the person keeps escaping.
 
 The heavy/light label of the subject (subject.vibe) stays as it was.
 """

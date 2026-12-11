@@ -1,4 +1,4 @@
-"""Section background (docs/3-architecture.md, section 4, rule 2).
+"""Section background.
 
 For each section: how similar it usually is to posts about nothing — mean and spread over
 300 neutral posts. The engine then measures similarity in units of this background,

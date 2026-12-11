@@ -2,8 +2,7 @@
 
 `evaluate_screen` takes every post seen on one screenshot (a YouTube grid, 2–3 Telegram posts) and scores
 them together: one embedding request, (posts × sections) matrices. The item with the largest evidence wins
-and its decision is the screen's; every item also keeps the decision it would get alone
-(docs/3-architecture.md, section 4, «Несколько постов на экране»). `evaluate` is a screen of one post.
+and its decision is the screen's; every item also keeps the decision it would get alone. `evaluate` is a screen of one post.
 
 Never raises on bad input or a model failure: it waits and names the reason.
 The same functions serve tests, the CLI (`most probe`) and the API (`/api/probe`).

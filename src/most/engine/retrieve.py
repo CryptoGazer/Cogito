@@ -1,4 +1,4 @@
-"""Stage 1 (dictionary) and stage 2 (embedding) of the search (docs/3-architecture.md, section 4)."""
+"""Stage 1 (dictionary) and stage 2 (embedding) of the search."""
 from __future__ import annotations
 
 import dataclasses
@@ -35,7 +35,7 @@ def query_parts(post: Post, max_words: int) -> tuple[str, int]:
     """The text that is embedded — topic, text, formulas; whitespace collapsed; first `max_words` words, at most
     max_words × CHARS_PER_WORD characters — and where the post itself (text and formulas) starts in it.
     Term hits and content words come from this same text, so a hit's offsets point into it and a term the model
-    never saw cannot lead to a section (docs/bugs.md #14-15)."""
+    never saw cannot lead to a section."""
     topic = post.topic.split()[:max_words]
     body = (post.text.split() + " ".join(post.formulas).split())[:max_words - len(topic)]
     head = " ".join(topic)
@@ -55,7 +55,7 @@ def similarities(queries: np.ndarray, chunk_embs: np.ndarray) -> np.ndarray:
     20 000 chunks x 10 posts: 41 ms, against 199 ms for the float64 product it replaces (that one copied the whole
     chunk matrix to float64 on every call).
     Query vectors of another length than the library's mean the server now runs another model under the same
-    name: ModelError, so the engine waits instead of crashing (docs/bugs.md #12)."""
+    name: ModelError, so the engine waits instead of crashing."""
     q = np.asarray(queries, dtype=np.float32)
     e = np.ascontiguousarray(chunk_embs, dtype=np.float32)
     if e.shape[0] and (q.ndim != 2 or q.shape[1] != e.shape[1]):

@@ -32,7 +32,7 @@ timeout_s = 10
 
 # MacBook M2 16 GB library development: a dedicated llama-server on Metal.
 # Embeddings (owner, 2026-12-10): EmbeddingGemma-300M, the model of the role in the model basket
-# (docs/4-dev-plan.md) and on the FastFlowLM list for the demo NPU. Start it with scripts/run-embeddinggemma-mac.sh.
+# and on the FastFlowLM list for the demo NPU. Start it with scripts/run-embeddinggemma-mac.sh.
 # The prompts are the model card's: "title: … | text: " before a chunk, "task: search result | query: " before a
 # post or a query. The title is the section's full path. The server alias includes the exact quantization.
 [profiles.mac-m2-library]
@@ -65,9 +65,9 @@ doc_prefix = "title: {subject} › {material} › {title} | text: "
 query_prefix = "task: search result | query: "
 
 # The comment (owner, 2026-12-11): the markup's Qwen4-35B-A3B on the 4090, no thinking, 1-2 sentences.
-# Without the tunnel the overlay keeps the section's quote (docs/4-dev-plan.md, M8).
+# Without the tunnel the overlay keeps the section's quote.
 [profiles.demo-local.roles.comment]
-start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel (docs/3-architecture.md, section 5)"
+start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel"
 model = "qwen4-35b-a3b"
 base_url = "http://127.0.0.1:13308/v1"
 api_key = "env:COGITO_4090_KEY"   # the tunnel's key; the embeddings here need none
@@ -91,7 +91,7 @@ doc_prefix = "Subject: {subject}\nMaterial: {material}\nSection: {title}\n\n"
 query_prefix = "Instruct: Given a study-related query, social-media post, or on-screen item, retrieve passages from the user's study materials that explain the same concept, mechanism, formula, or skill. Ignore superficial word overlap and prefer genuinely relevant educational material.\nQuery: "
 
 # EmbeddingGemma with its vectors cut to the first 256 numbers (the model is trained for it): a third of the memory
-# and time, for the demo laptop if 768 does not fit (docs/4-dev-plan.md). Same server as mac-m2-library.
+# and time, for the demo laptop if 768 does not fit. Same server as mac-m2-library.
 [profiles.mac-m2-gemma-256]
 base_url = "http://127.0.0.1:13307/v1"
 api_key = "none"
@@ -136,8 +136,8 @@ max_tokens = 4096
 reasoning_effort = "low"
 json_output = true
 
-# The same Mac with gpt-oss-20b (MXFP4, ~12.1 GB, MoE: ~3.6B active of 21B) as the markup model: approach 5
-# of docs/reviews/2026-12-10-markup-speed-bench.md. Start it with MOST_SETUP_CPU_MOE=4
+# The same Mac with gpt-oss-20b (MXFP4, ~12.1 GB, MoE: ~3.6B active of 21B) as the markup model.
+# Start it with MOST_SETUP_CPU_MOE=4
 # scripts/run-gpt-oss-setup-mac.sh (16 GB: the whole model does not fit the GPU). Measured on 8 OpenStax
 # sections: 19.6 s per section instead of 61 s (27B), same Key Terms, but almost no prereq links at low
 # effort. It writes LaTeX \( \) inside JSON strings, so the JSON grammar is on (0/3 -> 3/3 valid).
@@ -174,7 +174,7 @@ max_tokens = 4096
 reasoning_effort = "low"
 json_output = true
 
-# Shared 4090: only through an SSH tunnel to 127.0.0.1:13306 (docs/3-architecture.md, section 5).
+# Shared 4090: only through an SSH tunnel to 127.0.0.1:13306.
 # A role may override base_url when its model runs as a separate llama-server process.
 [profiles.remote-4090]
 base_url = "http://127.0.0.1:13306/v1"
@@ -191,7 +191,7 @@ library_text = true
 # EmbeddingGemma-300M (owner, 2026-12-10): the 4090's embedding server serves ggml-org/embeddinggemma-300M-GGUF:Q8_0
 # under this alias, with the flags of scripts/run-embeddinggemma-mac.sh.
 [profiles.remote-4090.roles.embed]
-start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel (docs/3-architecture.md, section 5)"
+start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel"
 base_url = "http://127.0.0.1:13307/v1"
 model = "embeddinggemma-300m-q8_0"
 timeout_s = 120
@@ -201,7 +201,7 @@ doc_prefix = "title: {subject} › {material} › {title} | text: "
 query_prefix = "task: search result | query: "
 
 [profiles.remote-4090.roles.comment]
-start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel (docs/3-architecture.md, section 5)"
+start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel"
 model = "qwen3-4b"
 timeout_s = 10
 
@@ -210,7 +210,7 @@ timeout_s = 10
 # +64 % of the author's Key Terms on gpt-oss). Rule: prompt tokens (~ bytes / 3) + the answer must fit the server's
 # slot - on the 4090 4 slots of 8K. With thinking on (max_tokens 6144) 6000 bytes; without long thinking 12 000.
 [profiles.remote-4090.roles.setup]
-start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel (docs/3-architecture.md, section 5)"
+start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel"
 model = "qwen3.8-27b-ud-q4_k_m"
 base_url = "http://127.0.0.1:13308/v1"   # 4090 :18308 through the tunnel; one markup model at a time
 timeout_s = 600
@@ -219,9 +219,9 @@ thinking = true
 prompt_bytes = 6000
 
 # The comment (owner, 2026-12-11): the markup's Qwen4-35B-A3B on the 4090, no thinking, 1-2 sentences.
-# Without the tunnel the overlay keeps the section's quote (docs/4-dev-plan.md, M8).
+# Without the tunnel the overlay keeps the section's quote.
 [profiles.remote-4090-qwen35.roles.comment]
-start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel (docs/3-architecture.md, section 5)"
+start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel"
 model = "qwen4-35b-a3b"
 base_url = "http://127.0.0.1:13308/v1"
 timeout_s = 8
@@ -231,7 +231,7 @@ thinking = false
 # The vibe (library/vibe.py) by gpt-oss-20b low, on the markup port: one markup model at a time, so after the
 # 27B's markup start gpt-oss and run `most vibe` (scripts/eval_vibe.py, 2026-12-11: 94 % against 78 %).
 [profiles.remote-4090.roles.vibe]
-start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel (docs/3-architecture.md, section 5)"
+start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel"
 model = "gpt-oss-20b"
 base_url = "http://127.0.0.1:13308/v1"
 timeout_s = 300
@@ -240,7 +240,7 @@ reasoning_effort = "low"
 json_output = true
 
 [profiles.remote-4090.roles.vlm]
-start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel (docs/3-architecture.md, section 5)"
+start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel"
 # VLM basket 2026-12-11: Q4_K_M keeps Q8_0 quality at 1.55x speed; a looping answer stops at the cap -> OCR.
 model = "qwen3-vl-8b-q4"
 timeout_s = 20
@@ -255,7 +255,7 @@ api_key = "env:COGITO_4090_KEY"
 library_text = true
 
 [profiles.remote-4090-gptoss.roles.embed]
-start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel (docs/3-architecture.md, section 5)"
+start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel"
 model = "embeddinggemma-300m-q8_0"
 base_url = "http://127.0.0.1:13307/v1"
 timeout_s = 120
@@ -265,7 +265,7 @@ doc_prefix = "title: {subject} › {material} › {title} | text: "
 query_prefix = "task: search result | query: "
 
 [profiles.remote-4090-gptoss.roles.setup]
-start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel (docs/3-architecture.md, section 5)"
+start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel"
 model = "gpt-oss-20b"
 base_url = "http://127.0.0.1:13308/v1"
 timeout_s = 900
@@ -277,7 +277,7 @@ prompt_bytes = 12000   # no long thinking: the 8K slot holds it and the answer
 
 # The vibe by the same gpt-oss as the markup.
 [profiles.remote-4090-gptoss.roles.vibe]
-start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel (docs/3-architecture.md, section 5)"
+start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel"
 model = "gpt-oss-20b"
 base_url = "http://127.0.0.1:13308/v1"
 timeout_s = 300
@@ -286,7 +286,7 @@ reasoning_effort = "low"
 json_output = true
 
 [profiles.remote-4090-gptoss.roles.vlm]
-start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel (docs/3-architecture.md, section 5)"
+start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel"
 # VLM basket 2026-12-11: Q4_K_M keeps Q8_0 quality at 1.55x speed; a looping answer stops at the cap -> OCR.
 model = "qwen3-vl-8b-q4"
 timeout_s = 20
@@ -301,7 +301,7 @@ api_key = "env:COGITO_4090_KEY"
 library_text = true
 
 [profiles.remote-4090-qwen35.roles.embed]
-start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel (docs/3-architecture.md, section 5)"
+start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel"
 model = "embeddinggemma-300m-q8_0"
 base_url = "http://127.0.0.1:13307/v1"
 timeout_s = 120
@@ -311,7 +311,7 @@ doc_prefix = "title: {subject} › {material} › {title} | text: "
 query_prefix = "task: search result | query: "
 
 [profiles.remote-4090-qwen35.roles.setup]
-start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel (docs/3-architecture.md, section 5)"
+start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel"
 model = "qwen4-35b-a3b"
 base_url = "http://127.0.0.1:13308/v1"
 timeout_s = 900
@@ -323,7 +323,7 @@ prompt_bytes = 12000   # no long thinking: the 8K slot holds it and the answer
 # The vibe (library/vibe.py) by gpt-oss-20b low, on the markup port: one markup model at a time, so after the
 # 27B's markup start gpt-oss and run `most vibe` (scripts/eval_vibe.py, 2026-12-11: 94 % against 78 %).
 [profiles.remote-4090-qwen35.roles.vibe]
-start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel (docs/3-architecture.md, section 5)"
+start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel"
 model = "gpt-oss-20b"
 base_url = "http://127.0.0.1:13308/v1"
 timeout_s = 300
@@ -332,7 +332,7 @@ reasoning_effort = "low"
 json_output = true
 
 [profiles.remote-4090-qwen35.roles.vlm]
-start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel (docs/3-architecture.md, section 5)"
+start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel"
 # VLM basket 2026-12-11: Q4_K_M keeps Q8_0 quality at 1.55x speed; a looping answer stops at the cap -> OCR.
 model = "qwen3-vl-8b-q4"
 timeout_s = 20
@@ -340,7 +340,7 @@ max_tokens = 1024
 
 # Library: how close two subjects are = vibe_weight * closeness of their vibes (how each is studied, in the setup
 # model's own words, embedded) + (1 - vibe_weight) * closeness of their topics (mean of their section vectors).
-# library/vibe.py; the recommender uses it to suggest another subject (docs/1-product.md, «Смена предмета»).
+# library/vibe.py; the recommender uses it to suggest another subject.
 [library]
 vibe_weight = 0.5
 # The markup model marks overviews (a chapter introduction, an outline, goals) - searched, never a hook's target
@@ -352,7 +352,7 @@ overview_max_words = 1000
 
 [engine]
 # #26 (2026-12-11): 0.25 helped only on made-up posts; on real YouTube titles no everyday grid showed anything even at 0
-# (0/16) and hooks were the same at 0 / 0.25 / 0.5 - not proven, so weight 0 (docs/test-results.md).
+# (0/16) and hooks were the same at 0 / 0.25 / 0.5 - not proven, so weight 0.
 grid_bonus = 0.0
 
 # Engine values come from here, not from code (the code's defaults only serve tests). Three ways to set them:
@@ -360,14 +360,14 @@ grid_bonus = 0.0
 #   2. [profiles.<name>.engine], for one profile: z depends on its embedding model, so a threshold may too;
 #   3. MOST_ENGINE="z_min=3.5 delta=1.0" in the environment, for one run, over both, without editing a file.
 # The hub's Probe moves them live (PUT /api/params) until a restart. Sweeps: scripts/eval_hooks.py --z-min ... --delta
-# ... and most eval sweep --z-min ... --delta ... (docs/test-results.md, embed, has both variants measured).
+# ... and most eval sweep --z-min ... --delta ...
 # z_min = 3.0 (owner, 2026-12-11) with EmbeddingGemma. Pasha, 2026-12-11, dev library of 3 materials:
 #   z_min = 2.5: 16.7 % false hooks on unrelated posts, on-topic right 70.5 %
 #   z_min = 3.0:  6.7 % false hooks,                    on-topic right 70.5 %
 #   z_min = 3.5:  1.7 % false hooks,                    on-topic right 70.5 %
 # (measured again after Timur's w_mid = w_min = 1, the same numbers)
 # Timur, 2026-12-11, real English YouTube titles, stand library: 2.5 -> 1/71 false posts and 2/16 everyday grids with a
-# show; 3.0 and 3.5 -> none; hooks 8/12 at all three (docs/test-results.md, «Gemma против Qwen»).
+# show; 3.0 and 3.5 -> none; hooks 8/12 at all three.
 z_min = 3.0
 
 # Recommender (owner, 2026-12-11: only variant 2, PageRank, and it is the one that acts - no comparison run).
