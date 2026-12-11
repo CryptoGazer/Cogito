@@ -276,3 +276,24 @@ def test_unknown_recommender_is_refused(tmp_path, monkeypatch):
     monkeypatch.delenv("MOST_RECOMMENDER", raising=False)
     with pytest.raises(ConfigError, match="recommender"):
         load_config(write(tmp_path, BASE + '\n[recommender]\nvariant = "gp"\n'))
+
+
+def test_a_role_key_from_a_missing_variable_keeps_the_profile(tmp_path, monkeypatch):
+    # demo-local: the embeddings here (key "none"), the comment through the 4090 tunnel with its key (M8, TC.1)
+    monkeypatch.delenv("MOST_TEST_ROLE_KEY", raising=False)
+    cfg = load_config(write(tmp_path, BASE + '\n[profiles.local.roles.vlm]\nmodel = "v"\napi_key = "env:MOST_TEST_ROLE_KEY"\n'))
+    assert cfg.profile.api_key == "lemonade"
+    assert cfg.profile.roles["vlm"].api_key == "env:MOST_TEST_ROLE_KEY"
+
+
+@pytest.mark.parametrize("name", ["remote-4090-qwen35", "demo-local"])
+def test_the_comment_is_the_markup_35b_on_the_4090(name, monkeypatch):
+    # owner, 2026-12-11: the comment on the 4090, the same Qwen4-35B-A3B server as the markup, no thinking
+    monkeypatch.setenv("COGITO_4090_KEY", "test-key")
+    profile = load_config(profile=name).profile
+    role = profile.roles["comment"]
+    assert role.model == "qwen4-35b-a3b" and role.thinking is False
+    assert role.max_tokens == 120 and role.timeout_s == 8
+    assert profile.url_for("comment") == "http://127.0.0.1:13308/v1"
+    if name == "demo-local":
+        assert role.api_key == "env:COGITO_4090_KEY"

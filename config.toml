@@ -64,6 +64,17 @@ dimensions = 768
 doc_prefix = "title: {subject} › {material} › {title} | text: "
 query_prefix = "task: search result | query: "
 
+# The comment (owner, 2026-12-11): the markup's Qwen4-35B-A3B on the 4090, no thinking, 1-2 sentences.
+# Without the tunnel the overlay keeps the section's quote (docs/4-dev-plan.md, M8).
+[profiles.demo-local.roles.comment]
+start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel (docs/3-architecture.md, section 5)"
+model = "qwen4-35b-a3b"
+base_url = "http://127.0.0.1:13308/v1"
+api_key = "env:COGITO_4090_KEY"   # the tunnel's key; the embeddings here need none
+timeout_s = 8
+max_tokens = 120
+thinking = false
+
 # Comparison only: the former library embeddings, Qwen3-Embedding-4B Q8_0 (2560 numbers), with
 # scripts/run-qwen-embedding-mac.sh. Deleted from the Mac on 2026-12-11 (owner); the script downloads it again (4.28 GB).
 [profiles.mac-m2-qwen-embed]
@@ -206,6 +217,16 @@ timeout_s = 600
 max_tokens = 6144
 thinking = true
 prompt_bytes = 6000
+
+# The comment (owner, 2026-12-11): the markup's Qwen4-35B-A3B on the 4090, no thinking, 1-2 sentences.
+# Without the tunnel the overlay keeps the section's quote (docs/4-dev-plan.md, M8).
+[profiles.remote-4090-qwen35.roles.comment]
+start = "on the 4090: <remote-dir>/most/run/servers.sh start, then the SSH tunnel (docs/3-architecture.md, section 5)"
+model = "qwen4-35b-a3b"
+base_url = "http://127.0.0.1:13308/v1"
+timeout_s = 8
+max_tokens = 120
+thinking = false
 
 # The vibe (library/vibe.py) by gpt-oss-20b low, on the markup port: one markup model at a time, so after the
 # 27B's markup start gpt-oss and run `most vibe` (scripts/eval_vibe.py, 2026-12-11: 94 % against 78 %).

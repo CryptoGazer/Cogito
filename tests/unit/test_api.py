@@ -201,3 +201,49 @@ def test_a_done_chapter_is_never_shown_and_can_be_reopened(client, tmp_path):
 def test_marking_an_unknown_chapter_is_404_and_a_bad_status_is_422(client):
     assert client.patch("/api/sections/999/status", json={"status": "done"}).status_code == 404
     assert client.patch("/api/sections/999/status", json={"status": "finished"}).status_code == 422
+
+
+class FakeComment:
+    """A comment role that answers at once (M8, TC.3)."""
+
+    def __init__(self, answer="The post is about RSA keys; the chapter shows why the modulus is a product of primes."):
+        self.answer, self.prompts = answer, []
+
+    def chat(self, role, messages, **kw):
+        self.prompts.append(messages)
+        return self.answer
+
+    def probe(self, role, timeout=None):
+        return True, "running"
+
+
+def commented_client(data_dir, monkeypatch, comment):
+    monkeypatch.setenv("MOST_PROFILE", "fake")
+    app = create_app(comment=comment)
+    return TestClient(app)
+
+
+def test_the_comment_comes_from_the_comment_role(data_dir, monkeypatch, tmp_path):
+    fake = FakeComment()
+    with commented_client(data_dir, monkeypatch, fake) as c:
+        upload(c, pf.with_toc(tmp_path / "crypto.pdf"))
+        answer = c.post("/api/probe", json={"text": RSA_POST}).json()
+        sid, cid = answer["section"]["id"], answer["decision"]["chunk_id"]
+        out = c.post("/api/comment", json={"text": RSA_POST, "section_id": sid, "chunk_id": cid}).json()
+        assert out["source"] == "model" and out["text"] == fake.answer
+        user = fake.prompts[0][1]["content"]
+        assert RSA_POST in user and "RSA" in user
+        assert c.get("/api/capabilities").json()["comment"] == "real"
+
+
+def test_without_a_comment_role_the_overlay_keeps_its_quote(client, tmp_path):
+    upload(client, pf.with_toc(tmp_path / "crypto.pdf"))
+    sid = client.get("/api/library").json()["subjects"][0]["materials"][0]["sections"][1]["id"]
+    out = client.post("/api/comment", json={"text": RSA_POST, "section_id": sid, "chunk_id": None}).json()
+    assert out["source"] == "none" and out["reason"] == "no comment role"
+    assert client.get("/api/capabilities").json()["comment"] == "stub"
+
+
+def test_a_comment_needs_a_known_section_and_a_post(client):
+    assert client.post("/api/comment", json={"text": RSA_POST, "section_id": 999999}).status_code == 404
+    assert client.post("/api/comment", json={"text": "  ", "section_id": 1}).status_code == 422

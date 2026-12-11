@@ -334,3 +334,44 @@ def test_truncate_must_fit_inside_the_vector(tmp_path, truncate):
                    f'model = "e"\ndimensions = 768\ntruncate = {truncate}\n', encoding="utf-8")
     with pytest.raises(ConfigError, match="truncate"):
         load_config(cfg)
+
+
+def two_key_profile():
+    return Profile(name="t", base_url="http://srv/v1", api_key="none",
+                   roles={"embed": RoleCfg(model="emb", timeout_s=1, dimensions=2),
+                          "comment": RoleCfg(model="llm", timeout_s=1, base_url="http://tun/v1",
+                                             api_key="env:MOST_TEST_ROLE_KEY")})
+
+
+def test_a_role_key_overrides_the_profile_key(monkeypatch):
+    monkeypatch.setenv("MOST_TEST_ROLE_KEY", "abc")
+    seen = {}
+
+    def handler(request):
+        seen[(request.method, request.url.host, request.url.path)] = request.headers["authorization"]
+        if request.method == "GET":
+            return httpx.Response(200, json={"data": [{"id": "llm"}]})
+        if request.url.path.endswith("/embeddings"):
+            return embedding_handler([])(request)
+        if json.loads(request.content).get("stream"):
+            return httpx.Response(200, text='data: {"choices":[{"delta":{"content":"hi"}}]}\n\ndata: [DONE]\n\n')
+        return httpx.Response(200, json={"choices": [{"message": {"content": "hi"}}]})
+
+    c = client_with(handler, two_key_profile())
+    assert c.chat("comment", [{"role": "user", "content": "x"}]) == "hi"
+    assert "".join(c.stream_chat("comment", [{"role": "user", "content": "x"}])) == "hi"
+    assert c.probe("comment") == (True, "running")
+    c.embed_query("q")
+    assert seen[("POST", "tun", "/v1/chat/completions")] == "Bearer abc"
+    assert seen[("GET", "tun", "/v1/models")] == "Bearer abc"
+    assert seen[("POST", "srv", "/v1/embeddings")] == "Bearer none"
+
+
+def test_a_role_key_from_a_missing_variable_only_stops_that_role(monkeypatch):
+    monkeypatch.delenv("MOST_TEST_ROLE_KEY", raising=False)
+    c = client_with(lambda r: httpx.Response(200, json={"choices": [{"message": {"content": "hi"}}]}), two_key_profile())
+    with pytest.raises(ModelError, match="MOST_TEST_ROLE_KEY.*not set"):
+        c.chat("comment", [{"role": "user", "content": "x"}])
+    ok, detail = c.probe("comment")
+    assert not ok and "MOST_TEST_ROLE_KEY" in detail and "not set" in detail
+    assert not c.check()["comment"].ok

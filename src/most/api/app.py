@@ -26,6 +26,7 @@ from most.engine.pipeline import Engine, decision_to_json
 from most.engine.recommend import make_recommender
 from most.library.ingest import is_service, set_section_kind
 from most.library.textfiles import text_kind
+from most.engine.comment import Commenter
 from most.library.markup import MarkupError
 from most.library.markup_service import LibraryMarkup, collect_tasks, job_data
 from most.library.markup_store import section_data
@@ -62,6 +63,12 @@ class ProbeIn(BaseModel):
 
 class FeedCardsIn(BaseModel):
     titles: list[str]
+
+
+class CommentIn(BaseModel):
+    text: str
+    section_id: int
+    chunk_id: int | None = None
 
 
 class ActiveIn(BaseModel):
@@ -117,7 +124,7 @@ def _params_from(base: EngineParams, override: dict | None) -> EngineParams:
         raise HTTPException(422, str(e)) from e
 
 
-def create_app(*, setup=None) -> FastAPI:
+def create_app(*, setup=None, comment=None) -> FastAPI:
     rt = Runtime.open()
     model_http = None
     profile = rt.cfg.profile
@@ -133,6 +140,11 @@ def create_app(*, setup=None) -> FastAPI:
     if setup is None and "setup" in profile.roles and gets_library_text("setup"):
         model_http = httpx.Client()
         setup = ModelClient(profile, model_http)
+    # The comment (M8): the role's client - the 4090's 35B through the tunnel; none: the overlay keeps its quote.
+    if comment is None and "comment" in profile.roles and gets_library_text("comment"):
+        comment = ModelClient(profile, model_http or httpx.Client())
+        model_http = model_http or comment.http
+    commenter = Commenter(comment)
     index_lock = threading.Lock()
     local_index = isinstance(rt.embedder, FakeEmbedder) or gets_library_text("embed")
     markup = LibraryMarkup(rt, setup, index_lock, local_index=local_index)
@@ -179,6 +191,12 @@ def create_app(*, setup=None) -> FastAPI:
             detail += f"; start it: {out['start']}"
         return {**out, "ok": ok, "detail": detail}
 
+    def comment_state() -> str:
+        if comment is None:
+            return "stub"
+        probe = getattr(comment, "probe", None)
+        return "real" if (probe("comment", timeout=2.0)[0] if probe else True) else "offline"
+
     def markup_running() -> bool:
         return setup is not None and role_status("setup")["ok"]
 
@@ -189,7 +207,7 @@ def create_app(*, setup=None) -> FastAPI:
                 "embed_model_id": rt.embedder.model_id, "embed_dimensions": rt.embedder.dimensions,
                 "recommender": rt.engine.recommender.name, "vlm": "real" if app.state.screen_vlm else "stub",
                 "ocr": "windows" if app.state.screen_ocr else "none",
-                "comment": "stub", "markup": markup_state,
+                "comment": comment_state(), "markup": markup_state,
                 "live": "stub", "reader": "embedpdf", "profile": rt.cfg.profile.name}
 
     @app.get("/api/status")
@@ -680,6 +698,26 @@ def create_app(*, setup=None) -> FastAPI:
             if r is not None and ch is not None:
                 section = {**dict(r), "page": ch["page"], "chunk_text": ch["text"]}
         return {"decision": decision_to_json(d), "section": section}
+
+    @app.post("/api/comment")
+    def comment_on(body: CommentIn):
+        """1-2 sentences beside a shown hook, after the overlay is up; source "none" keeps the overlay's quote."""
+        post = body.text.strip()
+        if not post:
+            raise HTTPException(422, "the post's text is empty")
+        r = rt.db.execute("select s.title, s.summary, s.path, m.title as material from section s "
+                          "join material m on m.id = s.material_id where s.id = ?", (body.section_id,)).fetchone()
+        if r is None:
+            raise HTTPException(404, "no such section")
+        ch = rt.db.execute("select text from chunk where id = ? and section_id = ?",
+                           (body.chunk_id, body.section_id)).fetchone() if body.chunk_id is not None else None
+        if ch is None:
+            ch = rt.db.execute("select text from chunk where section_id = ? order by id limit 1",
+                               (body.section_id,)).fetchone()
+        path = " › ".join(x for x in (r["material"], r["path"], r["title"]) if x)  # path: the parents
+        out = commenter.comment(post, path, r["summary"] or "", ch["text"] if ch else "",
+                                key=(body.section_id, body.chunk_id))
+        return dataclasses.asdict(out)
 
     @app.post("/api/probe/cards")
     def probe_cards(body: FeedCardsIn):

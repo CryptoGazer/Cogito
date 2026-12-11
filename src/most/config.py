@@ -41,6 +41,9 @@ class RoleCfg:
     # chat roles: the most bytes of one markup prompt (instructions, metadata and the section's text). The server's
     # slot must hold it and the answer: 3600 fits a 4K slot (the Mac's 27B, 4 slots of 16K); the 4090 reads more.
     prompt_bytes: int = 3600
+    # this role's own key ("env:NAME" read when the role is called); None = the profile's. demo-local: the embeddings
+    # here, the comment through the 4090 tunnel with its key - a missing variable stops only that role (M8, TC.1)
+    api_key: str | None = None
 
 
 @dataclass(frozen=True)
@@ -52,6 +55,11 @@ class Profile:
     # May the hub send the library's text (markup, index refresh) to this profile's servers? None: only to a server
     # on this machine. An SSH tunnel looks like this machine, so a profile that tunnels elsewhere says it (#65).
     library_text: bool | None = None
+
+    def key_for(self, role: str) -> str:
+        """The key a role's requests carry. Raises ConfigError if the role's key is an unset environment variable."""
+        r = self.roles.get(role)
+        return _resolve_key(r.api_key) if r and r.api_key else self.api_key
 
     def url_for(self, role: str) -> str:
         r = self.roles.get(role)

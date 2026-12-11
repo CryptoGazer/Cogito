@@ -11,7 +11,7 @@ from typing import Iterator, Protocol
 import httpx
 import numpy as np
 
-from most.config import Profile, RoleCfg
+from most.config import ConfigError, Profile, RoleCfg
 from most.models.fake import FakeEmbedder
 
 class ModelError(Exception):
@@ -77,10 +77,16 @@ class ModelClient:
             raise ModelError(f"role {role!r} is not configured in profile {self.profile.name!r}")
         return r
 
+    def _key(self, role: str) -> str:
+        try:
+            return self.profile.key_for(role)
+        except ConfigError as e:
+            raise ModelError(f"{role}: {e}") from e
+
     def _post(self, role: str, path: str, body: dict) -> dict:
         r = self._role(role)
         url = self.profile.url_for(role).rstrip("/") + path
-        headers = {"Authorization": f"Bearer {self.profile.api_key}"}
+        headers = {"Authorization": f"Bearer {self._key(role)}"}
         try:
             resp = self.http.post(url, json=body, headers=headers, timeout=r.timeout_s)
         except httpx.TimeoutException as e:
@@ -199,9 +205,9 @@ class ModelClient:
         r = self._role(role)
         url = self.profile.url_for(role).rstrip("/") + "/chat/completions"
         body = {**self._chat_body(role, messages, kw), "stream": True}
+        headers = {"Authorization": f"Bearer {self._key(role)}"}
         try:
-            with self.http.stream("POST", url, json=body, timeout=r.timeout_s,
-                                  headers={"Authorization": f"Bearer {self.profile.api_key}"}) as resp:
+            with self.http.stream("POST", url, json=body, timeout=r.timeout_s, headers=headers) as resp:
                 if resp.status_code >= 400:
                     raise ModelError(f"{role}: HTTP {resp.status_code} from {url}")
                 for line in resp.iter_lines():
@@ -223,8 +229,12 @@ class ModelClient:
             return False, "not in this profile"
         url = self.profile.url_for(role).rstrip("/")
         try:
+            key = self._key(role)
+        except ModelError as e:
+            return False, str(e)
+        try:
             resp = self.http.get(url + "/models", timeout=timeout or r.timeout_s,
-                                 headers={"Authorization": f"Bearer {self.profile.api_key}"})
+                                 headers={"Authorization": f"Bearer {key}"})
             resp.raise_for_status()
             ids = sorted(m["id"] for m in resp.json().get("data", []))
         except Exception:  # noqa: BLE001 — unreachable, refused, or not an OpenAI-style server
@@ -241,11 +251,16 @@ class ModelClient:
         listed: dict[str, set[str] | str] = {}
         for role, r in self.profile.roles.items():
             base = self.profile.url_for(role).rstrip("/")
+            try:
+                key = self._key(role)
+            except ModelError as e:
+                out[role] = RoleStatus(role, r.model, False, str(e))
+                continue
             if base not in listed:
                 try:
                     t0 = time.perf_counter()
                     resp = self.http.get(base + "/models", timeout=r.timeout_s,
-                                         headers={"Authorization": f"Bearer {self.profile.api_key}"})
+                                         headers={"Authorization": f"Bearer {key}"})
                     resp.raise_for_status()
                     listed[base] = {m["id"] for m in resp.json().get("data", [])}
                 except Exception as e:  # noqa: BLE001 — reported, not raised
