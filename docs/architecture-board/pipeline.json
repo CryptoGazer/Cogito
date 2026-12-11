@@ -1,0 +1,613 @@
+{
+ "meta": {
+  "W": 2200,
+  "H": 1330,
+  "OX": 40,
+  "OY": 220,
+  "title": "Cogito — конвейер"
+ },
+ "els": [
+  {
+   "id": "t1",
+   "data": {
+    "type": "text",
+    "size": "title",
+    "x": 0,
+    "y": -170,
+    "text": "Cogito — конвейер"
+   }
+  },
+  {
+   "id": "t2",
+   "data": {
+    "type": "text",
+    "size": "body",
+    "x": 0,
+    "y": -96,
+    "wrap": 1500,
+    "text": "Тот же Cogito, но крупными блоками: что происходит и в каком порядке. Три полосы — по тому, как часто это работает. Детали каждого блока — на странице «Архитектура». Тёмные блоки — где работают модели, остальное — правила и numpy. **Клик по любому блоку — подробное объяснение простыми словами внизу страницы.**"
+   }
+  },
+  {
+   "id": "c1",
+   "data": {
+    "type": "container",
+    "x": 0,
+    "y": 0,
+    "w": 2120,
+    "h": 190,
+    "text": "1 · Настройка — раз в семестр, не спеша"
+   }
+  },
+  {
+   "id": "n1",
+   "data": {
+    "type": "shape",
+    "kind": "rounded",
+    "color": "gray",
+    "size": "body",
+    "x": 24,
+    "y": 40,
+    "w": 220,
+    "h": 110,
+    "text": "**Материалы и планы**\nPDF с текстом, папки с кодом; «что я делаю» своими словами"
+   }
+  },
+  {
+   "id": "n2",
+   "data": {
+    "type": "shape",
+    "kind": "rounded",
+    "color": "gray",
+    "size": "body",
+    "x": 294,
+    "y": 40,
+    "w": 220,
+    "h": 110,
+    "text": "**Разбор**\nоглавление → разделы → фрагменты со страницами; задачи в листках"
+   }
+  },
+  {
+   "id": "n3",
+   "data": {
+    "type": "shape",
+    "kind": "rounded",
+    "color": "ink",
+    "size": "body",
+    "x": 564,
+    "y": 40,
+    "w": 220,
+    "h": 110,
+    "text": "**Понимание**\nэмбеддинги и граф — сразу; термины, пререквизиты, вайб — в фоне"
+   }
+  },
+  {
+   "id": "n4",
+   "data": {
+    "type": "shape",
+    "kind": "database",
+    "color": "gray",
+    "size": "body",
+    "x": 844,
+    "y": 40,
+    "w": 220,
+    "h": 110,
+    "text": "**Библиотека**\nразделы, словарь, индекс, графы"
+   }
+  },
+  {
+   "id": "n5",
+   "data": {
+    "type": "shape",
+    "kind": "rounded",
+    "color": "ink",
+    "size": "body",
+    "x": 1134,
+    "y": 40,
+    "w": 260,
+    "h": 110,
+    "text": "**Проверка в хабе**\nчеловек правит; модель задаёт уточняющие вопросы"
+   }
+  },
+  {
+   "id": "t3",
+   "data": {
+    "type": "text",
+    "size": "small",
+    "x": 1440,
+    "y": 60,
+    "wrap": 640,
+    "text": "Скорость не важна — работает тяжёлая модель с рассуждением (сейчас на 4090). Принимаем только PDF с текстовым слоем."
+   }
+  },
+  {
+   "id": "a1",
+   "data": {
+    "type": "arrow",
+    "from": "n1",
+    "fromSide": "right",
+    "to": "n2",
+    "toSide": "left",
+    "label": ""
+   }
+  },
+  {
+   "id": "a2",
+   "data": {
+    "type": "arrow",
+    "from": "n2",
+    "fromSide": "right",
+    "to": "n3",
+    "toSide": "left",
+    "label": ""
+   }
+  },
+  {
+   "id": "a3",
+   "data": {
+    "type": "arrow",
+    "from": "n3",
+    "fromSide": "right",
+    "to": "n4",
+    "toSide": "left",
+    "label": ""
+   }
+  },
+  {
+   "id": "a4",
+   "data": {
+    "type": "arrow",
+    "from": "n4",
+    "fromSide": "right",
+    "to": "n5",
+    "toSide": "left",
+    "label": "",
+    "head": "both"
+   }
+  },
+  {
+   "id": "c2",
+   "data": {
+    "type": "container",
+    "x": 0,
+    "y": 310,
+    "w": 2120,
+    "h": 470,
+    "text": "2 · Основной цикл — всегда, в фоне"
+   }
+  },
+  {
+   "id": "m1",
+   "data": {
+    "type": "shape",
+    "kind": "rounded",
+    "color": "gray",
+    "size": "body",
+    "x": 24,
+    "y": 350,
+    "w": 200,
+    "h": 120,
+    "text": "**Экран**\nактивное окно, ввод мыши и клавиатуры, кадр"
+   }
+  },
+  {
+   "id": "m2",
+   "data": {
+    "type": "shape",
+    "kind": "diamond",
+    "color": "gray",
+    "size": "body",
+    "x": 284,
+    "y": 345,
+    "w": 220,
+    "h": 130,
+    "text": "**Что делает человек?**"
+   }
+  },
+  {
+   "id": "m3",
+   "data": {
+    "type": "shape",
+    "kind": "rounded",
+    "color": "ink",
+    "size": "body",
+    "x": 584,
+    "y": 350,
+    "w": 220,
+    "h": 120,
+    "text": "**Снимок → посты**\nпосле прокрутки + 1 с; сетка YouTube — из дерева браузера, иначе VLM + OCR"
+   }
+  },
+  {
+   "id": "m4",
+   "data": {
+    "type": "shape",
+    "kind": "rounded",
+    "color": "ink",
+    "size": "body",
+    "x": 844,
+    "y": 350,
+    "w": 220,
+    "h": 120,
+    "text": "**Найти связь (RAG)**\nвсе посты экрана пачкой; фон, пик, вес; лучший пост — один крючок"
+   }
+  },
+  {
+   "id": "m5",
+   "data": {
+    "type": "shape",
+    "kind": "rounded",
+    "color": "gray",
+    "size": "body",
+    "x": 1104,
+    "y": 350,
+    "w": 220,
+    "h": 120,
+    "text": "**Показать или ждать**\nсейчас — порог; позже PageRank | PageRank + GP, монетка"
+   }
+  },
+  {
+   "id": "m6",
+   "data": {
+    "type": "shape",
+    "kind": "rounded",
+    "color": "ink",
+    "size": "body",
+    "x": 1364,
+    "y": 350,
+    "w": 220,
+    "h": 120,
+    "text": "**Стоп-кадр**\nзастывший экран, крючок выделен; комментарий LLM потоком"
+   }
+  },
+  {
+   "id": "m7",
+   "data": {
+    "type": "shape",
+    "kind": "diamond",
+    "color": "gray",
+    "size": "body",
+    "x": 1624,
+    "y": 345,
+    "w": 220,
+    "h": 130,
+    "text": "**Одна кнопка**"
+   }
+  },
+  {
+   "id": "m8",
+   "data": {
+    "type": "shape",
+    "kind": "pill",
+    "color": "gray",
+    "size": "body",
+    "x": 1884,
+    "y": 350,
+    "w": 210,
+    "h": 120,
+    "text": "**Перейти**\nзакрыть ленту → ридер на нужном абзаце"
+   }
+  },
+  {
+   "id": "r1",
+   "data": {
+    "type": "shape",
+    "kind": "pill",
+    "color": "gray",
+    "size": "body",
+    "x": 24,
+    "y": 600,
+    "w": 200,
+    "h": 110,
+    "text": "**Отошёл**\nнет ввода — молчим, время не считаем"
+   }
+  },
+  {
+   "id": "r2",
+   "data": {
+    "type": "shape",
+    "kind": "rounded",
+    "color": "gray",
+    "size": "body",
+    "x": 284,
+    "y": 600,
+    "w": 220,
+    "h": 110,
+    "text": "**Работа**\nпрогресс из ридера, галочек и файлов → статус разделов"
+   }
+  },
+  {
+   "id": "r3",
+   "data": {
+    "type": "shape",
+    "kind": "rounded",
+    "color": "gray",
+    "size": "body",
+    "x": 584,
+    "y": 600,
+    "w": 260,
+    "h": 110,
+    "text": "**Застрял**\nэкран стоит 10–15 мин → один раз: другой предмет, следующая задача или перерыв"
+   }
+  },
+  {
+   "id": "r4",
+   "data": {
+    "type": "shape",
+    "kind": "pill",
+    "color": "gray",
+    "size": "body",
+    "x": 1624,
+    "y": 600,
+    "w": 220,
+    "h": 110,
+    "text": "**«Не сейчас»**\nили Esc / клик мимо: лента там же, тема не повторяется"
+   }
+  },
+  {
+   "id": "t4",
+   "data": {
+    "type": "text",
+    "size": "small",
+    "x": 1290,
+    "y": 600,
+    "wrap": 310,
+    "text": "Без поводов — тихо. «Повода нет» за всё отвлечение → запасная подсказка «маленький следующий шаг» той же кнопкой. После долгой работы — награда: рейтинг сессии и пауза на чай."
+   }
+  },
+  {
+   "id": "b1",
+   "data": {
+    "type": "arrow",
+    "from": "m1",
+    "fromSide": "right",
+    "to": "m2",
+    "toSide": "left",
+    "label": ""
+   }
+  },
+  {
+   "id": "b2",
+   "data": {
+    "type": "arrow",
+    "from": "m2",
+    "fromSide": "right",
+    "to": "m3",
+    "toSide": "left",
+    "label": "лента"
+   }
+  },
+  {
+   "id": "b3",
+   "data": {
+    "type": "arrow",
+    "from": "m3",
+    "fromSide": "right",
+    "to": "m4",
+    "toSide": "left",
+    "label": ""
+   }
+  },
+  {
+   "id": "b4",
+   "data": {
+    "type": "arrow",
+    "from": "m4",
+    "fromSide": "right",
+    "to": "m5",
+    "toSide": "left",
+    "label": ""
+   }
+  },
+  {
+   "id": "b5",
+   "data": {
+    "type": "arrow",
+    "from": "m5",
+    "fromSide": "right",
+    "to": "m6",
+    "toSide": "left",
+    "label": ""
+   }
+  },
+  {
+   "id": "b6",
+   "data": {
+    "type": "arrow",
+    "from": "m6",
+    "fromSide": "right",
+    "to": "m7",
+    "toSide": "left",
+    "label": ""
+   }
+  },
+  {
+   "id": "b7",
+   "data": {
+    "type": "arrow",
+    "from": "m7",
+    "fromSide": "right",
+    "to": "m8",
+    "toSide": "left",
+    "label": ""
+   }
+  },
+  {
+   "id": "b8",
+   "data": {
+    "type": "arrow",
+    "from": "m2",
+    "fromSide": "bottom",
+    "to": "r1",
+    "toSide": "top",
+    "label": "нет ввода"
+   }
+  },
+  {
+   "id": "b9",
+   "data": {
+    "type": "arrow",
+    "from": "m2",
+    "fromSide": "bottom",
+    "to": "r2",
+    "toSide": "top",
+    "label": "материал"
+   }
+  },
+  {
+   "id": "b10",
+   "data": {
+    "type": "arrow",
+    "from": "r2",
+    "fromSide": "right",
+    "to": "r3",
+    "toSide": "left",
+    "label": ""
+   }
+  },
+  {
+   "id": "b11",
+   "data": {
+    "type": "arrow",
+    "from": "m7",
+    "fromSide": "bottom",
+    "to": "r4",
+    "toSide": "top",
+    "label": "нет"
+   }
+  },
+  {
+   "id": "b12",
+   "data": {
+    "type": "arrow",
+    "from": "n4",
+    "fromSide": "bottom",
+    "to": "m4",
+    "toSide": "top",
+    "label": "индекс, словарь, графы",
+    "dash": true
+   }
+  },
+  {
+   "id": "c3",
+   "data": {
+    "type": "container",
+    "x": 0,
+    "y": 870,
+    "w": 2120,
+    "h": 190,
+    "text": "3 · Учимся на исходах — копится со временем, всё на ноутбуке"
+   }
+  },
+  {
+   "id": "l1",
+   "data": {
+    "type": "shape",
+    "kind": "rounded",
+    "color": "gray",
+    "size": "body",
+    "x": 1884,
+    "y": 910,
+    "w": 210,
+    "h": 110,
+    "text": "**Исход**\nвтянулся = работал с прогрессом ≥ 10 мин"
+   }
+  },
+  {
+   "id": "l2",
+   "data": {
+    "type": "shape",
+    "kind": "database",
+    "color": "gray",
+    "size": "body",
+    "x": 1494,
+    "y": 910,
+    "w": 220,
+    "h": 110,
+    "text": "**Журнал**\nрекомендации, исходы, минуты; можно посмотреть и удалить"
+   }
+  },
+  {
+   "id": "l3",
+   "data": {
+    "type": "shape",
+    "kind": "rounded",
+    "color": "gray",
+    "size": "body",
+    "x": 1104,
+    "y": 910,
+    "w": 220,
+    "h": 110,
+    "text": "**Что втягивает**\nдоли «втянулся», граф переходов, навыки"
+   }
+  },
+  {
+   "id": "t5",
+   "data": {
+    "type": "text",
+    "size": "small",
+    "x": 24,
+    "y": 930,
+    "wrap": 1000,
+    "text": "Пока данных мало, решает сходство тем. Чем больше журнал, тем больше веса у того, что реально сработало для этого человека. Данные не покидают ноутбук и переносятся между семестрами."
+   }
+  },
+  {
+   "id": "d1",
+   "data": {
+    "type": "arrow",
+    "from": "m8",
+    "fromSide": "bottom",
+    "to": "l1",
+    "toSide": "top",
+    "label": ""
+   }
+  },
+  {
+   "id": "d2",
+   "data": {
+    "type": "arrow",
+    "from": "r4",
+    "fromSide": "bottom",
+    "to": "l2",
+    "toSide": "top",
+    "label": "",
+    "dash": true
+   }
+  },
+  {
+   "id": "d3",
+   "data": {
+    "type": "arrow",
+    "from": "l1",
+    "fromSide": "left",
+    "to": "l2",
+    "toSide": "right",
+    "label": ""
+   }
+  },
+  {
+   "id": "d4",
+   "data": {
+    "type": "arrow",
+    "from": "l2",
+    "fromSide": "left",
+    "to": "l3",
+    "toSide": "right",
+    "label": ""
+   }
+  },
+  {
+   "id": "d5",
+   "data": {
+    "type": "arrow",
+    "from": "l3",
+    "fromSide": "top",
+    "to": "m5",
+    "toSide": "bottom",
+    "label": "точнее решает",
+    "dash": true
+   }
+  }
+ ]
+}

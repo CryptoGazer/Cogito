@@ -1,0 +1,1213 @@
+[
+ {
+  "id": "e1",
+  "data": {
+   "size": "title",
+   "text": "Мост — архитектура",
+   "type": "text",
+   "x": -440,
+   "y": -300
+  }
+ },
+ {
+  "id": "e2",
+  "data": {
+   "text": "Ядро всегда запущено и делает основную работу: захватывает экран, анализирует кадр ленты, ищет подходящий раздел в библиотеке (RAG) и показывает стоп-кадр с «крючком». Хаб — отдельный процесс: настройка библиотеки и **свой ридер** (pdf.js + Markdown), в котором читаются все материалы; пока человек читает, хаб открыт и шлёт ядру позицию. Ленту понимает VLM: на снимке может быть несколько постов (сетка YouTube — до 12), движок оценивает их пачкой и берёт лучший; OCR — точные рамки и запасной путь. «Показать» решают активные разделы человека. **Клик по любому блоку — подробное объяснение простыми словами внизу страницы.** Модели живут на отдельном сервере; машину выбирает профиль (local, remote-4090, npu).",
+   "type": "text",
+   "wrap": 1400,
+   "x": -440,
+   "y": -220
+  }
+ },
+ {
+  "id": "e3",
+  "data": {
+   "color": "orange",
+   "h": 28,
+   "kind": "rounded",
+   "text": "",
+   "type": "shape",
+   "w": 40,
+   "x": 1100,
+   "y": -216
+  }
+ },
+ {
+  "id": "e4",
+  "data": {
+   "size": "small",
+   "text": "[риск] — проверяется спайком пункта 0, до того как на этом что-то строится",
+   "type": "text",
+   "wrap": 500,
+   "x": 1156,
+   "y": -212
+  }
+ },
+ {
+  "id": "e5",
+  "data": {
+   "h": 910,
+   "text": "Ядро · python -m most (всегда запущено)",
+   "type": "container",
+   "w": 1200,
+   "x": 0,
+   "y": 24
+  }
+ },
+ {
+  "id": "e6",
+  "data": {
+   "h": 631,
+   "text": "Сервер моделей (отдельно от ядра)",
+   "type": "container",
+   "w": 696,
+   "x": 1296,
+   "y": 263
+  }
+ },
+ {
+  "id": "e7",
+  "data": {
+   "h": 248,
+   "text": "Хаб · отдельный процесс",
+   "type": "container",
+   "w": 348,
+   "x": -440,
+   "y": 482
+  }
+ },
+ {
+  "id": "e8",
+  "data": {
+   "h": 992,
+   "text": "Настройка библиотеки (RAG)",
+   "type": "container",
+   "w": 348,
+   "x": -440,
+   "y": 772
+  }
+ },
+ {
+  "id": "e9",
+  "data": {
+   "h": 790,
+   "text": "Движок: от кадра до решения (работает в потоке анализа)",
+   "type": "container",
+   "w": 1932,
+   "x": 0,
+   "y": 1076
+  }
+ },
+ {
+  "id": "e10",
+  "data": {
+   "color": "gray",
+   "h": 90,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**Поток захвата**\nкадр для хэша; снимок поста — после прокрутки",
+   "type": "shape",
+   "w": 180,
+   "x": 24,
+   "y": 48
+  }
+ },
+ {
+  "id": "e11",
+  "data": {
+   "color": "gray",
+   "h": 90,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**Слот «последний кадр»**\nтолько хэш: стоит ли экран, идёт ли видео",
+   "type": "shape",
+   "w": 180,
+   "x": 348,
+   "y": 48
+  }
+ },
+ {
+  "id": "e12",
+  "data": {
+   "color": "gray",
+   "h": 90,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**Поток анализа**\nснимок ждёт в очереди на 1; посты — пачкой",
+   "type": "shape",
+   "w": 180,
+   "x": 672,
+   "y": 48
+  }
+ },
+ {
+  "id": "e13",
+  "data": {
+   "color": "gray",
+   "h": 90,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**Движок крючка**\nRAG + рекомендатель",
+   "type": "shape",
+   "w": 180,
+   "x": 996,
+   "y": 48
+  }
+ },
+ {
+  "id": "e14",
+  "data": {
+   "size": "small",
+   "text": "Потоки, не asyncio: захват, OCR и HTTP к моделям — блокирующие. Старые кадры не копятся. В оверлей — только через Qt-сигналы.",
+   "type": "text",
+   "wrap": 300,
+   "x": 24,
+   "y": 282
+  }
+ },
+ {
+  "id": "e15",
+  "data": {
+   "color": "orange",
+   "h": 110,
+   "kind": "rounded",
+   "size": "small",
+   "text": "Оверлей исключён из захвата; рамки верны при 125–150 %; фокус → Ctrl+W в ленту / свернуть мессенджер",
+   "type": "shape",
+   "w": 180,
+   "x": 348,
+   "y": 282
+  }
+ },
+ {
+  "id": "e16",
+  "data": {
+   "color": "gray",
+   "h": 110,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**Главный поток · Qt**\nоверлей-стоп-кадр (окно создано заранее), трей",
+   "type": "shape",
+   "w": 180,
+   "x": 672,
+   "y": 282
+  }
+ },
+ {
+  "id": "e17",
+  "data": {
+   "color": "gray",
+   "h": 110,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**Пул моделей**\nVLM — по числу слотов сервера; прочее — 2",
+   "type": "shape",
+   "w": 180,
+   "x": 996,
+   "y": 282
+  }
+ },
+ {
+  "id": "e18",
+  "data": {
+   "color": "gray",
+   "h": 100,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**Поток API**\nuvicorn + FastAPI + WS; отдаёт фронтенд хаба",
+   "type": "shape",
+   "w": 180,
+   "x": 672,
+   "y": 536
+  }
+ },
+ {
+  "id": "e19",
+  "data": {
+   "color": "gray",
+   "h": 100,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**Очередь задач настройки**\nшаги 1–7 (слева)",
+   "type": "shape",
+   "w": 180,
+   "x": 996,
+   "y": 536
+  }
+ },
+ {
+  "id": "e20",
+  "data": {
+   "color": "orange",
+   "h": 130,
+   "kind": "rounded",
+   "size": "small",
+   "text": "Индекс привязан к embed-модели: не совпала с профилем — переиндексация",
+   "type": "shape",
+   "w": 180,
+   "x": 672,
+   "y": 780
+  }
+ },
+ {
+  "id": "e21",
+  "data": {
+   "color": "gray",
+   "h": 130,
+   "kind": "database",
+   "size": "small",
+   "text": "**Хранилище**\nSQLite most.db (+ task, reading) + index/‹модель›/*.npy\nснимки на диск не пишутся",
+   "type": "shape",
+   "w": 180,
+   "x": 996,
+   "y": 780
+  }
+ },
+ {
+  "id": "e22",
+  "data": {
+   "color": "gray",
+   "h": 100,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**OpenAI-совместимый HTTP**\nпри смене машины меняется только профиль: base_url, теги моделей, префиксы эмбеддингов, таймауты",
+   "type": "shape",
+   "w": 648,
+   "x": 1320,
+   "y": 287
+  }
+ },
+ {
+  "id": "e23",
+  "data": {
+   "color": "gray",
+   "h": 200,
+   "kind": "rounded",
+   "size": "small",
+   "text": "pywebview (WebView2) открывает URL ядра; запасной путь — Edge --app\nReact (Vite) + Implace + Dampf (в ридере выключен)\n**Ридер**: EmbedPDF (свой интерфейс, ночь по умолчанию) + Markdown, подсветка фрагмента, галочки задач\nбиблиотека, настройки, журнал, граф",
+   "textAlign": "left",
+   "type": "shape",
+   "w": 300,
+   "x": -416,
+   "y": 506
+  }
+ },
+ {
+  "id": "e24",
+  "data": {
+   "color": "gray",
+   "h": 110,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**local**\nLemonade на этой машине\n127.0.0.1:13305",
+   "type": "shape",
+   "w": 200,
+   "x": 1320,
+   "y": 411
+  }
+ },
+ {
+  "id": "e25",
+  "data": {
+   "color": "gray",
+   "h": 110,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**remote-4090** (общая)\nSSH-туннель → 127.0.0.1:13306",
+   "type": "shape",
+   "w": 200,
+   "x": 1544,
+   "y": 411
+  }
+ },
+ {
+  "id": "e26",
+  "data": {
+   "color": "gray",
+   "h": 110,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**npu** (демо)\nVLM на iGPU (llama.cpp), прочее — FLM на NPU",
+   "type": "shape",
+   "w": 200,
+   "x": 1768,
+   "y": 411
+  }
+ },
+ {
+  "id": "e27",
+  "data": {
+   "cols": {
+    "c1": {
+     "at": 1,
+     "w": 100
+    },
+    "c2": {
+     "at": 2,
+     "w": 180
+    },
+    "c3": {
+     "at": 3,
+     "w": 190
+    },
+    "c4": {
+     "at": 4,
+     "w": 178
+    }
+   },
+   "rows": {
+    "r1": {
+     "at": 1,
+     "c1": "Роль",
+     "c2": "local",
+     "c3": "remote-4090",
+     "c4": "npu"
+    },
+    "r2": {
+     "at": 2,
+     "c1": "embed",
+     "c2": "EmbeddingGemma-300M Q8_0",
+     "c3": "EmbeddingGemma-300M Q8_0",
+     "c4": "EmbeddingGemma FLM (768; 256 при нехватке памяти)"
+    },
+    "r3": {
+     "at": 3,
+     "c1": "comment",
+     "c2": "Qwen3 1.7B GGUF",
+     "c3": "то же",
+     "c4": "Qwen3 4B FLM"
+    },
+    "r4": {
+     "at": 4,
+     "c1": "setup",
+     "c2": "—",
+     "c3": "Qwen3.8-27B Q4_K_M, thinking (Mac: UD-IQ3_XXS)",
+     "c4": "8B FLM или удалённо"
+    },
+    "r5": {
+     "at": 5,
+     "c1": "vlm",
+     "c2": "— (только OCR)",
+     "c3": "Qwen3-VL 8B (4B)",
+     "c4": "Qwen3-VL-4B на iGPU (llama.cpp, батч)"
+    }
+   },
+   "size": "small",
+   "type": "table",
+   "x": 1320,
+   "y": 545
+  }
+ },
+ {
+  "id": "e28",
+  "data": {
+   "color": "orange",
+   "h": 70,
+   "kind": "rounded",
+   "size": "small",
+   "text": "embed и comment должны быть загружены одновременно — проверяется на демо-ноутбуке (этап 10); на разработке всё на 4090",
+   "type": "shape",
+   "w": 648,
+   "x": 1320,
+   "y": 800
+  }
+ },
+ {
+  "id": "e30",
+  "data": {
+   "color": "gray",
+   "h": 56,
+   "kind": "pill",
+   "size": "small",
+   "text": "«Отошёл» → ничего",
+   "type": "shape",
+   "w": 200,
+   "x": 410,
+   "y": 1110
+  }
+ },
+ {
+  "id": "e31",
+  "data": {
+   "color": "gray",
+   "h": 80,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**Кадр** из слота",
+   "type": "shape",
+   "w": 120,
+   "x": 24,
+   "y": 1320
+  }
+ },
+ {
+  "id": "e32",
+  "data": {
+   "color": "gray",
+   "h": 120,
+   "kind": "diamond",
+   "size": "small",
+   "text": "Кадр изменился?\n(хэш 64×64)",
+   "type": "shape",
+   "w": 190,
+   "x": 180,
+   "y": 1300
+  }
+ },
+ {
+  "id": "e33",
+  "data": {
+   "color": "gray",
+   "h": 120,
+   "kind": "diamond",
+   "size": "small",
+   "text": "Режим?",
+   "type": "shape",
+   "w": 160,
+   "x": 430,
+   "y": 1300
+  }
+ },
+ {
+  "id": "e34",
+  "data": {
+   "color": "ink",
+   "h": 100,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**Понять экран · VLM**\nпосты списком: тема, формулы, рамка",
+   "type": "shape",
+   "w": 170,
+   "x": 1140,
+   "y": 1310
+  }
+ },
+ {
+  "id": "e35",
+  "data": {
+   "color": "gray",
+   "h": 80,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**OCR**\nточные рамки; запас, если VLM не успела",
+   "type": "shape",
+   "w": 170,
+   "x": 1140,
+   "y": 1150
+  }
+ },
+ {
+  "id": "e36",
+  "data": {
+   "color": "gray",
+   "h": 66,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**Ступень 1 · словарь**\nтермины всех постов",
+   "type": "shape",
+   "w": 230,
+   "x": 1600,
+   "y": 1290
+  }
+ },
+ {
+  "id": "e37",
+  "data": {
+   "color": "gray",
+   "h": 76,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**Ступень 2 · эмбеддинги**\nвсе посты одним запросом, одно умножение",
+   "type": "shape",
+   "w": 230,
+   "x": 1600,
+   "y": 1390
+  }
+ },
+ {
+  "id": "e38",
+  "data": {
+   "color": "gray",
+   "h": 90,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**Оценка каждого поста**\nв единицах фона; нужен пик; × вес активных",
+   "type": "shape",
+   "w": 230,
+   "x": 1600,
+   "y": 1510
+  }
+ },
+ {
+  "id": "e39",
+  "data": {
+   "color": "gray",
+   "h": 90,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**Рекомендатель**\nсейчас порог (v0); позже вариант 2 | 5",
+   "type": "shape",
+   "w": 200,
+   "x": 890,
+   "y": 1510
+  }
+ },
+ {
+  "id": "e40",
+  "data": {
+   "color": "gray",
+   "h": 90,
+   "kind": "pill",
+   "size": "small",
+   "text": "**Показать стоп-кадр**\nили ждать; «перейти» → ридер на абзаце",
+   "type": "shape",
+   "w": 210,
+   "x": 640,
+   "y": 1510
+  }
+ },
+ {
+  "id": "e41",
+  "data": {
+   "size": "small",
+   "text": "Калибровка — на наборе сессий: hit@1, hit@3, ложных ≤ 10 %, ловушки отдельно",
+   "type": "text",
+   "wrap": 260,
+   "x": 900,
+   "y": 1650
+  }
+ },
+ {
+  "id": "e42",
+  "data": {
+   "color": "gray",
+   "h": 48,
+   "kind": "pill",
+   "size": "small",
+   "text": "стоп",
+   "type": "shape",
+   "w": 120,
+   "x": 215,
+   "y": 1640
+  }
+ },
+ {
+  "id": "e43",
+  "data": {
+   "color": "gray",
+   "h": 90,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**События ридера**\nматериал, страница, раздел, прокрутка, время — без OCR",
+   "type": "shape",
+   "w": 200,
+   "x": 410,
+   "y": 1650
+  }
+ },
+ {
+  "id": "e44",
+  "data": {
+   "color": "gray",
+   "h": 90,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**Прогресс → активные разделы**\nпозиция, галочки; код и домашки — файлы",
+   "type": "shape",
+   "w": 200,
+   "x": 670,
+   "y": 1650
+  }
+ },
+ {
+  "id": "e45",
+  "data": {
+   "color": "orange",
+   "h": 84,
+   "kind": "rounded",
+   "size": "small",
+   "text": "Ридер на учебнике 300+ стр.: память, прокрутка, переход к фрагменту (спайк 6)",
+   "type": "shape",
+   "w": 200,
+   "x": 670,
+   "y": 1760
+  }
+ },
+ {
+  "id": "e46",
+  "data": {
+   "size": "small",
+   "text": "Кэши (LRU, в памяти): хэш кадра → элементы VLM и OCR, текст элемента → эмбеддинг и оценки, (пост, раздел) → комментарий. Очередь VLM — один снимок: побеждает пост с самой долгой задержкой.",
+   "type": "text",
+   "wrap": 660,
+   "x": 900,
+   "y": 1740
+  }
+ },
+ {
+  "id": "e50",
+  "data": {
+   "color": "gray",
+   "h": 80,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**1. Загрузка**: PDF только с текстовым слоем, папки; задачи в листках домашек",
+   "type": "shape",
+   "w": 300,
+   "x": -416,
+   "y": 796
+  }
+ },
+ {
+  "id": "e51",
+  "data": {
+   "color": "gray",
+   "h": 80,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**2. Структура**: get_toc() → заголовки по шрифту → окна по 5 стр.",
+   "type": "shape",
+   "w": 300,
+   "x": -416,
+   "y": 940
+  }
+ },
+ {
+  "id": "e52",
+  "data": {
+   "color": "gray",
+   "h": 80,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**3. Нарезка**: 300–400 токенов, перекрытие ~50, не через границу раздела",
+   "type": "shape",
+   "w": 300,
+   "x": -416,
+   "y": 1084
+  }
+ },
+ {
+  "id": "e53",
+  "data": {
+   "color": "gray",
+   "h": 80,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**4. Эмбеддинги** (роль embed): префиксы документа и запроса; вектор раздела — среднее фрагментов",
+   "type": "shape",
+   "w": 300,
+   "x": -416,
+   "y": 1228
+  }
+ },
+ {
+  "id": "e54",
+  "data": {
+   "color": "ink",
+   "h": 80,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**5. Базовый граф, фон, словарь из заголовков** → библиотека уже работает",
+   "type": "shape",
+   "w": 300,
+   "x": -416,
+   "y": 1372
+  }
+ },
+ {
+  "id": "e55",
+  "data": {
+   "color": "gray",
+   "h": 80,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**6. Разметка в фоне** (роль setup): summary, terms, prereq — по разделу, сначала активные",
+   "type": "shape",
+   "w": 300,
+   "x": -416,
+   "y": 1516
+  }
+ },
+ {
+  "id": "e56",
+  "data": {
+   "color": "gray",
+   "h": 80,
+   "kind": "rounded",
+   "size": "small",
+   "text": "**7. Проверка в хабе**: сразу; термины и вайб — по мере разметки",
+   "type": "shape",
+   "w": 300,
+   "x": -416,
+   "y": 1660
+  }
+ },
+ {
+  "id": "e60",
+  "data": {
+   "from": "e10",
+   "fromSide": "right",
+   "to": "e11",
+   "toSide": "left",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e61",
+  "data": {
+   "from": "e11",
+   "fromSide": "right",
+   "to": "e12",
+   "toSide": "left",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e62",
+  "data": {
+   "from": "e12",
+   "fromSide": "right",
+   "to": "e13",
+   "toSide": "left",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e63",
+  "data": {
+   "from": "e12",
+   "fromSide": "bottom",
+   "label": "Qt-сигнал «показать»",
+   "to": "e16",
+   "toSide": "top",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e64",
+  "data": {
+   "from": "e13",
+   "fromSide": "bottom",
+   "label": "эмбеддинг, комментарий, VLM",
+   "to": "e17",
+   "toSide": "top",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e65",
+  "data": {
+   "from": "e19",
+   "fromSide": "top",
+   "label": "разметка, эмбеддинги",
+   "to": "e17",
+   "toSide": "bottom",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e66",
+  "data": {
+   "from": "e18",
+   "fromSide": "right",
+   "label": "ставит задачи",
+   "to": "e19",
+   "toSide": "left",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e67",
+  "data": {
+   "from": "e19",
+   "fromSide": "bottom",
+   "label": "пишет",
+   "to": "e21",
+   "toSide": "top",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e68",
+  "data": {
+   "from": "e17",
+   "fromSide": "right",
+   "label": "HTTP",
+   "to": "e22",
+   "toSide": "left",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e69",
+  "data": {
+   "from": "e23",
+   "fromSide": "right",
+   "head": "both",
+   "label": "REST + WS · 127.0.0.1:8765\n→ позиция ридера, галочки · ← открыть на фрагменте",
+   "to": "e18",
+   "toSide": "left",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e70",
+  "data": {
+   "from": "e31",
+   "fromSide": "right",
+   "to": "e32",
+   "toSide": "left",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e71",
+  "data": {
+   "from": "e32",
+   "fromSide": "right",
+   "label": "да",
+   "to": "e33",
+   "toSide": "left",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e72",
+  "data": {
+   "from": "e32",
+   "fromSide": "bottom",
+   "label": "нет",
+   "to": "e42",
+   "toSide": "top",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e73",
+  "data": {
+   "from": "e33",
+   "fromSide": "top",
+   "label": "нет ввода",
+   "to": "e30",
+   "toSide": "bottom",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e74",
+  "data": {
+   "from": "e33",
+   "fromSide": "right",
+   "label": "отвлечение",
+   "to": "e90",
+   "toSide": "left",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e75",
+  "data": {
+   "from": "e34",
+   "fromSide": "right",
+   "to": "e92",
+   "toSide": "left",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e76",
+  "data": {
+   "from": "e92",
+   "fromSide": "right",
+   "to": "e36",
+   "toSide": "left",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e77",
+  "data": {
+   "from": "e36",
+   "fromSide": "bottom",
+   "to": "e37",
+   "toSide": "top",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e78",
+  "data": {
+   "from": "e37",
+   "fromSide": "bottom",
+   "to": "e38",
+   "toSide": "top",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e79",
+  "data": {
+   "from": "e38",
+   "fromSide": "left",
+   "to": "e47",
+   "toSide": "right",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e80",
+  "data": {
+   "from": "e39",
+   "fromSide": "left",
+   "label": "показать",
+   "to": "e40",
+   "toSide": "right",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e81",
+  "data": {
+   "from": "e33",
+   "fromSide": "bottom",
+   "label": "работа / застрял",
+   "to": "e43",
+   "toSide": "top",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e82",
+  "data": {
+   "from": "e43",
+   "fromSide": "right",
+   "to": "e44",
+   "toSide": "left",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e83",
+  "data": {
+   "from": "e50",
+   "fromSide": "bottom",
+   "to": "e51",
+   "toSide": "top",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e84",
+  "data": {
+   "from": "e51",
+   "fromSide": "bottom",
+   "to": "e52",
+   "toSide": "top",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e85",
+  "data": {
+   "from": "e52",
+   "fromSide": "bottom",
+   "to": "e53",
+   "toSide": "top",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e86",
+  "data": {
+   "from": "e53",
+   "fromSide": "bottom",
+   "to": "e54",
+   "toSide": "top",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e87",
+  "data": {
+   "from": "e54",
+   "fromSide": "bottom",
+   "to": "e55",
+   "toSide": "top",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e88",
+  "data": {
+   "from": "e55",
+   "fromSide": "bottom",
+   "to": "e56",
+   "toSide": "top",
+   "type": "arrow"
+  }
+ },
+ {
+  "id": "e47",
+  "data": {
+   "type": "shape",
+   "kind": "rounded",
+   "color": "gray",
+   "size": "small",
+   "x": 1370,
+   "y": 1510,
+   "w": 190,
+   "h": 90,
+   "text": "**+ λ · прошлые посты**\nвес подберём позже; сейчас решает текущий пост"
+  }
+ },
+ {
+  "id": "e89",
+  "data": {
+   "type": "arrow",
+   "from": "e47",
+   "fromSide": "left",
+   "to": "e93",
+   "toSide": "right"
+  }
+ },
+ {
+  "id": "e90",
+  "data": {
+   "type": "shape",
+   "kind": "diamond",
+   "size": "small",
+   "x": 680,
+   "y": 1300,
+   "w": 190,
+   "h": 120,
+   "text": "**Новый пост?**\nпрокрутка + 1 с тишины;\nвидео — раз в 10–15 с"
+  }
+ },
+ {
+  "id": "e91",
+  "data": {
+   "type": "shape",
+   "kind": "rounded",
+   "size": "small",
+   "x": 920,
+   "y": 1315,
+   "w": 170,
+   "h": 90,
+   "text": "**Снимок поста**\nочередь на 1: побеждает самый долгий"
+  }
+ },
+ {
+  "id": "e92",
+  "data": {
+   "type": "shape",
+   "kind": "rounded",
+   "size": "small",
+   "x": 1360,
+   "y": 1310,
+   "w": 190,
+   "h": 100,
+   "text": "**Посты экрана**\n1 рилс … 12 карточек; виденные — из кэша"
+  }
+ },
+ {
+  "id": "e93",
+  "data": {
+   "type": "shape",
+   "kind": "rounded",
+   "size": "small",
+   "x": 1130,
+   "y": 1510,
+   "w": 200,
+   "h": 90,
+   "text": "**Лучший пост экрана**\nнаибольшее e; остальные — в следе"
+  }
+ },
+ {
+  "id": "e94",
+  "data": {
+   "type": "arrow",
+   "from": "e90",
+   "fromSide": "right",
+   "to": "e91",
+   "toSide": "left",
+   "label": "да"
+  }
+ },
+ {
+  "id": "e95",
+  "data": {
+   "type": "arrow",
+   "from": "e91",
+   "fromSide": "right",
+   "to": "e34",
+   "toSide": "left",
+   "label": "иначе"
+  }
+ },
+ {
+  "id": "e96",
+  "data": {
+   "type": "arrow",
+   "from": "e91",
+   "fromSide": "top",
+   "to": "e35",
+   "toSide": "left"
+  }
+ },
+ {
+  "id": "e97",
+  "data": {
+   "type": "arrow",
+   "from": "e35",
+   "fromSide": "bottom",
+   "to": "e92",
+   "toSide": "top",
+   "label": "рамки",
+   "dash": true
+  }
+ },
+ {
+  "id": "e98",
+  "data": {
+   "type": "arrow",
+   "from": "e93",
+   "fromSide": "left",
+   "to": "e39",
+   "toSide": "right"
+  }
+ },
+ {
+  "id": "e99",
+  "data": {
+   "type": "shape",
+   "kind": "rounded",
+   "size": "small",
+   "x": 1140,
+   "y": 1420,
+   "w": 170,
+   "h": 72,
+   "text": "**Дерево браузера**\nсетка YouTube: точные названия за 0,1–0,4 с; без VLM и OCR"
+  }
+ },
+ {
+  "id": "e100",
+  "data": {
+   "type": "arrow",
+   "from": "e91",
+   "fromSide": "bottom",
+   "to": "e99",
+   "toSide": "left",
+   "label": "сетка YouTube"
+  }
+ },
+ {
+  "id": "e101",
+  "data": {
+   "type": "arrow",
+   "from": "e99",
+   "fromSide": "right",
+   "to": "e92",
+   "toSide": "bottom"
+  }
+ }
+]

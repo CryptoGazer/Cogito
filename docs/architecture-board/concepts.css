@@ -1,0 +1,51 @@
+/* Concept pages (mk_concepts.py): a diagram drawn with the board's colours, drop-downs under it. */
+body.cp main{max-width:1280px;margin:0 auto;padding:56px 32px 120px}
+body.cp h1{font-size:40px;margin:0 0 12px}
+.lead{font-size:17px;line-height:1.5;max-width:880px;color:var(--ink)}
+.lead p{margin:0 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 12px;font-size:13px;color:var(--muted)}
+.lg{display:inline-flex;align-items:center;gap:6px}.lg.hint{margin-left:auto}
+.sw{display:inline-block;width:18px;height:12px;border-radius:3px}
+.diagram{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;overflow-x:auto}
+.lane{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0 30px}
+.lane+.lane{border-top:1px dashed var(--line)}
+.lt{font-size:13px;font-weight:600;color:var(--muted);line-height:1.3}
+.ln{display:flex;flex-wrap:nowrap;gap:46px;align-items:stretch}
+.node{all:unset;box-sizing:border-box;position:relative;z-index:1;cursor:pointer;display:flex;flex-direction:column;gap:3px;
+  width:160px;min-height:62px;padding:8px 11px;border-radius:10px;background:var(--gray);font-size:14px;line-height:1.25;
+  box-shadow:0 0 0 1.5px transparent;transition:box-shadow .15s}
+.node:hover{box-shadow:0 0 0 2px var(--ink)}
+.node .nt{font-weight:600}.node .ns{font-size:12px;color:var(--muted)}
+.k-in,.sw.k-in{background:#e3eef8}
+.k-step,.sw.k-step{background:var(--gray)}
+.k-rule,.sw.k-rule{background:#fde3cc}
+.k-data,.sw.k-data{background:#e6f1e4}
+.k-out,.sw.k-out{background:var(--ink);color:#fff}.node.k-out .ns{color:#cfcfcf}
+.k-stub,.sw.k-stub{background:#fff;outline:1.5px dashed var(--muted);outline-offset:-1.5px}
+.k-ui,.sw.k-ui{background:#efe6f7}
+.k-api,.sw.k-api{background:#fff6cf}
+.badge{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:#e8d48a;color:#000;font-size:11px;font-weight:700;vertical-align:1px}
+.edges{position:absolute;left:0;top:0;pointer-events:none;z-index:0}
+.edges path{fill:none;stroke:#8d8a83;stroke-width:1.5}
+.edges marker path{fill:#8d8a83;stroke:none}
+.edges text{font-size:11px;fill:var(--muted);text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.tools{margin:18px 0 8px;display:flex;gap:8px}
+.tools button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+.dd details{background:#fff;border:1.5px solid var(--line);border-radius:10px;margin:8px 0;scroll-margin-top:60px}
+.dd details>summary{cursor:pointer;padding:10px 14px;font-size:16px;list-style-position:outside;margin-left:16px}
+.dd details>summary .sub{color:var(--muted);font-size:14px;margin-left:6px}
+.dd details.d-rule{border-left:6px solid #f3b47c}.dd details.d-data{border-left:6px solid #a9cfa2}
+.dd details.d-in{border-left:6px solid #9cc2e6}.dd details.d-out{border-left:6px solid var(--ink)}
+.dd details.d-stub{border-left:6px dashed var(--muted)}.dd details.d-ui{border-left:6px solid #c6a8e0}
+.dd details.d-api{border-left:6px solid #e8d48a}
+.dd .body{padding:2px 18px 14px 30px;font-size:15px;line-height:1.55}
+.dd .body p{margin:8px 0}.dd .body ul{margin:6px 0;padding-left:22px}
+.dd .body table{border-collapse:collapse;margin:8px 0;font-size:14px}
+.dd .body th,.dd .body td{text-align:left;padding:5px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.dd details.inner{border-width:1px;background:#fcfbf8}
+.dd details.inner>summary{font-size:15px}
+.dd code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:#f1efe9;padding:1px 4px;border-radius:4px}
+.dd details.flash{animation:flash 1.2s}
+@keyframes flash{0%{box-shadow:0 0 0 4px #e8d48a}100%{box-shadow:0 0 0 0 transparent}}
+.src{margin-top:32px;font-size:13px;color:var(--muted)}
+.spacer{flex:0 0 160px}

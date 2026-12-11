@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Cogito — Тесты</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="concepts.css"><style>
+.pop{position:absolute;z-index:50;display:none;width:min(600px,92vw);max-height:72vh;overflow:auto;background:#fff;
+  border:1.5px solid var(--ink);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:12px 16px 14px;
+  font-family:inherit;font-size:15px;line-height:1.55;color:var(--ink);text-align:left}
+.pop .ph{padding-right:28px;margin-bottom:4px;font-size:17px}.pop .ph .sub{font-size:14px;color:var(--muted);margin-top:2px}
+.pop .px{position:absolute;top:8px;right:10px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--muted)}
+.pop .body{padding:0}.pop .body p{margin:8px 0}.pop .body ul{margin:6px 0;padding-left:22px}
+.pop .body table{border-collapse:collapse;margin:8px 0;font-size:14px}
+.pop .body th,.pop .body td{text-align:left;padding:5px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.pop code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:#f1efe9;padding:1px 4px;border-radius:4px}
+.pop details{background:#fcfbf8;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+.pop details>summary{cursor:pointer;padding:8px 12px;font-size:15px}.pop details>summary .sub{color:var(--muted);font-size:13px;margin-left:6px}
+.pop details .body{padding:2px 14px 10px 22px}
+.sel{outline:2.5px solid var(--ink)!important;outline-offset:2px}
+.xrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}.xl{color:var(--muted);font-size:14px;margin-right:4px}
+.xbtn{font:inherit;font-size:14px;padding:6px 12px;border:1.5px solid var(--line);background:#fff;border-radius:999px;cursor:pointer}
+.xbtn:hover{border-color:var(--ink)}
+
+.flow{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:22px 24px}
+.fr{display:grid;grid-template-columns:270px 34px 400px minmax(0,1fr);gap:0 14px;align-items:center}
+.fin{display:flex;flex-direction:column;gap:8px}.fh{text-align:center}.fa{font-size:26px;color:#8d8a83}
+.fsp{display:flex;flex-direction:column;align-items:center;position:relative}
+.fd{font-size:22px;line-height:1;color:#8d8a83;padding:4px 0}
+.fnum{display:inline-flex;width:20px;height:20px;margin-right:8px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center;vertical-align:1px}
+.node.fnode{width:100%;min-height:0}
+.node.fnode .ft{font-size:13px;color:var(--ink);font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.65);border-radius:4px;padding:1px 5px;align-self:flex-start}
+.fex .exc{font-size:13px;line-height:1.45;color:var(--ink)}
+.fex .exc p{margin:0 0 4px}.fex .exc table{border-collapse:collapse}
+.fex .exc th,.fex .exc td{text-align:left;padding:2px 10px 2px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.fex .exc code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#f1efe9;padding:0 3px;border-radius:3px}
+</style></head>
+<body class="cp"><nav class="nav"><a href="pipeline.html">Конвейер</a> · <a href="index.html">Архитектура</a> · <a href="library.html">Библиотека</a> · <a href="engine.html">Движок</a> · <a href="hub.html">Хаб и API</a> · <a href="tests.html" class=on>Тесты</a></nav>
+<main>
+<h1>Как проверялся движок</h1>
+<div class="lead"><p>Цель — не «тесты зелёные», а поймать логические ошибки вида «арбуз зелёный → пациент беременный»: правдоподобный код, который в каком-то сочетании входов делает глупость. Поэтому четыре слоя: примеры, законы на случайных входах, проверка самих тестов поломками, и контракт для второго агента.</p>
+<p>Сейчас: <b>160 тестов Python</b> (<code>uv run pytest</code>, около минуты) и <b>12 тестов хаба</b> (<code>cd hub &amp;&amp; npm test</code>). Все проходят.</p></div>
+<div class="legend"><span class="lg"><i class="sw k-out"></i>выход</span><span class="lg"><i class="sw k-rule"></i>правило / проверка</span><span class="lg"><i class="sw k-stub"></i>заглушка (ещё не настоящее)</span><span class="lg hint">клик по блоку — объяснение рядом с ним (Esc — закрыть)</span></div>
+<div class="diagram" id="dia"><div class="lane"><div class="lt">Сделано</div><div class="ln"><button class="node k-rule" data-id="tdd"><span class="nt">Примеры (TDD)</span><span class="ns">тест раньше кода</span></button><button class="node k-rule" data-id="props"><span class="nt">Законы (hypothesis)</span><span class="ns">8 свойств × 150 случайных входов</span></button><button class="node k-rule" data-id="mutation"><span class="nt">Проверка тестов поломками</span><span class="ns">тесты должны падать</span></button><button class="node k-out" data-id="contract"><span class="nt">Контракт чёрного ящика</span><span class="ns">для второго агента</span></button></div></div><div class="lane"><div class="lt">Ждёт настоящей модели</div><div class="ln"><button class="node k-stub" data-id="eval"><span class="nt">Набор кейсов и метрики<span class="badge">stub</span></span><span class="ns">most eval cases / sweep</span></button><button class="node k-stub" data-id="blackbox"><span class="nt">Прогон вторым агентом<span class="badge">stub</span></span><span class="ns">GPT по контракту</span></button></div></div><svg class="edges" id="edges"></svg></div>
+<div class="xrow"><span class="xl">Ещё:</span><button class="xbtn" data-id="limits">Честно о границах</button><button class="xbtn" data-id="run">Как запустить самому</button><button class="xbtn" data-id="made_of">Из чего сделано</button></div>
+<template id="x-tdd"><div class="ph"><b>Примеры (TDD)</b><div class="sub">тест раньше кода</div></div><div class="body"><p>Каждый модуль писался так: сначала тест, который падает, потом код, который его проходит. Тесты на примерах — короткие истории с ожидаемым ответом.</p><details id="d-p-tdd-0" class="inner"><summary><b>Правила движка (test_score.py, 16)</b></summary><div class="body"><ul><li>ясная тема проходит по смыслу;</li><li>ниже фона — wait <code>below_background</code>;</li><li>пост, который ровно поднимает все разделы, — <code>no_peak</code>;</li><li>короткому тексту нужен больший запас;</li><li>один слабый термин никогда не показывает;</li><li>сильный термин проходит при меньшем z, но всё равно требует <code>z_min_term</code>;</li><li>ровно на пороге — проходит (граница включена);</li><li>вес w масштабирует e и решает ничьи;</li><li>закрытые разделы исключены; все закрыты — <code>all_closed</code>;</li><li>маленькая библиотека: без пика, порог +1;</li><li>история при λ = 0 не влияет, при λ &gt; 0 помогает и затухает со временем;</li><li>разделы без фрагментов пропускаются;</li><li>у каждого решения есть правила, которые его объясняют.</li></ul></div></details><details id="d-p-tdd-1" class="inner"><summary><b>Конвейер (test_pipeline.py, 7)</b></summary><div class="body"><p>Пустой текст, пустая библиотека, ошибка модели → wait, а не исключение; show несёт раздел, фрагмент и ok; очень длинный текст обрезается; причина wait всегда из списка; JSON без бесконечностей и NaN.</p></div></details><details id="d-p-tdd-2" class="inner"><summary><b>Остальное</b></summary><div class="body"><p>Поиск (7), веса прогресса (8), вариант 0 (5), словарь и веса терминов (14), фон (5), граф (4), PDF и разделы (8), фрагменты (8), загрузка целиком, в том числе возобновление и отказ на скане (9), база (4), индекс (4), конфиг (10), клиент моделей (16), набор кейсов (5), CLI (9), API (9).</p></div></details></div></template><template id="x-props"><div class="ph"><b>Законы (hypothesis)</b><div class="sub">8 свойств × 150 случайных входов</div></div><div class="body"><p>Свойство — утверждение, верное для <b>любой</b> библиотеки и <b>любого</b> поста. Библиотека hypothesis генерирует сотни случайных случаев и, если находит нарушение, ужимает его до самого простого примера.</p><details id="d-p-props-0" class="inner"><summary><b>8 законов</b></summary><div class="body"><p>1. show указывает на существующий и открытый раздел.<br>2. У show всегда e &gt; 0 и названный путь (embed или term).<br>3. Одинаковый вход — одинаковый ответ.<br>4. Поднять <code>z_min</code> никогда не превращает wait в show (порог работает в одну сторону).<br>5. Перестановка разделов не меняет выбранный раздел (нет зависимости от порядка).<br>6. При λ = 0 история постов ни на что не влияет.<br>7. Любой юникод (эмодзи, пустота, мусор) не роняет движок.<br>8. У каждого wait — причина из списка и правило, которое её объясняет.</p></div></details><details id="d-p-props-1" class="inner"><summary><b>Как устроены случайные входы</b></summary><div class="body"><ul><li>библиотеки из 1–8 разделов в 1–2 материалах, часть разделов закрыта;</li><li>общий набор фрагментов у разных разделов — чтобы возникали точные ничьи;</li><li>посты из части слов фрагмента — чтобы похожесть попадала рядом с порогами, где и живут ошибки;</li><li>произвольный юникод до 300 символов;</li><li>свой разброс фона на каждый случай: с фейковыми эмбеддингами фон почти нулевой, и без этого z был бы или ~0, или огромным — пороги бы никогда не срабатывали, и тест ничего бы не проверял.</li></ul></div></details></div></template><template id="x-mutation"><div class="ph"><b>Проверка тестов поломками</b><div class="sub">тесты должны падать</div></div><div class="body"><p>Тест, который не падает на сломанном коде, ничего не стоит. Поэтому в движок нарочно вносились ошибки, и законы обязаны были упасть:<br>- убрать защиту закрытых разделов;<br>- перевернуть правило ничьей;<br>- перевернуть сравнение с порогом.</p>
+<p><b>Находка:</b> в первой версии одна поломка выжила — закрытый раздел защищён дважды (исключён из оценки <b>и</b> получает вес 0), так что удаление одной защиты ничего не меняло; а случайные входы почти не попадали к порогам. Генераторы усилили (общие фрагменты, частичные посты, разброс фона). Теперь все три поломки ловятся. Записано в <code>docs/engine-review.md</code>.</p></div></template><template id="x-contract"><div class="ph"><b>Контракт чёрного ящика</b><div class="sub">для второго агента</div></div><div class="body"><p><code>docs/engine-contract.md</code>: как вызвать движок (<code>most probe --json</code>, <code>most eval</code>), схема JSON, все правила и причины, 8 законов, формат кейсов и теги. По нему второй агент (GPT) может тестировать, не читая код, и записывать находки в <code>docs/engine-review.md</code>.</p></div></template><template id="x-eval"><div class="ph"><b>Набор кейсов и метрики</b><span class="badge">stub</span><div class="sub">most eval cases / sweep</div></div><div class="body"><p>Инструмент готов и протестирован: кейсы в TOML (пост → ожидаемый раздел или wait, теги <code>direct, no_term, trap, off_topic, formula, short, lang</code>), метрики hit@1, hit@3, доля ложных показов, разбивка по тегам; <code>sweep</code> перебирает сетку <code>z_min × δ</code>.</p>
+<p>Не хватает данных: <b>60 кейсов на настоящем учебнике</b> и настоящих эмбеддингов. Цель приёмки: ложных показов ≤ 10%, hit@3 ≥ 80%. Тогда же подбираются пороги 2.5 и 1.5 — сейчас это разумные начальные значения, а не подобранные.</p></div></template><template id="x-blackbox"><div class="ph"><b>Прогон вторым агентом</b><span class="badge">stub</span><div class="sub">GPT по контракту</div></div><div class="body"><p>Второй агент пишет свои кейсы и ловушки по контракту и гоняет их через CLI. Запускается после настоящей модели, чтобы проверять смысл, а не мешок слов.</p></div></template><template id="x-limits"><div class="ph"><b>Честно о границах</b><span class="badge">stub</span></div><div class="body"><ul><li>Все тесты движка идут на <b>фейковых эмбеддингах</b> (мешок слов). Они доказывают логику — правила, пороги, ничьи, причины, устойчивость — но не качество смысла: для фейка «engine» и «motor» — разные слова.</li><li>Пороги не подобраны на данных.</li><li>Хаб не прокликан в браузере.</li></ul></div></template><template id="x-run"><div class="ph"><b>Как запустить самому</b></div><div class="body"><ul><li>все тесты Python: <code>uv run pytest</code> (около минуты; медленные и с моделью исключены по умолчанию);</li><li>только законы движка: <code>uv run pytest tests/unit/test_engine_invariants.py</code>;</li><li>тесты хаба: <code>cd hub &amp;&amp; npm test</code>;</li><li>один пост руками: <code>uv run most probe "text" --json</code> или Probe в хабе.</li></ul></div></template><template id="x-made_of"><div class="ph"><b>Из чего сделано</b><div class="sub">готовые программы этой части</div></div><div class="body"><p>Тесты — наш код (<code>tests/</code>). Запускаются так:</p><details id="d-p-made_of-0" class="inner"><summary><b>pytest + hypothesis — тесты ядра</b></summary><div class="body"><p><b>pytest</b> — запуск тестов (<code>uv run pytest</code>, их несколько сотен). <b>hypothesis</b> — тесты свойств: сам придумывает сотни случайных библиотек и постов и проверяет, что правила не нарушаются (например, «закрытый раздел никогда не показывается»). Подробно — вкладка «Тесты». Лицензии: MIT и MPL-2.0.</p></div></details><details id="d-p-made_of-1" class="inner"><summary><b>Python 3.12 + uv — язык ядра и менеджер пакетов</b></summary><div class="body"><p>Ядро, движок, библиотека и API — на Python 3.12. <b>uv</b> — быстрый менеджер пакетов и окружений (вместо pip + venv): <code>uv sync</code> ставит всё по <code>pyproject.toml</code> и <code>uv.lock</code>, <code>uv run ...</code> запускает в окружении проекта. Лицензия uv — MIT / Apache-2.0.</p></div></details></div></template>
+<p class="src">Источник: <code>concepts.py</code> → <code>python mk_concepts.py</code>. Держится в одном состоянии с кодом и <code>docs/3-architecture.md</code>.</p>
+</main>
+<script>
+const EDGES = [["tdd", "props", ""], ["props", "mutation", ""], ["mutation", "contract", ""], ["eval", "blackbox", ""], ["contract", "blackbox", ""], ["tdd", "eval", ""]];
+const dia = document.getElementById("dia"), svg = document.getElementById("edges");
+function box(id) {
+  const el = dia.querySelector(`[data-id="${id}"]`), d = dia.getBoundingClientRect(), r = el.getBoundingClientRect();
+  return {x: r.left - d.left, y: r.top - d.top, w: r.width, h: r.height};
+}
+function draw() {
+  if (!dia) return;
+  svg.setAttribute("width", dia.scrollWidth); svg.setAttribute("height", dia.scrollHeight);
+  let s = '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>';
+  for (const [a, b, label] of EDGES) {
+    const p = box(a), q = box(b);
+    let x1, y1, x2, y2, path;
+    const sameRow = Math.abs(p.y - q.y) < 8;
+    if (sameRow && q.x > p.x && q.x - (p.x + p.w) < 80) {
+      x1 = p.x + p.w; y1 = p.y + p.h / 2; x2 = q.x; y2 = q.y + q.h / 2;
+      path = `M${x1},${y1} L${x2},${y2}`;
+    } else if (sameRow) {
+      x1 = p.x + p.w / 2; y1 = Math.max(p.y + p.h, q.y + q.h); x2 = q.x + q.w / 2; y2 = y1;
+      y1 = p.y + p.h; y2 = q.y + q.h;
+      const low = Math.max(y1, y2) + 16;
+      path = `M${x1},${y1} C${x1},${low} ${x2},${low} ${x2},${y2}`;
+      y1 = y2 = low;
+    } else {
+      const down = q.y > p.y;
+      x1 = p.x + p.w / 2; y1 = down ? p.y + p.h : p.y; x2 = q.x + q.w / 2; y2 = down ? q.y : q.y + q.h;
+      const k = Math.max(30, Math.abs(y2 - y1) / 2) * (down ? 1 : -1);
+      path = `M${x1},${y1} C${x1},${y1 + k} ${x2},${y2 - k} ${x2},${y2}`;
+    }
+    s += `<path d="${path}" marker-end="url(#ah)"/>`;
+    if (label) s += `<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 4}">${label}</text>`;
+  }
+  svg.innerHTML = s;
+}
+
+const pop = document.createElement("div"); pop.className = "pop"; document.body.appendChild(pop);
+let popFor = null;
+function closePop() { pop.style.display = "none"; if (popFor) popFor.classList.remove("sel"); popFor = null; }
+function openPop(n) {
+  const t = document.getElementById("x-" + n.dataset.id); if (!t) return;
+  if (popFor === n) { closePop(); return; }
+  closePop(); popFor = n; n.classList.add("sel");
+  pop.innerHTML = '<button class="px" title="закрыть (Esc)">×</button>' + t.innerHTML;
+  pop.style.display = "block"; pop.scrollTop = 0;
+  const r = n.getBoundingClientRect(), W = pop.offsetWidth, H = pop.offsetHeight, gap = 12;
+  let x = r.right + gap; if (x + W > innerWidth - 8) x = r.left - gap - W; if (x < 8) x = Math.min(innerWidth - W - 8, Math.max(8, r.left));
+  let y = r.top; if (y + H > innerHeight - 8) y = innerHeight - H - 8; if (y < 8) y = 8;
+  pop.style.left = (x + scrollX) + "px"; pop.style.top = (y + scrollY) + "px";
+}
+document.addEventListener("click", e => {
+  if (e.target.closest(".pop .px")) { closePop(); return; }
+  if (e.target.closest(".pop")) return;
+  const n = e.target.closest("[data-id]");
+  if (n && document.getElementById("x-" + n.dataset.id)) { openPop(n); return; }
+  closePop();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePop(); });
+
+window.addEventListener("resize", draw); document.fonts.ready.then(draw); draw();
+</script>
+</body></html>
