@@ -67,3 +67,10 @@ test("the model's comment replaces the quote; without one the quote stays", () =
   assert.deepStrictEqual(panelBody("Some text", { error: "down" }), { text: "“Some text”", isComment: false });
   assert.deepStrictEqual(panelBody("", undefined), { text: "", isComment: false });
 });
+
+const { isScrollKey } = require("./cards.js");
+
+test("while the overlay is up the keys that scroll the page are held, Esc and Tab are not", () => {
+  for (const key of [" ", "PageDown", "PageUp", "ArrowDown", "ArrowUp", "Home", "End"]) assert.ok(isScrollKey({ key }), key);
+  for (const key of ["Escape", "Tab", "Enter", "a"]) assert.ok(!isScrollKey({ key }), key);
+});

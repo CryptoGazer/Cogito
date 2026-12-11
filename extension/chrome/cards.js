@@ -70,4 +70,8 @@ function panelBody(quote, reply) {
   return { text: quote ? `“${quote}”` : "", isComment: false };
 }
 
-if (typeof module !== "undefined") module.exports = { cardAddress, cleanTitle, pickCards, panelText, panelBody, CARD_SELECTORS };
+// Keys that scroll the page: held while the overlay is up, so the highlighted card stays under its frame
+const SCROLL_KEYS = new Set([" ", "PageDown", "PageUp", "ArrowDown", "ArrowUp", "Home", "End"]);
+function isScrollKey(e) { return SCROLL_KEYS.has(e.key); }
+
+if (typeof module !== "undefined") module.exports = { cardAddress, cleanTitle, pickCards, panelText, panelBody, isScrollKey, CARD_SELECTORS };

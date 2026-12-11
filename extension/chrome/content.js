@@ -2,7 +2,7 @@
 "use strict";
 
 const SETTLE_MS = 1000;      // the screen is still for 1 s after the last scroll
-const SHOW_MS = 10000;       // the overlay goes away by itself (~10 s)
+const SHOW_MS = 10000;       // the overlay goes away by itself (~10 s, docs/2-decisions.md)
 const GAP_MS = 20000;        // not two hooks in a row
 const shown = new Set();     // a card is offered once per page
 let timer = null;
@@ -34,9 +34,32 @@ function el(tag, cls, text) {
   return e;
 }
 
+// The page does not move under the overlay (owner, 2026-12-11): wheel, touch and scroll keys are held, and a
+// scroll that still happens (the scrollbar, autoscroll) is put back - the frame stays on its card
+let unlock = null;
+function lockScroll() {
+  const x = window.scrollX, y = window.scrollY;
+  const hold = (e) => { e.preventDefault(); e.stopPropagation(); };
+  const keys = (e) => { if (isScrollKey(e)) hold(e); };
+  const back = () => { if (window.scrollX !== x || window.scrollY !== y) window.scrollTo(x, y); };
+  const opts = { capture: true, passive: false };
+  window.addEventListener("wheel", hold, opts);
+  window.addEventListener("touchmove", hold, opts);
+  window.addEventListener("keydown", keys, opts);
+  window.addEventListener("scroll", back, true);
+  unlock = () => {
+    window.removeEventListener("wheel", hold, opts);
+    window.removeEventListener("touchmove", hold, opts);
+    window.removeEventListener("keydown", keys, opts);
+    window.removeEventListener("scroll", back, true);
+    unlock = null;
+  };
+}
+
 function hide(resume = true) {
   if (overlay) overlay.remove();
   overlay = null;
+  if (unlock) unlock();
   if (resume) for (const v of paused) v.play().catch(() => {});
   paused = [];
 }
@@ -85,6 +108,7 @@ function show(card) {
   if (left < 16) left = Math.max(16, Math.min(card.box.x, window.innerWidth - W - 16));
   panel.style.left = left + "px";
   document.body.append(overlay);
+  lockScroll();
   // measured once it is laid out: a long chapter title makes the panel taller than any fixed guess
   panel.style.top = Math.max(16, Math.min(card.box.y, window.innerHeight - panel.offsetHeight - 16)) + "px";
   const mine = overlay;
@@ -94,7 +118,11 @@ function show(card) {
     .then((reply) => {
       if (overlay !== mine) return;
       const b = panelBody(p.body, reply);
-      if (b.isComment) { body.textContent = b.text; body.classList.add("is-comment"); }
+      if (!b.isComment) return;
+      body.textContent = b.text;
+      body.classList.add("is-comment");
+      // the comment is longer than the quote: keep the whole panel on screen
+      panel.style.top = Math.max(16, Math.min(card.box.y, window.innerHeight - panel.offsetHeight - 16)) + "px";
     })
     .catch(() => {});
 }
