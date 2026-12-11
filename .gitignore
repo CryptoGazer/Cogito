@@ -1,0 +1,47 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+
+# Node / hub build
+node_modules/
+hub/dist/
+
+# Models and data that never go into git
+*.gguf
+*.safetensors
+tests/golden/books/
+tests/golden/shots/private/
+
+# Secrets and local settings
+.env
+.env.*
+
+# Logs, caches, OS and editor files
+*.log
+.vite/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+.idea/
+
+# Local databases (the data dir lives outside the repo; these are strays)
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Executor scratch (ledgers, briefs)
+
+# Local architecture review
+/docs/reviews/2026-12-10-local-architecture-review.md
+
+# Private teammate hand-offs (shared manually, never committed)
+/docs/library-workplan-private.md
+
+
+# the long background loop is not in git (89 MB); the hub falls back to vapor-loop.mp4
+hub/public/vapor/vapor-loop-long.mp4
