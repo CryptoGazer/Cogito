@@ -32,3 +32,16 @@ test("a missing reader keeps the feed tab open", async () => {
   await assert.rejects(handle({ type: "go", hash: "#reader/1/1/2" }, { tab: { id: 4 } }));
   assert.equal(closed, false);
 });
+
+test("the comment is asked after the overlay shows, and a dead server is an error, not a throw", async () => {
+  const requests = [];
+  const handle = worker(async (url, opts) => {
+    requests.push([url, JSON.parse(opts.body)]);
+    return { ok: true, json: async () => ({ text: "A note.", source: "model" }) };
+  });
+  const reply = await handle({ type: "comment", text: "A post", section_id: 5, chunk_id: 9 }, {});
+  assert.equal(reply.text, "A note.");
+  assert.deepEqual(requests, [["http://127.0.0.1:8765/api/comment", { text: "A post", section_id: 5, chunk_id: 9 }]]);
+  const down = worker(async () => ({ ok: false, status: 502 }));
+  await assert.rejects(down({ type: "comment", text: "A post", section_id: 5, chunk_id: 9 }, {}), /comment 502/);
+});

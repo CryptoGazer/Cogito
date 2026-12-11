@@ -64,4 +64,10 @@ function panelText(section, max = 180) {
   return { title: section.title, body, crumbs };
 }
 
-if (typeof module !== "undefined") module.exports = { cardAddress, cleanTitle, pickCards, panelText, CARD_SELECTORS };
+// The body of the panel: the model's comment when it came (M8), else the section's quote as before
+function panelBody(quote, reply) {
+  if (reply && reply.source === "model" && reply.text) return { text: reply.text, isComment: true };
+  return { text: quote ? `“${quote}”` : "", isComment: false };
+}
+
+if (typeof module !== "undefined") module.exports = { cardAddress, cleanTitle, pickCards, panelText, panelBody, CARD_SELECTORS };

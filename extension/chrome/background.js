@@ -14,9 +14,23 @@ async function probe(cards) {
   return r.json();
 }
 
+// The comment beside the hook (M8): asked after the overlay shows; the server answers within the role's timeout
+async function comment(msg) {
+  const r = await fetch(SERVER + "/api/comment", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text: msg.text, section_id: msg.section_id, chunk_id: msg.chunk_id }),
+  });
+  if (!r.ok) throw new Error("comment " + r.status);
+  return r.json();
+}
+
 async function handle(msg, sender) {
   if (msg.type === "probe") {
     return probe(msg.cards);
+  }
+  if (msg.type === "comment") {
+    return comment(msg);
   }
   if (msg.type === "go") {
     const hub = await fetch(SERVER + "/", { method: "HEAD", cache: "no-store" });

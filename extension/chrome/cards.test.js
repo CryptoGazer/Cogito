@@ -58,3 +58,12 @@ test("a short fragment is quoted whole, a missing page is left out", () => {
   assert.equal(p.body, "Entropy never decreases.");
   assert.deepEqual(p.crumbs, ["Physics notes", "Entropy"]);
 });
+
+const { panelBody } = require("./cards.js");
+
+test("the model's comment replaces the quote; without one the quote stays", () => {
+  assert.deepStrictEqual(panelBody("Some text", { source: "model", text: "A note." }), { text: "A note.", isComment: true });
+  assert.deepStrictEqual(panelBody("Some text", { source: "none", text: "", reason: "timeout" }), { text: "“Some text”", isComment: false });
+  assert.deepStrictEqual(panelBody("Some text", { error: "down" }), { text: "“Some text”", isComment: false });
+  assert.deepStrictEqual(panelBody("", undefined), { text: "", isComment: false });
+});

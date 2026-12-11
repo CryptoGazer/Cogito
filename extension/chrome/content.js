@@ -62,7 +62,8 @@ function show(card) {
   p.crumbs.forEach((c, i) => { if (i) crumbs.append(el("span", "cogito-sep", "/")); crumbs.append(el("span", "", c)); });
   const go = el("button", "cogito-go", "Open in Reader");
   const later = el("button", "cogito-later", "Not now");
-  panel.append(head, el("h2", "cogito-title", p.title), el("p", "cogito-body", p.body ? `“${p.body}”` : ""), crumbs, go, later);
+  const body = el("p", "cogito-body", panelBody(p.body).text);
+  panel.append(head, el("h2", "cogito-title", p.title), body, crumbs, go, later);
   overlay.append(hole, panel);
 
   go.onclick = async () => {
@@ -88,6 +89,14 @@ function show(card) {
   panel.style.top = Math.max(16, Math.min(card.box.y, window.innerHeight - panel.offsetHeight - 16)) + "px";
   const mine = overlay;
   setTimeout(() => { if (overlay === mine) hide(); }, SHOW_MS);
+  // the comment comes after (M8): it replaces the quote only while this overlay is still up
+  chrome.runtime.sendMessage({ type: "comment", text: card.title, section_id: s.id, chunk_id: card.answer.decision.chunk_id ?? null })
+    .then((reply) => {
+      if (overlay !== mine) return;
+      const b = panelBody(p.body, reply);
+      if (b.isComment) { body.textContent = b.text; body.classList.add("is-comment"); }
+    })
+    .catch(() => {});
 }
 
 async function look() {
