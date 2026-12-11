@@ -1,0 +1,45 @@
+/* Overlay: our highlight (dim around the card, white frame; owner, 2026-12-11) + the panel from the design
+   "08 — UX 3" / Overlay / Related fragment (Night). Fonts of the hub: Jost (display) and Source Serif 4 (text). */
+@font-face {
+  font-family: "Cogito Jost"; font-weight: 100 900; font-display: swap;
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/jost-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cogito Serif"; font-weight: 200 900; font-display: swap;
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/source-serif-4-latin-wght-normal.woff2") format("woff2");
+}
+.cogito-overlay { position: fixed; inset: 0; z-index: 2147483647; }
+.cogito-hole {
+  position: fixed; border: 2px solid #fff; border-radius: 14px; pointer-events: none;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.62);
+}
+.cogito-panel {
+  position: fixed; width: 412px; box-sizing: border-box; padding: 22px 24px 18px; border-radius: 24px;
+  background: #1b1b1b; color: #f2f2f2; border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); font-family: "Cogito Jost", "Jost", system-ui, sans-serif;
+  animation: cogito-in 160ms ease-out;
+}
+@keyframes cogito-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.cogito-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.cogito-brand { font-size: 17px; font-weight: 500; letter-spacing: 0.01em; }
+.cogito-close {
+  display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: #d8d8d8; cursor: pointer;
+}
+.cogito-close:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.cogito-title { margin: 0 0 12px; font-size: 30px; line-height: 1.15; font-weight: 400; color: #fff; }
+.cogito-body {
+  margin: 0 0 26px; font-family: "Cogito Serif", "Source Serif 4", Georgia, serif; font-size: 17px;
+  line-height: 1.45; color: #ececec;
+}
+.cogito-crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; font-size: 14px; color: #c9c9c9; }
+.cogito-sep { color: #8a8a8a; }
+.cogito-go, .cogito-later { display: block; width: 100%; font-family: inherit; cursor: pointer; }
+.cogito-go {
+  height: 46px; border: 0; border-radius: 999px; background: #f2f2f2; color: #111; font-size: 15px; font-weight: 500;
+}
+.cogito-go:hover { background: #fff; }
+.cogito-later {
+  margin-top: 8px; height: 38px; border: 0; background: transparent; color: #e6e6e6; font-size: 15px;
+}
+.cogito-later:hover { color: #fff; }
