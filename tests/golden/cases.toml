@@ -1,0 +1,389 @@
+# Engine cases for `most eval cases` and `most eval sweep` (docs/bugs.md #56: the default set must exist).
+# Public data only: the 44 queries of tests/golden/library/openstax_cs.toml as posts that should lead to their
+# section of OpenStax «Introduction to Computer Science», and the first 20 posts of
+# tests/golden/library/offtopic_posts.en.txt as posts that should lead nowhere. Meaningful on a library with that
+# book (MOST_DATA_DIR=<library> most eval cases); on another library the off-topic half still is.
+
+[[case]]
+id = "pk-direct"
+post = "public key encryption and digital signatures"
+expect = "14.2 Cybersecurity Deep Dive"
+tags = ["direct"]
+
+[[case]]
+id = "vm"
+post = "virtual memory and paging"
+expect = "6.4 Memory Management"
+tags = ["direct"]
+
+[[case]]
+id = "deadlock"
+post = "deadlock between processes waiting for each other's locks"
+expect = "6.3 Processes and Concurrency"
+tags = ["direct"]
+
+[[case]]
+id = "sql-norm"
+post = "normal forms and joins in relational tables"
+expect = "8.3 Relational Database Management Systems"
+tags = ["direct"]
+
+[[case]]
+id = "nosql"
+post = "NoSQL key-value and document databases"
+expect = "8.4 Nonrelational Database Management Systems"
+tags = ["direct"]
+
+[[case]]
+id = "lake"
+post = "data warehouse versus data lake for business intelligence"
+expect = "8.5 Data Warehousing, Data Lakes, and Business Intelligence"
+tags = ["direct"]
+
+[[case]]
+id = "bigo"
+post = "Big-O running time of an algorithm"
+expect = "3.3 Formal Properties of Algorithms"
+tags = ["direct"]
+
+[[case]]
+id = "paradigms"
+post = "greedy algorithms versus divide and conquer"
+expect = "3.4 Algorithmic Paradigms"
+tags = ["direct"]
+
+[[case]]
+id = "binsearch"
+post = "binary search on a sorted array"
+expect = "3.1 Introduction to Data Structures and Algorithms"
+tags = ["direct"]
+
+[[case]]
+id = "np"
+post = "NP-complete problems and P versus NP"
+expect = "3.6 Computer Science Theory"
+tags = ["direct"]
+
+[[case]]
+id = "openmp"
+post = "OpenMP threads for parallel loops"
+expect = "4.3 Parallel Programming Models"
+tags = ["direct"]
+
+[[case]]
+id = "cache"
+post = "CPU cache, main memory and disk in the memory hierarchy"
+expect = "5.5 Memory Hierarchy"
+tags = ["direct"]
+
+[[case]]
+id = "asm"
+post = "machine instructions and registers in assembly language"
+expect = "5.4 Machine-Level Program Representation"
+tags = ["direct"]
+
+[[case]]
+id = "pipeline"
+post = "instruction pipelining in processor architectures"
+expect = "5.6 Processor Architectures"
+tags = ["direct"]
+
+[[case]]
+id = "fs"
+post = "how a file system organizes files and directories on disk"
+expect = "6.5 File Systems"
+tags = ["direct"]
+
+[[case]]
+id = "compiler"
+post = "how a compiler translates source code and garbage collection"
+expect = "7.4 Programming Language Implementation"
+tags = ["direct"]
+
+[[case]]
+id = "scrum"
+post = "Scrum sprints in agile software development"
+expect = "9.2 Software Engineering Process"
+tags = ["direct"]
+
+[[case]]
+id = "patterns"
+post = "singleton and other design patterns"
+expect = "10.1 Patterns Management"
+tags = ["direct"]
+
+[[case]]
+id = "togaf"
+post = "TOGAF enterprise architecture framework"
+expect = "10.2 Enterprise Architecture Management Frameworks"
+tags = ["direct"]
+
+[[case]]
+id = "django"
+post = "building a responsive web app with Bootstrap and Django"
+expect = "11.2 Sample Responsive WAD with Bootstrap and Django"
+tags = ["direct"]
+
+[[case]]
+id = "rn"
+post = "a mobile app with React Native"
+expect = "11.5 Sample Native WAD with React Native and Node or Django"
+tags = ["direct"]
+
+[[case]]
+id = "eth"
+post = "smart contracts on the Ethereum blockchain"
+expect = "11.6 Sample Ethereum Blockchain Web 2.0/Web 3.0 Application"
+tags = ["direct"]
+
+[[case]]
+id = "k8s"
+post = "deploying containers with Kubernetes"
+expect = "12.3 Example PaaS and FaaS Deployments of Cloud-Native Applications"
+tags = ["direct"]
+
+[[case]]
+id = "faas"
+post = "serverless functions as a service"
+expect = "12.2 Cloud-Based and Cloud-Native Applications Deployment Technologies"
+tags = ["direct"]
+
+[[case]]
+id = "iaas"
+post = "virtual machines from big cloud IaaS providers"
+expect = "13.2 Big Cloud IaaS Mainstream Capabilities"
+tags = ["direct"]
+
+[[case]]
+id = "layers"
+post = "network protocol layers and service models"
+expect = "Network Layers and Service Models"
+tags = ["direct"]
+
+[[case]]
+id = "wireless"
+post = "wireless and mobile networks"
+expect = "Wireless and Mobile Networks"
+tags = ["direct"]
+
+[[case]]
+id = "nist"
+post = "NIST cybersecurity framework for managing cyber risk"
+expect = "14.1 Cyber Resources Management Frameworks"
+tags = ["direct"]
+
+[[case]]
+id = "ransom"
+post = "hackers locked every computer at the hospital and want bitcoin to unlock them"
+expect = "14.2 Cybersecurity Deep Dive"
+tags = ["no_term"]
+
+[[case]]
+id = "phish"
+post = "got an email from 'my bank' asking me to confirm my password lol"
+expect = "14.2 Cybersecurity Deep Dive"
+tags = ["no_term"]
+
+[[case]]
+id = "tabs"
+post = "my laptop crawls when I open 80 browser tabs"
+expect = "6.4 Memory Management"
+tags = ["no_term"]
+
+[[case]]
+id = "tickets"
+post = "two people bought the same last concert seat at the exact same second"
+expect = "6.3 Processes and Concurrency"
+tags = ["no_term"]
+
+[[case]]
+id = "robotaxi"
+post = "rode in a car with nobody in the driver's seat today"
+expect = "1.3 Computer Science and the Future of Society"
+tags = ["no_term"]
+
+[[case]]
+id = "loan-ai"
+post = "the bank's AI rejected my loan and nobody can explain why"
+expect = "1.3 Computer Science and the Future of Society"
+tags = ["no_term"]
+
+[[case]]
+id = "bug-update"
+post = "the new app update broke everything, did anyone even test it before release"
+expect = "9.1 Software Engineering Fundamentals"
+tags = ["no_term"]
+
+[[case]]
+id = "internet-history"
+post = "the internet started as a military research network in the 60s"
+expect = "History of the Internet and Inner-Workings"
+tags = ["no_term"]
+
+[[case]]
+id = "ru-pk"
+post = "шифрование с открытым ключом и цифровая подпись"
+expect = "14.2 Cybersecurity Deep Dive"
+tags = ["lang"]
+
+[[case]]
+id = "ru-vm"
+post = "виртуальная память и подкачка страниц"
+expect = "6.4 Memory Management"
+tags = ["lang"]
+
+[[case]]
+id = "ru-sql"
+post = "реляционные базы данных и SQL-запросы"
+expect = "8.3 Relational Database Management Systems"
+tags = ["lang"]
+
+[[case]]
+id = "de-cloud"
+post = "Container mit Kubernetes in der Cloud betreiben"
+expect = "12.3 Example PaaS and FaaS Deployments of Cloud-Native Applications"
+tags = ["lang"]
+
+[[case]]
+id = "de-algo"
+post = "Sortier- und Suchalgorithmen"
+expect = "3.5 Sample Algorithms by Problem"
+tags = ["lang"]
+
+[[case]]
+id = "short-rsa"
+post = "RSA"
+expect = "14.2 Cybersecurity Deep Dive"
+tags = ["short"]
+
+[[case]]
+id = "short-deadlock"
+post = "deadlock"
+expect = "6.3 Processes and Concurrency"
+tags = ["short"]
+
+[[case]]
+id = "short-k8s"
+post = "#kubernetes"
+expect = "12.3 Example PaaS and FaaS Deployments of Cloud-Native Applications"
+tags = ["short"]
+
+[[case]]
+id = "off-01"
+post = "Finally nailed my grandma's pierogi recipe, the secret is a little sour cream in the dough"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-02"
+post = "Is it just me or does pineapple on pizza actually slap"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-03"
+post = "Sunday brunch: shakshuka, fresh bread and way too much coffee ☕"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-04"
+post = "This tiny bakery on our street sells out of cinnamon rolls by 9am every single day"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-05"
+post = "Meal prep for the week: chickpea curry, rice and roasted veggies"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-06"
+post = "Tried making sushi at home for the first time and it looked like a crime scene 😂"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-07"
+post = "Best ramen spots in Berlin? Drop your favorites below 🍜"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-08"
+post = "Homemade lemonade with mint from the balcony garden"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-09"
+post = "What a comeback in the second half, I can't believe they won 3-2 in stoppage time"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-10"
+post = "Ran my first 10k this morning in 58 minutes, legs are jelly"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-11"
+post = "The referee completely ruined that match, worst offside call of the season"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-12"
+post = "Who's watching the Champions League final tonight? ⚽"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-13"
+post = "Swimming laps at 6am hits different, the pool is empty and quiet"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-14"
+post = "Our local basketball team just made the playoffs for the first time in 20 years"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-15"
+post = "Tennis lessons update: I can finally return a serve without hitting the fence"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-16"
+post = "Marathon training week 9, long run of 28 km done"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-17"
+post = "Sunset over the cliffs in Santorini, no filter needed"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-18"
+post = "Missed my connecting flight in Frankfurt and now I live at gate B42"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-19"
+post = "Packing tips for a two-week backpacking trip through Vietnam?"
+expect = "none"
+tags = ["off_topic"]
+
+[[case]]
+id = "off-20"
+post = "The night train from Vienna to Venice was the best decision of this summer"
+expect = "none"
+tags = ["off_topic"]
