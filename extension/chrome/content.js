@@ -2,7 +2,7 @@
 "use strict";
 
 const SETTLE_MS = 1000;      // the screen is still for 1 s after the last scroll
-const SHOW_MS = 10000;       // the overlay goes away by itself (~10 s, docs/2-decisions.md)
+const SHOW_MS = 10000;       // the overlay goes away by itself (~10 s)
 const GAP_MS = 20000;        // not two hooks in a row
 const shown = new Set();     // a card is offered once per page
 let timer = null;
@@ -34,7 +34,7 @@ function el(tag, cls, text) {
   return e;
 }
 
-// The page does not move under the overlay (owner, 2026-12-11): wheel, touch and scroll keys are held, and a
+// The page does not move under the overlay: wheel, touch and scroll keys are held, and a
 // scroll that still happens (the scrollbar, autoscroll) is put back - the frame stays on its card
 let unlock = null;
 function lockScroll() {
