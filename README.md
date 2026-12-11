@@ -44,12 +44,7 @@ the extension sends the visible titles together. **Open in Reader** opens the se
 
 ## Documents
 
-
 | | |
 |---|---|
-| [docs/1-product.md](docs/1-product.md) | What and why (RU) |
-| [docs/2-decisions.md](docs/2-decisions.md) | Owner's decisions, constraints, stages (RU) |
-| [docs/3-architecture.md](docs/3-architecture.md) | How it works (RU) |
-| [docs/4-dev-plan.md](docs/4-dev-plan.md) | Development plan: milestones and tasks (RU) |
 | [docs/architecture-board/](docs/architecture-board/) | Architecture and pipeline diagrams: run `serve.bat`, open http://127.0.0.1:8000 |
 
