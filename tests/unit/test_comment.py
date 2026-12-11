@@ -1,4 +1,4 @@
-"""The comment beside a hook: the prompt, the answer's cleaning, the cache, the fallback."""
+"""The comment beside a hook (M8, docs/4-dev-plan.md): the prompt, the answer's cleaning, the cache, the fallback."""
 from most.engine.comment import Commenter, clean_comment, comment_prompt
 from most.models.client import ModelError
 
@@ -10,7 +10,7 @@ def test_the_system_message_is_the_same_for_every_post():
     a = comment_prompt("Why is the sky blue?", **ARGS)
     b = comment_prompt("How do antennas work?", **ARGS)
     assert a[0] == b[0] and a[0]["role"] == "system"
-    assert "1-2 sentences" in a[0]["content"] and "English" in a[0]["content"]
+    assert "1-2 short sentences" in a[0]["content"] and "English" in a[0]["content"]
 
 
 def test_the_prompt_holds_the_post_the_path_the_summary_and_the_excerpt():
@@ -74,3 +74,9 @@ def test_an_empty_answer_gives_no_comment():
 def test_without_a_comment_role_there_is_no_comment():
     out = Commenter(None).comment("post", key=(1, 2), **ARGS)
     assert out.source == "none" and out.reason == "no comment role"
+
+
+def test_a_long_second_sentence_is_dropped_not_cut_mid_word():
+    first = "This post is about Fourier series and the chapter defines them."
+    out = clean_comment(first + " " + "It goes on and on " * 20 + "until the end.")
+    assert out == first

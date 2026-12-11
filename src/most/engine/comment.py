@@ -1,4 +1,4 @@
-"""The comment beside a hook: 1-2 sentences on how the post meets the chapter.
+"""The comment beside a hook: 1-2 sentences on how the post meets the chapter (M8, docs/4-dev-plan.md).
 
 The overlay shows at once with the section's quote; the comment comes after and replaces it. No role, no answer,
 a timeout or an empty answer: the quote stays. The page and the chapter's number come from the data (the panel's
@@ -19,7 +19,7 @@ from most.models.client import ModelError
 SYSTEM = (
     "You write the short note an attentive tutor shows next to a social media post the student is looking at, "
     "pointing to the chapter of their own course material where the post's topic is explained.\n"
-    "Write 1-2 sentences, English, plain text, at most 40 words. Say what the post touches and what the chapter "
+    "Write 1-2 short sentences, English, plain text, at most 35 words in total. Say what the post touches and what the chapter "
     "makes clear about it. Refer only to the given excerpts; never invent facts. Do not mention page or section "
     "numbers, do not greet, do not use quotes, lists or Markdown."
 )
@@ -55,7 +55,10 @@ def clean_comment(text: str, max_chars: int = 280) -> str:
     t = re.sub(r"[*_`#>]+", "", t)
     t = " ".join(t.split()).strip()
     t = _LABEL.sub("", t).strip().strip('"“”«»\'').strip()
-    t = " ".join(_SENTENCE.split(t)[:2]) if t else ""
+    sentences = _SENTENCE.split(t)[:2] if t else []
+    t = " ".join(sentences)
+    if len(t) > max_chars and len(sentences) == 2 and len(sentences[0]) <= max_chars:
+        t = sentences[0]  # a whole first sentence, not one cut mid-word on the overlay
     if len(t) > max_chars:
         cut = t[:max_chars]
         t = cut[:cut.rfind(" ")].rstrip(",;: ") + "…" if " " in cut else cut
