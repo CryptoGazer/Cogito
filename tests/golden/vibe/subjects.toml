@@ -1,0 +1,133 @@
+# How subjects are studied — a public check of the vibe (library/vibe.py, scripts/eval_vibe.py).
+# Subjects: invented study material (book titles and typical sections, public knowledge). Expectations: Pasha's
+# judgement (2026-12-11) of how the subjects are studied, not of what they are about; the owner adjusts them.
+# A triplet [A, B, C] means: A is studied more like B than like C.
+
+[[subject]]
+name = "Algorithms"
+books = ["Introduction to Algorithms"]
+sections = ["Asymptotic notation", "Divide and conquer: merge sort and recurrences", "Heaps and priority queues",
+            "Breadth-first and depth-first search", "Shortest paths: Dijkstra and Bellman-Ford",
+            "Dynamic programming: knapsack and edit distance", "Greedy algorithms and matroids",
+            "Proving correctness with loop invariants", "NP-completeness and reductions", "Implementing a hash table"]
+
+[[subject]]
+name = "Discrete Mathematics"
+books = ["Discrete Mathematics and Its Applications"]
+sections = ["Propositional logic and truth tables", "Proof by induction", "Sets, relations and functions",
+            "Counting: permutations and combinations", "The pigeonhole principle", "Recurrence relations",
+            "Graphs, trees and Euler paths", "Modular arithmetic", "Exercises: counting problems"]
+
+[[subject]]
+name = "Topology"
+books = ["Topology (Munkres)"]
+sections = ["Topological spaces and bases", "Continuous functions and homeomorphisms", "The product topology",
+            "Connectedness and path connectedness", "Compactness and the Tychonoff theorem",
+            "Countability and separation axioms", "Urysohn's lemma", "The fundamental group", "Covering spaces"]
+
+[[subject]]
+name = "Real Analysis"
+books = ["Principles of Mathematical Analysis"]
+sections = ["The real numbers and completeness", "Sequences and their limits: epsilon-N proofs", "Cauchy sequences",
+            "Series and convergence tests", "Continuity: the epsilon-delta definition", "Uniform continuity",
+            "Differentiation and the mean value theorem", "The Riemann integral", "Uniform convergence of functions"]
+
+[[subject]]
+name = "Linear Algebra"
+books = ["Linear Algebra Done Right", "Linear Algebra and Its Applications"]
+sections = ["Systems of linear equations and row reduction", "Vector spaces and subspaces", "Linear independence and bases",
+            "Linear maps and matrices", "Determinants", "Eigenvalues and eigenvectors", "Diagonalization",
+            "Inner product spaces and orthogonality", "Least squares"]
+
+[[subject]]
+name = "Programming in Go"
+books = ["The Go Programming Language"]
+sections = ["Hello, world: the toolchain and modules", "Types, slices and maps", "Structs and methods", "Interfaces",
+            "Errors and panics", "Goroutines and channels", "The select statement and timeouts", "Writing tests",
+            "Building an HTTP server", "Profiling a slow program"]
+
+[[subject]]
+name = "Operating Systems"
+books = ["Operating Systems: Three Easy Pieces"]
+sections = ["Processes and the process API", "CPU scheduling", "Virtual memory and paging", "Locks and condition variables",
+            "Semaphores and deadlock", "File systems and journaling", "Lab: a shell in C", "Lab: a memory allocator"]
+
+[[subject]]
+name = "Classical Mechanics"
+books = ["Classical Mechanics (Taylor)"]
+sections = ["Newton's laws in Cartesian and polar coordinates", "Projectiles and air resistance", "Momentum and angular momentum",
+            "Energy and conservative forces", "Oscillations and resonance", "Calculus of variations", "Lagrange's equations",
+            "Two-body central force problems", "Problem set: a pendulum on a moving cart"]
+
+[[subject]]
+name = "Organic Chemistry"
+books = ["Organic Chemistry (Clayden)"]
+sections = ["Structure and bonding", "Naming organic compounds", "Acids and bases", "Nucleophilic substitution: SN1 and SN2",
+            "Elimination reactions", "Reactions of alkenes", "Carbonyl chemistry", "Aromatic substitution",
+            "Spectroscopy: NMR and IR", "Planning a multi-step synthesis", "Lab safety and recrystallisation"]
+
+[[subject]]
+name = "European History"
+books = ["A History of Modern Europe"]
+sections = ["The Renaissance and humanism", "The Reformation", "The Thirty Years' War", "Absolutism and Louis XIV",
+            "The Enlightenment", "The French Revolution", "Napoleon", "Industrialisation and the working class",
+            "Nationalism and the unification of Germany", "Essay: causes of the First World War"]
+
+[[subject]]
+name = "German Literature"
+books = ["Deutsche Literaturgeschichte", "Faust I", "Die Verwandlung"]
+sections = ["Sturm und Drang", "Goethe's Faust: the pact", "Weimar classicism", "Romanticism and the fairy tale",
+            "Realism: Fontane", "Kafka: Die Verwandlung", "Exile literature", "Writing an interpretation essay"]
+
+[[subject]]
+name = "Spanish A2"
+books = ["Aula Internacional 2"]
+sections = ["Talking about the past: preterite", "The imperfect tense", "Ordering food", "Describing your city",
+            "Vocabulary: travel", "Listening: at the train station", "Speaking: plans for the weekend",
+            "Writing an email to a friend", "Irregular verbs drill"]
+
+[[subject]]
+name = "IT Security"
+books = ["Security Engineering"]
+sections = ["Protection goals: confidentiality, integrity, availability", "Symmetric and asymmetric cryptography",
+            "Certificates and PKI", "Authentication protocols", "Access control models", "Buffer overflows",
+            "Web security: XSS and SQL injection", "Case study: a certificate authority hacked", "Threat modelling"]
+
+[expect]
+# The owner's example: algorithms and discrete maths are far from topology and analysis.
+triplets = [
+  ["Algorithms", "Discrete Mathematics", "Topology"],
+  ["Algorithms", "Discrete Mathematics", "Real Analysis"],
+  ["Discrete Mathematics", "Algorithms", "Real Analysis"],
+  ["Topology", "Real Analysis", "Discrete Mathematics"],
+  ["Topology", "Real Analysis", "Algorithms"],
+  ["Real Analysis", "Topology", "Algorithms"],
+  ["Topology", "Real Analysis", "Programming in Go"],
+  ["Real Analysis", "Topology", "Organic Chemistry"],
+  ["Algorithms", "Programming in Go", "German Literature"],
+  ["Programming in Go", "Operating Systems", "Topology"],
+  ["Operating Systems", "Programming in Go", "European History"],
+  ["European History", "German Literature", "Linear Algebra"],
+  ["German Literature", "European History", "Classical Mechanics"],
+  ["Spanish A2", "German Literature", "Algorithms"],
+  ["Classical Mechanics", "Linear Algebra", "German Literature"],
+  ["Linear Algebra", "Real Analysis", "Spanish A2"],
+  ["Organic Chemistry", "Classical Mechanics", "Spanish A2"],
+  ["IT Security", "Operating Systems", "Topology"],
+]
+
+# Pasha's expected nearest subject by vibe (the owner may change these).
+[expect.nearest]
+"Algorithms" = "Discrete Mathematics"
+"Discrete Mathematics" = "Algorithms"
+"Topology" = "Real Analysis"
+"Real Analysis" = "Topology"
+"Linear Algebra" = "Real Analysis"
+"Programming in Go" = "Operating Systems"
+"Operating Systems" = "Programming in Go"
+"Classical Mechanics" = "Linear Algebra"
+"Organic Chemistry" = "Classical Mechanics"
+"European History" = "German Literature"
+"German Literature" = "European History"
+"Spanish A2" = "German Literature"
+"IT Security" = "Operating Systems"

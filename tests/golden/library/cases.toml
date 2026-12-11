@@ -1,0 +1,326 @@
+# Public, synthetic retrieval set for the Library embedding role. No personal study data.
+
+[[document]]
+id = "rsa"
+subject = "Cybersecurity"
+material = "Applied Cryptography"
+title = "Public-Key Cryptography and RSA"
+text = "RSA uses a public key for encryption or signature verification and a private key for decryption or signing. Its modulus is the product of two large prime numbers, and classical security relies on the difficulty of integer factorization. Shor's algorithm on a sufficiently large fault-tolerant quantum computer would break RSA."
+
+[[document]]
+id = "password-hashing"
+subject = "Cybersecurity"
+material = "Application Security"
+title = "Password Hashing and Salts"
+text = "Passwords should be stored with a deliberately slow password hashing function such as Argon2, scrypt, or bcrypt. A unique random salt prevents identical passwords from sharing the same stored value and defeats precomputed rainbow tables. Work factors make offline guessing expensive after a database leak."
+
+[[document]]
+id = "tls"
+subject = "Cybersecurity"
+material = "Network Security"
+title = "TLS Certificates and Trust Chains"
+text = "During a TLS handshake, the server presents an X.509 certificate containing its public key and hostname. The client validates signatures along a certificate chain to a trusted certificate authority, checks expiration and verifies the requested domain. The handshake then establishes encrypted session keys."
+
+[[document]]
+id = "aes"
+subject = "Cybersecurity"
+material = "Applied Cryptography"
+title = "Symmetric Encryption with AES"
+text = "Symmetric encryption uses the same shared secret key for encryption and decryption. AES is a block cipher used with an authenticated mode such as GCM. Nonces must not be reused with the same key, and authenticated encryption detects tampering as well as hiding plaintext."
+
+[[document]]
+id = "fourier"
+subject = "Signal Processing"
+material = "Signals and Systems"
+title = "Fourier Series"
+text = "A periodic signal can be decomposed into a sum of sine and cosine harmonics. Fourier coefficients measure the amplitude and phase of each frequency component. The representation connects a waveform in the time domain with its discrete frequency spectrum."
+
+[[document]]
+id = "nyquist"
+subject = "Signal Processing"
+material = "Digital Signal Processing"
+title = "Nyquist Sampling and Aliasing"
+text = "A band-limited signal must be sampled above twice its highest frequency to permit ideal reconstruction. Sampling below the Nyquist rate causes aliasing: high frequencies appear as false lower frequencies. An anti-aliasing low-pass filter is applied before analog-to-digital conversion."
+
+[[document]]
+id = "kalman"
+subject = "Control Engineering"
+material = "State Estimation"
+title = "Kalman Filtering"
+text = "A Kalman filter estimates a hidden system state from noisy measurements. It alternates a prediction from the dynamic model with a measurement update, weighting both by their uncertainty covariances. The Kalman gain determines how strongly new sensor evidence corrects the prediction."
+
+[[document]]
+id = "pid"
+subject = "Control Engineering"
+material = "Feedback Control"
+title = "PID Controllers"
+text = "A PID feedback controller acts on the error between a desired setpoint and measured output. The proportional term reacts to present error, the integral term accumulates past error, and the derivative term anticipates change. Tuning balances response speed, overshoot, and stability."
+
+[[document]]
+id = "matrix-algebra"
+subject = "Mathematics"
+material = "Linear Algebra"
+title = "Matrices and Linear Transformations"
+text = "A matrix represents a linear transformation and a system of linear equations. Determinants indicate invertibility, while eigenvectors keep their direction under a transformation and eigenvalues give the scale factor. Matrix multiplication composes transformations."
+
+[[document]]
+id = "matrix-film"
+subject = "Film Studies"
+material = "Science Fiction Cinema"
+title = "The Matrix: Narrative and Visual Style"
+text = "The Matrix is a science-fiction film in which Neo discovers that perceived reality is a simulated world controlled by machines. The red pill represents choosing uncomfortable truth, while bullet-time cinematography and cyberpunk imagery define the film's visual style."
+
+[[document]]
+id = "python-code"
+subject = "Computer Science"
+material = "Programming with Python"
+title = "Python Functions and Iterators"
+text = "Python is a programming language that uses indentation to delimit blocks. Functions are declared with def, generators yield values lazily, decorators wrap callables, and iterators implement the iteration protocol. Source code runs through the Python interpreter."
+
+[[document]]
+id = "python-snake"
+subject = "Biology"
+material = "Reptile Zoology"
+title = "Python Snakes"
+text = "Pythons are nonvenomous constrictor snakes found in Africa, Asia, and Australia. They subdue prey by constriction, lay eggs, and sense warm animals using heat-sensitive pits. The animal is a reptile, not a programming language."
+
+[[document]]
+id = "cosine-similarity"
+subject = "Machine Learning"
+material = "Information Retrieval"
+title = "Cosine Similarity for Vectors"
+text = "Cosine similarity compares two vectors by dividing their dot product by the product of their Euclidean norms. It measures the angle between embeddings and ignores overall magnitude. Values near one indicate documents pointing in a similar semantic direction."
+
+[[document]]
+id = "thermodynamics"
+subject = "Physics"
+material = "Thermal Physics"
+title = "Entropy and the Second Law"
+text = "The second law of thermodynamics states that the total entropy of an isolated system does not decrease. Heat flows spontaneously from hot to cold, and no heat engine can exceed the Carnot efficiency 1 minus the cold temperature divided by the hot temperature."
+
+[[document]]
+id = "quantum-entanglement"
+subject = "Physics"
+material = "Quantum Mechanics"
+title = "Quantum Entanglement"
+text = "Entangled quantum systems share correlations that cannot be described by independent local states. Measuring one particle constrains joint measurement statistics even at a distance, while the no-communication theorem prevents faster-than-light signalling. Bell inequalities test local hidden-variable explanations."
+
+[[case]]
+id = "rsa-direct"
+query = "How do a public key, private key, and a modulus made from two primes work in RSA?"
+expect = ["rsa"]
+tags = ["direct"]
+
+[[case]]
+id = "rsa-quantum-no-name"
+query = "A future fault-tolerant machine runs Shor's algorithm and makes today's encrypted archives readable."
+expect = ["rsa"]
+avoid = ["quantum-entanglement"]
+tags = ["no_term", "trap"]
+
+[[case]]
+id = "password-direct"
+query = "Why should password databases use Argon2 with a unique random salt?"
+expect = ["password-hashing"]
+tags = ["direct"]
+
+[[case]]
+id = "password-leak-no-term"
+query = "After credentials are stolen, make every offline guess expensive and prevent attackers reusing precomputed lookup tables."
+expect = ["password-hashing"]
+tags = ["no_term"]
+
+[[case]]
+id = "tls-direct"
+query = "The browser checks an X.509 certificate chain, hostname, signatures, and expiration during a secure handshake."
+expect = ["tls"]
+tags = ["direct"]
+
+[[case]]
+id = "tls-german"
+query = "Wie prüft der Browser die Zertifikatskette bis zu einer vertrauenswürdigen Zertifizierungsstelle?"
+expect = ["tls"]
+tags = ["cross_language"]
+
+[[case]]
+id = "aes-direct"
+query = "AES-GCM uses one shared secret, a nonce, and an authentication tag."
+expect = ["aes"]
+tags = ["direct"]
+
+[[case]]
+id = "aes-no-name"
+query = "Both people possess the same secret used in both directions, and tampering must be detected."
+expect = ["aes"]
+tags = ["no_term"]
+
+[[case]]
+id = "fourier-formula"
+query = "Represent a periodic f(t) as a sum of sine and cosine harmonics with frequency coefficients."
+expect = ["fourier"]
+tags = ["direct", "formula"]
+
+[[case]]
+id = "fourier-russian"
+query = "Как разложить периодический сигнал на гармоники и получить его частотный спектр?"
+expect = ["fourier"]
+tags = ["cross_language"]
+
+[[case]]
+id = "nyquist-direct"
+query = "The sampling rate must exceed twice the highest frequency in a band-limited signal."
+expect = ["nyquist"]
+tags = ["direct", "formula"]
+
+[[case]]
+id = "nyquist-artifact"
+query = "Recording too slowly creates fake low-frequency components that were not in the original waveform."
+expect = ["nyquist"]
+avoid = ["fourier"]
+tags = ["no_term", "trap"]
+
+[[case]]
+id = "kalman-direct"
+query = "Use the Kalman gain to combine a model prediction with a noisy sensor measurement."
+expect = ["kalman"]
+tags = ["direct"]
+
+[[case]]
+id = "kalman-no-name"
+query = "Estimate an invisible changing state by balancing uncertain forecasts against uncertain observations."
+expect = ["kalman"]
+tags = ["no_term"]
+
+[[case]]
+id = "pid-direct"
+query = "A feedback loop combines proportional, accumulated, and rate-of-change error terms."
+expect = ["pid"]
+tags = ["direct"]
+
+[[case]]
+id = "pid-german"
+query = "Der Regler soll Sollwertfehler, aufaddierte Vergangenheit und die Änderungsrate berücksichtigen."
+expect = ["pid"]
+tags = ["cross_language"]
+
+[[case]]
+id = "matrix-algebra-direct"
+query = "Eigenvectors preserve direction under a linear transformation represented by a matrix."
+expect = ["matrix-algebra"]
+tags = ["direct"]
+
+[[case]]
+id = "matrix-algebra-trap"
+query = "I need determinants and eigenvalues for a system of linear equations, not a science-fiction movie."
+expect = ["matrix-algebra"]
+avoid = ["matrix-film"]
+tags = ["trap"]
+
+[[case]]
+id = "matrix-film-direct"
+query = "Neo takes the red pill and learns that reality is a simulation controlled by machines."
+expect = ["matrix-film"]
+avoid = ["matrix-algebra"]
+tags = ["trap"]
+
+[[case]]
+id = "matrix-film-russian"
+query = "Нео выбирает красную таблетку и видит настоящий мир за компьютерной симуляцией."
+expect = ["matrix-film"]
+tags = ["cross_language"]
+
+[[case]]
+id = "python-code-direct"
+query = "A generator yields values lazily and a decorator wraps a function in Python."
+expect = ["python-code"]
+tags = ["direct"]
+
+[[case]]
+id = "python-code-trap"
+query = "Explain indentation, iterators, and the def keyword in the interpreter, not reptile anatomy."
+expect = ["python-code"]
+avoid = ["python-snake"]
+tags = ["trap"]
+
+[[case]]
+id = "python-snake-direct"
+query = "A nonvenomous constrictor detects warm prey with heat-sensitive pits and lays eggs."
+expect = ["python-snake"]
+avoid = ["python-code"]
+tags = ["trap"]
+
+[[case]]
+id = "python-snake-russian"
+query = "Крупная змея душит добычу кольцами тела и относится к пресмыкающимся."
+expect = ["python-snake"]
+tags = ["cross_language"]
+
+[[case]]
+id = "cosine-direct"
+query = "Compute the dot product of two embeddings and divide by both vector norms."
+expect = ["cosine-similarity"]
+tags = ["direct", "formula"]
+
+[[case]]
+id = "cosine-semantic-trap"
+query = "Rank documents by the angle between their semantic vectors rather than by waveform harmonics."
+expect = ["cosine-similarity"]
+avoid = ["fourier"]
+tags = ["no_term", "trap"]
+
+[[case]]
+id = "entropy-direct"
+query = "Why can the entropy of an isolated system not decrease under the second law?"
+expect = ["thermodynamics"]
+tags = ["direct"]
+
+[[case]]
+id = "carnot-russian"
+query = "Почему тепловой двигатель не может превысить предел Карно между горячим и холодным резервуаром?"
+expect = ["thermodynamics"]
+tags = ["cross_language", "formula"]
+
+[[case]]
+id = "entanglement-direct"
+query = "Bell inequalities test whether distant quantum correlations admit local hidden variables."
+expect = ["quantum-entanglement"]
+tags = ["direct"]
+
+[[case]]
+id = "entanglement-rsa-trap"
+query = "Spooky correlations between measurements do not allow faster-than-light messages; this is not about breaking encryption."
+expect = ["quantum-entanglement"]
+avoid = ["rsa"]
+tags = ["trap"]
+
+[[case]]
+id = "rsa-short"
+query = "RSA modulus?"
+expect = ["rsa"]
+tags = ["short"]
+
+[[case]]
+id = "password-noisy"
+query = "db leak lol make every guess slow + random salt pls"
+expect = ["password-hashing"]
+tags = ["short", "noisy"]
+
+[[case]]
+id = "fourier-short"
+query = "sin cos harmonics spectrum"
+expect = ["fourier"]
+tags = ["short"]
+
+[[case]]
+id = "matrix-film-short"
+query = "red pill simulation movie"
+expect = ["matrix-film"]
+avoid = ["matrix-algebra"]
+tags = ["short", "trap"]
+
+[[case]]
+id = "python-snake-noisy"
+query = "🐍 constrictor heat pits eggs not code"
+expect = ["python-snake"]
+avoid = ["python-code"]
+tags = ["short", "noisy", "trap"]

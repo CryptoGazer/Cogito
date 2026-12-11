@@ -1,0 +1,268 @@
+# Library retrieval golden set on OpenStax "Introduction to Computer Science" (CC BY 4.0, public).
+# Expected sections were chosen from the book text (where the topic is actually explained), not from model output.
+# Run: MOST_PROFILE=mac-m2-library MOST_DATA_DIR=<library with that book> uv run python -m most eval library
+# Tags: direct · no_term (post-like, no textbook term) · cross_language (ru/de) · short (caption, hashtag).
+
+[[case]]
+id = "pk-direct"
+query = "public key encryption and digital signatures"
+expect = ["14.2 Cybersecurity Deep Dive"]
+tags = ["direct"]
+
+[[case]]
+id = "vm"
+query = "virtual memory and paging"
+expect = ["6.4 Memory Management"]
+tags = ["direct"]
+
+[[case]]
+id = "deadlock"
+query = "deadlock between processes waiting for each other's locks"
+expect = ["6.3 Processes and Concurrency"]
+tags = ["direct"]
+
+[[case]]
+id = "sql-norm"
+query = "normal forms and joins in relational tables"
+expect = ["8.3 Relational Database Management Systems"]
+tags = ["direct"]
+
+[[case]]
+id = "nosql"
+query = "NoSQL key-value and document databases"
+expect = ["8.4 Nonrelational Database Management Systems"]
+tags = ["direct"]
+
+[[case]]
+id = "lake"
+query = "data warehouse versus data lake for business intelligence"
+expect = ["8.5 Data Warehousing, Data Lakes, and Business Intelligence"]
+tags = ["direct"]
+
+[[case]]
+id = "bigo"
+query = "Big-O running time of an algorithm"
+expect = ["3.3 Formal Properties of Algorithms", "3.1 Introduction to Data Structures and Algorithms"]
+tags = ["direct"]
+
+[[case]]
+id = "paradigms"
+query = "greedy algorithms versus divide and conquer"
+expect = ["3.4 Algorithmic Paradigms"]
+tags = ["direct"]
+
+[[case]]
+id = "binsearch"
+query = "binary search on a sorted array"
+expect = ["3.1 Introduction to Data Structures and Algorithms", "3.5 Sample Algorithms by Problem", "3.2 Algorithm Design and Discovery"]
+tags = ["direct"]
+
+[[case]]
+id = "np"
+query = "NP-complete problems and P versus NP"
+expect = ["3.6 Computer Science Theory"]
+tags = ["direct"]
+
+[[case]]
+id = "openmp"
+query = "OpenMP threads for parallel loops"
+expect = ["4.3 Parallel Programming Models"]
+tags = ["direct"]
+
+[[case]]
+id = "cache"
+query = "CPU cache, main memory and disk in the memory hierarchy"
+expect = ["5.5 Memory Hierarchy"]
+tags = ["direct"]
+
+[[case]]
+id = "asm"
+query = "machine instructions and registers in assembly language"
+expect = ["5.4 Machine-Level Program Representation"]
+tags = ["direct"]
+
+[[case]]
+id = "pipeline"
+query = "instruction pipelining in processor architectures"
+expect = ["5.6 Processor Architectures"]
+tags = ["direct"]
+
+[[case]]
+id = "fs"
+query = "how a file system organizes files and directories on disk"
+expect = ["6.5 File Systems"]
+tags = ["direct"]
+
+[[case]]
+id = "compiler"
+query = "how a compiler translates source code and garbage collection"
+expect = ["7.4 Programming Language Implementation"]
+tags = ["direct"]
+
+[[case]]
+id = "scrum"
+query = "Scrum sprints in agile software development"
+expect = ["9.2 Software Engineering Process"]
+tags = ["direct"]
+
+[[case]]
+id = "patterns"
+query = "singleton and other design patterns"
+expect = ["10.1 Patterns Management"]
+tags = ["direct"]
+
+[[case]]
+id = "togaf"
+query = "TOGAF enterprise architecture framework"
+expect = ["10.2 Enterprise Architecture Management Frameworks"]
+tags = ["direct"]
+
+[[case]]
+id = "django"
+query = "building a responsive web app with Bootstrap and Django"
+expect = ["11.2 Sample Responsive WAD with Bootstrap and Django", "11.4 Sample Responsive WAD with Bootstrap/React and Django"]
+tags = ["direct"]
+
+[[case]]
+id = "rn"
+query = "a mobile app with React Native"
+expect = ["11.5 Sample Native WAD with React Native and Node or Django"]
+tags = ["direct"]
+
+[[case]]
+id = "eth"
+query = "smart contracts on the Ethereum blockchain"
+expect = ["11.6 Sample Ethereum Blockchain Web 2.0/Web 3.0 Application", "11.1 Modern Web Applications Architectures"]
+tags = ["direct"]
+
+[[case]]
+id = "k8s"
+query = "deploying containers with Kubernetes"
+expect = ["12.3 Example PaaS and FaaS Deployments of Cloud-Native Applications", "12.1 Introduction to Cloud-Native Applications", "12.2 Cloud-Based and Cloud-Native Applications Deployment Technologies"]
+tags = ["direct"]
+
+[[case]]
+id = "faas"
+query = "serverless functions as a service"
+expect = ["12.2 Cloud-Based and Cloud-Native Applications Deployment Technologies", "12.3 Example PaaS and FaaS Deployments of Cloud-Native Applications"]
+tags = ["direct"]
+
+[[case]]
+id = "iaas"
+query = "virtual machines from big cloud IaaS providers"
+expect = ["13.2 Big Cloud IaaS Mainstream Capabilities", "12.2 Cloud-Based and Cloud-Native Applications Deployment Technologies"]
+tags = ["direct"]
+
+[[case]]
+id = "layers"
+query = "network protocol layers and service models"
+expect = ["Network Layers and Service Models"]
+tags = ["direct"]
+
+[[case]]
+id = "wireless"
+query = "wireless and mobile networks"
+expect = ["Wireless and Mobile Networks", "Network Edge and Core"]
+tags = ["direct"]
+
+[[case]]
+id = "nist"
+query = "NIST cybersecurity framework for managing cyber risk"
+expect = ["14.1 Cyber Resources Management Frameworks", "14.2 Cybersecurity Deep Dive"]
+tags = ["direct"]
+
+[[case]]
+id = "ransom"
+query = "hackers locked every computer at the hospital and want bitcoin to unlock them"
+expect = ["14.2 Cybersecurity Deep Dive"]
+tags = ["no_term"]
+
+[[case]]
+id = "phish"
+query = "got an email from 'my bank' asking me to confirm my password lol"
+expect = ["14.2 Cybersecurity Deep Dive"]
+tags = ["no_term"]
+
+[[case]]
+id = "tabs"
+query = "my laptop crawls when I open 80 browser tabs"
+expect = ["6.4 Memory Management", "5.5 Memory Hierarchy"]
+tags = ["no_term"]
+
+[[case]]
+id = "tickets"
+query = "two people bought the same last concert seat at the exact same second"
+expect = ["6.3 Processes and Concurrency", "7.3 Alternative Programming Models", "8.3 Relational Database Management Systems"]
+tags = ["no_term"]
+
+[[case]]
+id = "robotaxi"
+query = "rode in a car with nobody in the driver's seat today"
+expect = ["1.3 Computer Science and the Future of Society", "13.4 Towards Intelligent Autonomous Networked Super Systems"]
+tags = ["no_term"]
+
+[[case]]
+id = "loan-ai"
+query = "the bank's AI rejected my loan and nobody can explain why"
+expect = ["1.3 Computer Science and the Future of Society", "14.3 Governing the Use of Cyber Resources"]
+tags = ["no_term"]
+
+[[case]]
+id = "bug-update"
+query = "the new app update broke everything, did anyone even test it before release"
+expect = ["9.1 Software Engineering Fundamentals", "9.2 Software Engineering Process", "9.3 Special Topics"]
+tags = ["no_term"]
+
+[[case]]
+id = "internet-history"
+query = "the internet started as a military research network in the 60s"
+expect = ["History of the Internet and Inner-Workings", "1.1 Computer Science"]
+tags = ["no_term"]
+
+[[case]]
+id = "ru-pk"
+query = "шифрование с открытым ключом и цифровая подпись"
+expect = ["14.2 Cybersecurity Deep Dive"]
+tags = ["cross_language"]
+
+[[case]]
+id = "ru-vm"
+query = "виртуальная память и подкачка страниц"
+expect = ["6.4 Memory Management"]
+tags = ["cross_language"]
+
+[[case]]
+id = "ru-sql"
+query = "реляционные базы данных и SQL-запросы"
+expect = ["8.3 Relational Database Management Systems"]
+tags = ["cross_language"]
+
+[[case]]
+id = "de-cloud"
+query = "Container mit Kubernetes in der Cloud betreiben"
+expect = ["12.3 Example PaaS and FaaS Deployments of Cloud-Native Applications", "12.1 Introduction to Cloud-Native Applications", "12.2 Cloud-Based and Cloud-Native Applications Deployment Technologies"]
+tags = ["cross_language"]
+
+[[case]]
+id = "de-algo"
+query = "Sortier- und Suchalgorithmen"
+expect = ["3.5 Sample Algorithms by Problem", "3.1 Introduction to Data Structures and Algorithms", "3.2 Algorithm Design and Discovery"]
+tags = ["cross_language"]
+
+[[case]]
+id = "short-rsa"
+query = "RSA"
+expect = ["14.2 Cybersecurity Deep Dive"]
+tags = ["short"]
+
+[[case]]
+id = "short-deadlock"
+query = "deadlock"
+expect = ["6.3 Processes and Concurrency"]
+tags = ["short"]
+
+[[case]]
+id = "short-k8s"
+query = "#kubernetes"
+expect = ["12.3 Example PaaS and FaaS Deployments of Cloud-Native Applications", "12.1 Introduction to Cloud-Native Applications", "12.2 Cloud-Based and Cloud-Native Applications Deployment Technologies"]
+tags = ["short"]

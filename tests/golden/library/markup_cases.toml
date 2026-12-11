@@ -1,0 +1,110 @@
+# Synthetic inputs and human acceptance criteria for the setup role.
+[textbook]
+title = "Linear Algebra Notes"
+
+[[textbook.sections]]
+title = "Determinants"
+text = """For a two-by-two matrix with entries a, b, c, d in row order, its determinant is ad minus bc. A square matrix is singular exactly when its determinant is zero. Compute the two products first, then subtract."""
+facts = [
+  "The two-by-two determinant is ad minus bc.",
+  "A square matrix is singular exactly when its determinant is zero.",
+]
+key_terms = ["determinant", "singular matrix", "two-by-two matrix", "square matrix", "ad minus bc"]
+prerequisites = []
+
+[[textbook.sections]]
+title = "Eigenvalues and Eigenvectors"
+text = """Use the determinant from the Determinants section to solve det(A - lambda I) = 0 for the eigenvalues. For each eigenvalue lambda, a nonzero vector in the null space of A - lambda I is an eigenvector. The zero vector is never an eigenvector."""
+facts = [
+  "Solve the characteristic equation det(A - lambda I) = 0 for eigenvalues.",
+  "Eigenvectors are nonzero vectors in the corresponding null space.",
+]
+key_terms = ["eigenvalue", "eigenvector", "null space", "characteristic equation", "determinant"]
+prerequisites = ["Determinants"]
+
+[[textbook.sections]]
+title = "Diagonalization"
+text = """Use the eigenvectors from Eigenvalues and Eigenvectors to construct P. If a square matrix A has a full basis of linearly independent eigenvectors, place them in the columns of P. The corresponding eigenvalues go on the diagonal of D in the same order, and A = P D P^-1."""
+facts = [
+  "Diagonalization needs a full basis of linearly independent eigenvectors.",
+  "The order of the diagonal entries in D matches the columns of P.",
+]
+key_terms = ["diagonalization", "linearly independent eigenvectors", "matrix P", "diagonal matrix D", "inverse of P"]
+prerequisites = ["Eigenvalues and Eigenvectors"]
+
+[[textbook.sections]]
+title = "Orthogonal Projection"
+text = """To project a vector v onto the line spanned by a nonzero vector u, multiply u by (v dot u) divided by (u dot u). The residual vector, v minus its projection, is orthogonal to u. If u has unit length, the denominator is one."""
+facts = [
+  "The projection is ((v dot u) / (u dot u)) times u for nonzero u.",
+  "The residual is orthogonal to u.",
+]
+key_terms = ["orthogonal projection", "dot product", "residual", "unit vector", "orthogonality"]
+prerequisites = []
+
+[worksheet]
+title = "Linear Algebra Worksheet"
+
+[[worksheet.pages]]
+title = "Determinants and Eigenvalues"
+blocks = [
+  { y = 90, text = "Problem 1: Find the determinant of the diagonal matrix diag(2, 3)." },
+  { y = 135, text = "Before the worked example, see Problem 2 for a variation." },
+  { y = 180, text = "Exercise\n2.1: Find the eigenvalues of diag(2, 3)." },
+]
+
+[[worksheet.pages]]
+title = "Projection Practice"
+blocks = [
+  { y = 90, text = "Problem 2: Project (3, 4) onto the horizontal axis." },
+  { y = 135, text = "Use the same method as described in Problem 2." },
+]
+
+[[worksheet.tasks]]
+label = "Problem 1"
+page = 1
+heading_y = [90]
+
+[[worksheet.tasks]]
+label = "Exercise 2.1"
+page = 1
+heading_y = [180, 193]
+
+[[worksheet.tasks]]
+label = "Problem 2"
+page = 2
+heading_y = [90]
+
+[remarkup]
+section = "Eigenvalues and Eigenvectors"
+obsolete_term = "square matrix"
+
+[remarkup.first]
+summary = "The characteristic equation gives eigenvalues. Eigenvectors can be found from a null space."
+terms = ["eigenvalue", "eigenvector", "null space", "characteristic equation", "square matrix"]
+topics = ["Eigenvalues"]
+skills = [{ name = "Solve the characteristic equation" }]
+prereq_titles = ["Determinants"]
+
+[remarkup.second]
+summary = "Solve det(A - lambda I) = 0 for each eigenvalue. Its eigenvectors are nonzero vectors in the null space of A - lambda I."
+terms = ["eigenvalue", "eigenvector", "null space", "characteristic equation", "determinant"]
+topics = ["Eigenvalues and Eigenvectors"]
+skills = [{ name = "Find a nonzero eigenvector" }]
+prereq_titles = ["Determinants"]
+
+[remarkup.user_term]
+original = "eigenvector"
+term = "nonzero eigenvector"
+weight = 0.85
+source = "user"
+
+[remarkup.user_task]
+label = "Problem 1"
+page = 1
+status = "done"
+marked_by = "user"
+done_at = 1000
+
+[remarkup.expected]
+terms = ["eigenvalue", "nonzero eigenvector", "null space", "characteristic equation", "determinant"]
