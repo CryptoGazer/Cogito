@@ -30,6 +30,11 @@ A local, private helper against procrastination: when you drift into a feed, Cog
 | 🧊 **Freezes the moment** | The screen stops on that post, with one button: **Open in Reader**, straight to the right page and fragment. |
 | 🔒 **Stays on your laptop** | Everything runs locally; on AMD Ryzen AI it uses the NPU. |
 
+<p align="center">
+  <img src="docs/images/library.jpg" alt="Cogito hub: the Library with books, outlines and reading progress" width="100%">
+  <br><sub><b>The hub — Library.</b> Drop a PDF, filter by subject or progress, see outlines and where you stopped.</sub>
+</p>
+
 ## 🏗️ Repository layout
 
 ```text
@@ -82,6 +87,11 @@ Open **http://localhost:5173**. Vite forwards API requests to http://127.0.0.1:8
 5. In Chrome's extensions page, load `extension/chrome` as an unpacked extension (reload it after an update).
 6. Open or refresh the English YouTube home feed. Once scrolling stops, the extension sends the visible titles together.
 7. **Open in Reader** opens the selected page and fragment.
+
+<p align="center">
+  <img src="docs/images/reader.jpg" alt="Cogito Reader opened on the matching page with the related fragment highlighted" width="100%">
+  <br><sub><b>The Reader.</b> One click from the feed lands on the right page, with the related fragment highlighted.</sub>
+</p>
 
 ## 📐 Documents
 
