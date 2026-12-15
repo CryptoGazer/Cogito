@@ -102,3 +102,4 @@ Open **http://localhost:5173**. Vite forwards API requests to http://127.0.0.1:8
 ## 📄 License
 
 [MIT](LICENSE) © 2026 Cogito contributors
+
